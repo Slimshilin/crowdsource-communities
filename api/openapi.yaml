@@ -1,0 +1,75 @@
+# Planned API. Nothing here is served yet: today the site reads data/communities.json directly.
+# js/store.js is the only place that loads data, so switching to this API means changing that one file.
+openapi: 3.1.0
+info:
+  title: AI community directory API
+  version: 0.1.0-draft
+  description: |
+    Public read endpoints (free) and account endpoints for organizers and partners (the paid side, later).
+    Shapes follow schema/community.schema.json and the matching rules in js/match.js.
+paths:
+  /v1/auth/sign-up:
+    post: { summary: "Create an account (name, email, role contributor or organizer)", responses: { "200": { description: The account } } }
+  /v1/auth/sign-in:
+    post: { summary: "Sign in (email link or password, decided by the sign-in service)", responses: { "200": { description: The account } } }
+  /v1/auth/sign-out:
+    post: { summary: "Sign out", responses: { "204": { description: Signed out } } }
+  /v1/me:
+    get: { summary: "The signed-in account with its follows, alert choices and events", responses: { "200": { description: Account } } }
+    put: { summary: "Save follows, alert choices and events", responses: { "200": { description: Account } } }
+  /v1/organizer/events:
+    post: { summary: "Submit an event or call for review (same shape as one community entry)", responses: { "202": { description: Queued for review } } }
+  /v1/communities:
+    get:
+      summary: List communities
+      parameters:
+        - { name: format, in: query, schema: { type: string }, description: "How people take part (vocab.format key)" }
+        - { name: builds, in: query, schema: { type: string }, description: "What the work becomes (vocab.builds key)" }
+        - { name: status, in: query, schema: { type: string } }
+        - { name: skill, in: query, schema: { type: string } }
+        - { name: domain, in: query, schema: { type: string } }
+        - { name: q, in: query, schema: { type: string }, description: Free-text search }
+      responses:
+        "200": { description: Communities, content: { application/json: { schema: { type: array, items: { $ref: "../schema/community.schema.json" } } } } }
+  /v1/communities/{id}:
+    get:
+      summary: One community
+      parameters: [{ name: id, in: path, required: true, schema: { type: string } }]
+      responses: { "200": { description: Community }, "404": { description: Not found } }
+  /v1/calls:
+    get:
+      summary: Contribution calls, open first, soonest deadline first
+      parameters: [{ name: state, in: query, schema: { enum: [open, rolling, closed, all] } }]
+      responses: { "200": { description: Calls with their community id } }
+  /v1/match:
+    post:
+      summary: Rank communities for a contributor profile
+      description: Same scoring as the Find a match page. The profile is not stored unless the person has an account.
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                skills: { type: array, items: { type: string } }
+                domains: { type: array, items: { type: string } }
+                formats: { type: array, items: { type: string }, description: Ways the person wants to take part }
+                level: { enum: [beginner, intermediate, expert] }
+                commitment: { enum: [light, medium, heavy] }
+                wants: { type: array, items: { type: string }, description: Credit kinds the person wants }
+                only_open: { type: boolean }
+      responses: { "200": { description: "Ranked list: id, score 0–100, and the score's parts" } }
+  /v1/submissions:
+    post:
+      summary: Organizer submits or corrects a listing (reviewed before it goes live)
+      security: [{ organizerKey: [] }]
+      responses: { "202": { description: Queued for review } }
+  /v1/partners/contributors:
+    get:
+      summary: "Partner search over contributors who opted in (paid tier; planned)"
+      security: [{ partnerKey: [] }]
+      responses: { "200": { description: Opted-in contributor profiles, no contact details until the contributor accepts } }
+components:
+  securitySchemes:
+    organizerKey: { type: apiKey, in: header, name: X-Organizer-Key }
+    partnerKey: { type: apiKey, in: header, name: X-Partner-Key }

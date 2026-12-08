@@ -1,0 +1,154 @@
+/* Guided tour: a soft veil with a rounded spotlight, a glow around it and a card beside it.
+   One animation loop moves the spotlight, glow and card toward their targets every frame, so stepping,
+   scrolling and resizing all glide instead of jumping. The card's text fades out, swaps and rises back in.
+   No dependencies. Usage:
+
+     const tour = Tour({ steps: [{ sel: "#kpis", title: "Key numbers", body: "…", before?: async () => {} }],
+                         labels: { back: "Back", next: "Next", done: "Done", skip: "Skip tour", end: "End tour" },
+                         storageKey: "tour.overview" });
+     tour.start(0);          // ← / → move, Enter = next, Esc ends; tour.end()
+
+   Style hooks (see tour.css): .tour-veil, .tour-ring, .tour-card (+ .in, .swap, .pulse). */
+(function (global) {
+  const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function Tour(opt) {
+    const L = Object.assign({ back: "Back", next: "Next", done: "Done", skip: "Skip tour", end: "End tour" }, opt.labels || {});
+    const T = { active: false, i: 0, seq: 0, dir: 1, box: null, cp: null, raf: 0, target: null };
+    let veil, cut, ring, card;
+
+    function mount() {
+      veil = document.createElement("div"); veil.className = "tour-veil";
+      veil.innerHTML = `<svg><defs><mask id="tour-mask"><rect width="100%" height="100%" fill="#fff"/><rect class="cut" fill="#000"/></mask></defs><rect width="100%" height="100%" fill="var(--veil, rgba(16,38,60,.45))" mask="url(#tour-mask)"/></svg>`;
+      cut = veil.querySelector(".cut");
+      ring = document.createElement("div"); ring.className = "tour-ring";
+      card = document.createElement("div"); card.className = "tour-card"; card.setAttribute("role", "dialog");
+      veil.addEventListener("click", (e) => e.stopPropagation());
+      document.body.append(veil, ring, card);
+      requestAnimationFrame(() => [veil, ring, card].forEach((n) => n.classList.add("in")));
+    }
+
+    // where the spotlight should be: the target's box on screen, or null while there is nothing visible to point at
+    // (a step that changes page hides the old target for a moment; a hidden element measures 0 × 0 at the top left,
+    // and following that made the spotlight jump to the corner before every page change)
+    function want() {
+      const tg = T.target, pad = 8;
+      if (!tg) return T.box ? null : { x: innerWidth / 2 - 60, y: innerHeight / 2 - 40, w: 120, h: 80, r: 40 };
+      if (!tg.isConnected) return null;
+      const r = tg.getBoundingClientRect();
+      if (r.width < 2 && r.height < 2) return null;
+      const rad = Math.min(30, (parseFloat(getComputedStyle(tg).borderTopLeftRadius) || 10) + pad);
+      return { x: r.left - pad, y: r.top - pad, w: r.width + pad * 2, h: r.height + pad * 2, r: rad };
+    }
+    // card beside the spotlight, on the side with the most room; never on top of the target
+    function cardWant(b) {
+      const cw = card.offsetWidth || 320, ch = card.offsetHeight || 200, m = 16;
+      const room = { right: innerWidth - (b.x + b.w), left: b.x, bottom: innerHeight - (b.y + b.h), top: b.y };
+      let x, y;
+      if (room.right >= cw + m * 2) { x = b.x + b.w + m; y = b.y; }
+      else if (room.left >= cw + m * 2) { x = b.x - cw - m; y = b.y; }
+      else if (room.bottom >= ch + m * 2) { x = b.x; y = b.y + b.h + m; }
+      else if (room.top >= ch + m * 2) { x = b.x; y = b.y - ch - m; }
+      else { x = innerWidth - cw - 24; y = innerHeight - ch - 80; }
+      return { x: Math.max(12, Math.min(x, innerWidth - cw - 12)), y: Math.max(12, Math.min(y, innerHeight - ch - 12)) };
+    }
+    // One loop drives three things with the same critically damped spring (period ≈ 560 ms): the page scroll, the
+    // spotlight (kept in page coordinates) and the card. Because the view and the spotlight glide on the same
+    // curve, a step change reads on screen as one smooth roll toward the new place while the highlight reshapes —
+    // no dive off screen, no jump. While the next step's page is being drawn, the spotlight holds still on screen.
+    function scrollGoal(to) {     // to: target box in page coordinates
+      const vh = innerHeight, max = document.documentElement.scrollHeight - vh, top = to.y, bot = to.y + to.h, cur = scrollY;
+      if (top >= cur + 70 && bot <= cur + vh - 70) return cur;                 // already comfortably in view
+      const g = to.h < vh - 160 ? top - (vh - to.h) / 2 : top - 80;             // centre it, or its top under the bar
+      return Math.max(0, Math.min(max, g));
+    }
+    function loop() {
+      if (T.raf) return;
+      let prev = performance.now();
+      const v = { x: 0, y: 0, w: 0, h: 0, r: 0 }, cv = { x: 0, y: 0 }, sv = { scur: 0 };
+      const W = 2 * Math.PI / 560;
+      const spring = (o, vel, key, target, dt) => { const d = o[key] - target, a = -W * W * d - 2 * W * vel[key]; vel[key] += a * dt; o[key] += vel[key] * dt; };
+      const frame = (now) => {
+        if (!T.active) { T.raf = 0; return; }
+        const dt = Math.min(34, now - prev); prev = now;
+        const to = want();                                    // screen coordinates, or null while nothing is visible
+        if (!to) {                                            // hold: keep the spotlight where it is on screen
+          if (T.box) T.doc = { ...T.box, x: T.box.x + scrollX, y: T.box.y + scrollY };
+          for (const k in v) v[k] = 0; sv.scur = 0; T.sgoal = null;
+        } else {
+          const tdoc = { ...to, x: to.x + scrollX, y: to.y + scrollY };
+          if (!T.doc) T.doc = T.box ? { ...T.box, x: T.box.x + scrollX, y: T.box.y + scrollY } : { ...tdoc, x: tdoc.x + tdoc.w / 2, y: tdoc.y + tdoc.h / 2, w: 0, h: 0 };
+          if (T.sgoal == null) { T.sgoal = scrollGoal(tdoc); T.scur = scrollY; }
+          if (reduced()) { Object.assign(T.doc, tdoc); T.scur = T.sgoal; }
+          else { for (const k of ["x", "y", "w", "h", "r"]) spring(T.doc, v, k, tdoc[k], dt); spring(T, sv, "scur", T.sgoal, dt); }
+          if (Math.abs(T.scur - scrollY) > 0.5 && !T.userScroll) window.scrollTo(scrollX, T.scur);
+        }
+        const d = T.doc || { x: innerWidth / 2, y: innerHeight / 2 + scrollY, w: 0, h: 0, r: 30 };
+        const b = { x: d.x - scrollX, y: d.y - scrollY, w: d.w, h: d.h, r: d.r };
+        T.box = b;
+        cut.setAttribute("x", b.x); cut.setAttribute("y", b.y); cut.setAttribute("width", Math.max(0, b.w)); cut.setAttribute("height", Math.max(0, b.h)); cut.setAttribute("rx", Math.max(0, b.r));
+        Object.assign(ring.style, { transform: `translate(${b.x}px, ${b.y}px)`, width: Math.max(0, b.w) + "px", height: Math.max(0, b.h) + "px", borderRadius: Math.max(0, b.r) + "px", opacity: T.target ? "" : "0" });
+        const c = cardWant(to || b), cp = T.cp || { ...c };
+        if (reduced()) Object.assign(cp, c); else { spring(cp, cv, "x", c.x, dt); spring(cp, cv, "y", c.y, dt); }
+        T.cp = cp;
+        card.style.transform = `translate(${cp.x}px, ${cp.y}px)`;
+        T.raf = requestAnimationFrame(frame);
+      };
+      T.raf = requestAnimationFrame(frame);
+    }
+    // a reader who scrolls during the tour takes over the scroll until the next step
+    addEventListener("wheel", () => { if (T.active) T.userScroll = true; }, { passive: true });
+    addEventListener("touchmove", () => { if (T.active) T.userScroll = true; }, { passive: true });
+    function fill(s) {
+      ring.classList.remove("pulse"); void ring.offsetWidth; ring.classList.add("pulse");
+      const n = opt.steps.length, last = T.i === n - 1;
+      card.innerHTML = `<button class="tour-x" data-a="end" aria-label="${esc(L.end)}">×</button>
+        <h4>${esc(s.title)}</h4><p>${s.body}</p>
+        <div class="tour-row"><span class="tour-prog"><span>${T.i + 1} / ${n}</span><span class="tour-dots">${opt.steps.map((_, k) => `<i class="${k === T.i ? "on" : ""}"></i>`).join("")}</span></span>
+        <span style="flex:1"></span>${T.i ? `<button class="tour-btn ghost" data-a="back">${esc(L.back)}</button>` : ""}<button class="tour-btn primary" data-a="next">${esc(last ? L.done : L.next)}</button></div>
+        ${last ? "" : `<button class="tour-skip" data-a="end">${esc(L.skip)}</button>`}`;
+      card.onclick = (e) => { const b = e.target.closest("[data-a]"); if (!b) return; ({ end: () => api.end(), back: () => api.go(-1), next: () => (last ? api.end(true) : api.go(1)) })[b.dataset.a](); };
+      if (opt.storageKey) localStorage.setItem(opt.storageKey, JSON.stringify({ step: T.i, done: false }));
+    }
+    async function show() {
+      const s = opt.steps[T.i];
+      const seq0 = ++T.seq;
+      if (s.before) { T.target = null; await s.before(); if (seq0 !== T.seq) return; }
+      const target = s.sel ? document.querySelector(s.sel) : null;
+      if (s.sel && !target) {               // skip steps whose target is missing, in the direction of travel
+        const nx = T.i + T.dir; if (nx >= 0 && nx < opt.steps.length) { T.i = nx; return show(); }
+      }
+      // the loop scrolls the page (only as far as needed) together with the spotlight
+      const seq = ++T.seq; T.target = target; T.sgoal = null; T.userScroll = false;
+      card.classList.add("swap");
+      setTimeout(() => { if (seq === T.seq) { fill(s); card.classList.remove("swap"); } }, reduced() ? 0 : 180);
+      loop();
+    }
+    function onKey(e) {
+      if (!T.active) return;
+      if (e.key === "Escape") { e.preventDefault(); api.end(); }
+      else if (e.key === "ArrowRight" || e.key === "Enter") { e.preventDefault(); T.i === opt.steps.length - 1 ? api.end(true) : api.go(1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); api.go(-1); }
+    }
+    const api = {
+      get active() { return T.active; },
+      start(i = 0) {
+        if (!opt.steps.length) return;
+        if (!T.active) { T.active = true; T.box = null; T.doc = null; T.cp = null; mount(); addEventListener("keydown", onKey, true); }
+        T.i = Math.max(0, Math.min(opt.steps.length - 1, i)); T.dir = 1; show();
+      },
+      go(d) { T.dir = d; T.i = Math.max(0, Math.min(opt.steps.length - 1, T.i + d)); show(); },
+      end(done) {
+        if (!T.active) return;
+        T.active = false; T.seq++; removeEventListener("keydown", onKey, true);
+        const els = [veil, ring, card]; els.forEach((n) => n.classList.remove("in"));
+        setTimeout(() => els.forEach((n) => n.remove()), reduced() ? 0 : 260);
+        if (opt.storageKey) localStorage.setItem(opt.storageKey, JSON.stringify({ step: T.i, done: !!done }));
+        opt.onEnd?.(!!done);
+      },
+    };
+    return api;
+  }
+  global.Tour = Tour;
+})(window);

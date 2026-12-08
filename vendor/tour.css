@@ -1,0 +1,39 @@
+/* Guided tour styles. Pairs with tour.js. Uses the skill's tokens when present (falls back otherwise). */
+.tour-veil { position: fixed; inset: 0; z-index: 140; opacity: 0; transition: opacity .3s var(--ease, cubic-bezier(.22, .8, .24, 1)); }
+.tour-veil.in { opacity: 1; }
+.tour-veil svg { width: 100%; height: 100%; display: block; }
+
+/* soft glow around the spotlight, no border; pulses once when a step arrives */
+.tour-ring { position: fixed; left: 0; top: 0; z-index: 141; pointer-events: none; opacity: 0;
+  transition: opacity .3s var(--ease, ease);
+  box-shadow: 0 0 26px 4px color-mix(in srgb, var(--focus, #3a7fc1) 38%, transparent); }
+.tour-ring.in { opacity: 1; }
+.tour-ring.pulse { animation: tour-pulse .9s var(--ease, ease) 1; }
+@keyframes tour-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--focus, #3a7fc1) 35%, transparent), 0 0 26px 4px color-mix(in srgb, var(--focus, #3a7fc1) 38%, transparent); }
+  100% { box-shadow: 0 0 0 16px transparent, 0 0 26px 4px color-mix(in srgb, var(--focus, #3a7fc1) 38%, transparent); } }
+
+/* card: placed by transform from the loop; its text fades out, swaps and rises back in */
+.tour-card { position: fixed; left: 0; top: 0; z-index: 142; width: 320px; padding: 16px 18px 14px; border: 0;
+  background: var(--paper, #fff); color: var(--ink, #1d3a50); border-radius: var(--r-l, 18px);
+  box-shadow: var(--shadow-2, 0 24px 60px -24px rgba(29, 58, 80, .35)); opacity: 0; transition: opacity .3s var(--ease, ease); will-change: transform; }
+.tour-card.in { opacity: 1; }
+.tour-card > * { transition: opacity .18s var(--ease, ease), transform .28s var(--ease, ease); }
+.tour-card.swap > * { opacity: 0; transform: translateY(6px); }
+.tour-card h4 { margin: 0 24px 6px 0; font-size: 15px; font-weight: 650; }
+.tour-card p { margin: 0 0 12px; font-size: 13px; line-height: 1.6; color: var(--ink-2, #3d6487); }
+.tour-x { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border: 0; border-radius: 8px; background: transparent; color: var(--ink-3, #6b92b8); font-size: 18px; cursor: pointer; }
+.tour-x:hover { background: var(--paper-2, #f6f9fd); }
+.tour-row { display: flex; align-items: center; gap: 8px; }
+.tour-prog { font-size: 12px; color: var(--ink-3, #6b92b8); font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 6px; }
+.tour-dots { display: flex; gap: 3px; }
+.tour-dots i { width: 5px; height: 5px; border-radius: 3px; background: var(--line, #d4e2ef); transition: background .3s, width .35s cubic-bezier(.34, 1.56, .64, 1); }
+.tour-dots i.on { width: 12px; background: var(--accent-fill, #8cbde8); }
+.tour-btn { height: 28px; padding: 0 12px; border: 0; border-radius: 8px; font: 600 12.5px inherit; cursor: pointer; transition: transform .18s cubic-bezier(.34, 1.56, .64, 1), background .2s; }
+.tour-btn:active { transform: scale(.94); }
+.tour-btn.ghost { background: var(--paper-2, #f6f9fd); color: var(--ink, #1d3a50); }
+.tour-btn.primary { background: var(--accent-soft, #e3f0fb); color: var(--accent, #2f6fae); font-weight: 650; }
+.tour-btn.primary:hover { background: color-mix(in srgb, var(--accent-fill, #8cbde8) 40%, var(--paper, #fff)); }
+.tour-skip { margin-top: 8px; border: 0; background: none; padding: 0; color: var(--ink-3, #6b92b8); font-size: 12px; cursor: pointer; }
+.tour-skip:hover { color: var(--accent, #2f6fae); }
+@media (prefers-reduced-motion: reduce) { .tour-veil, .tour-ring, .tour-card, .tour-card > * { transition: none !important; animation: none !important; } }

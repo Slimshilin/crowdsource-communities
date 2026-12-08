@@ -1,0 +1,210 @@
+@font-face { font-family: "Inter"; src: url("../vendor/fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("../vendor/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+/* 小清新 design tokens. Paste into a new page's stylesheet. */
+:root {
+  color-scheme: light;
+  --bg: #f0f6fc; --paper: #ffffff; --paper-2: #f6f9fd; --wash: #e6f0fa;
+  --line: #d4e2ef; --line-2: #e6eef7;
+  --ink: #1d3a50; --ink-2: #3d6487; --ink-3: #6b92b8; --focus: #3a7fc1;
+  --accent: #2f6fae; --accent-soft: #e3f0fb; --accent-pastel: #b7d9f4;
+  --accent-fill: #8cbde8;   /* the accent as a fill: bars, ticks, checked boxes, playheads, lit edges. --accent itself is text only */
+
+  --mint: #a9dccb;    --mint-soft: #e2f4ed;    --mint-deep: #24806a;
+  --iris: #c9c0ef;    --iris-soft: #eeebfb;    --iris-deep: #5a49b5;
+  --apricot: #f6cfa8; --apricot-soft: #fdf0e2; --apricot-deep: #9a5718;
+  --sky-soft: #e3f0f9; --sky-deep: #2f6f9f; --blossom-soft: #fcebec;
+
+  /* categorical series: light fills for marks; the -ink shades are for their labels only */
+  --series-1: #6fcfa8; --series-2: #a99cf0; --series-3: #f2b77a;
+  --series-1-ink: #1f7f62; --series-2-ink: #5a49b5; --series-3-ink: #9a5718;
+
+  /* verdicts / status: always icon + label, same colours everywhere */
+  --ok: #2c7f50;   --ok-soft: #e1f3e7;
+  --warn: #9d6512; --warn-soft: #fbf0d6; --warn-mark: #d9a33a;
+  --bad: #b83c52;  --bad-soft: #fbe5e8;  --bad-mark: #ec8fa1;
+  --mute-soft: #e8f3fb;
+
+  /* numeric fills: one hue per sign, magnitude = alpha (see patterns.md softFill) */
+  --fill-pos: 72, 199, 130; --fill-neg: 240, 104, 124; --fill-a: .3;
+  /* opaque score fills: mix lo → hi in oklch by |x|^.85; both ends are clear hues, so no value ever turns grey */
+  --fill-pos-lo: #e2f6eb; --fill-pos-hi: #8fdcb3; --fill-neg-lo: #fde8ec; --fill-neg-hi: #f4a7b5;
+  --d-mid: #eaf3fc;                           /* score exactly in the middle (0.5 / Δ 0): pale sky, not grey */
+  --both-zero: #a9d3f2;                       /* both values zero */
+  --na-bg: #a9cdf1; --na-x: #ffffff;          /* no usable value: soft sky tile + white × (never grey) */
+  --ran: #c2dcf5;                             /* ran but unscored */
+  /* skipped by design: one flat pale tint per reason; never stripes, nothing drawn inside */
+  --skip-h: #e4e3fb; --skip-o: #dcedfb; --skip-ho: #f2e3f8; --skip-bg: #ffffff;
+  --v-disagree: #e6d6f6;  /* reviewers disagree: one flat tint; direction goes in words */
+  --missing: #c26b7a;                         /* missing: ink of the rose family */
+  --missing-fill: #e9a8b3; --notjudged-fill: #d4e6fb;   /* missing = rose tile + white ×; not judged = flat pale periwinkle */
+  --napp: #e8f3fd;                            /* not applicable: faint flat tile */
+
+  /* verdict fills for tiles and matrix cells (chips keep --ok-soft / --warn-soft / --bad-soft) */
+  --v-accept: #8fd9b0; --v-revise: #f5c88c; --v-reject: #f19aa8; --v-none: #dcd4f5;
+  /* activity levels (discrete, GitHub-style): one hue, 0 = nothing, 4 = most; swap the hue per meaning */
+  --lv-0: #e3f0fb; --lv-1: #d2f0e0; --lv-2: #ade3c6; --lv-3: #86d5ab; --lv-4: #62c592;
+  /* absent states beyond the score ones */
+  --nodata: #d9eafb;      /* no data by design (e.g. a format without scores): fainter flat tile */
+  --notjudged: #86a9cf;   /* not judged yet (ink); its tile is --notjudged-fill */
+  --fill-floor: .08;      /* minimum alpha added to any score fill so low values never vanish */
+
+  /* four-way outcome grid: both good / verdict good only / target only / both bad */
+  --q-g: #7fd6a5; --q-b: #9ccbf2; --q-o: #f7c08a; --q-r: #f29aa6;
+  --mx-fill: 55%;   /* how much of a category colour a matrix cell shows: color-mix(in srgb, var(--c) var(--mx-fill), var(--paper)), opaque */
+
+  /* people / extra categories: hues that carry no other meaning */
+  --rc-peony: #f28fcf; --rc-orchid: #cf8ff0; --rc-lemon: #e8cc3f; --rc-turquoise: #3fcfd2; --rc-lime: #b8d63e;
+  /* use as fill rgba(hue, .2) with a darker ink of the same hue */
+
+  /* highlights: translucent, rounded, merged, never stacked */
+  --hl-sel:   rgba(64, 156, 245, .11);  /* selected item */
+  --hl-focus: rgba(64, 156, 245, .17);  /* the clicked citation */
+  --hl-mark:  rgba(64, 156, 245, .32);  /* exact phrase inside it */
+  --hl-hit:   rgba(255, 152, 56, .18);  /* other ranges of the same item */
+  --hit-ink:  #b4610f;
+  --cited:    #b3a6f0;                  /* "cited elsewhere": 6px gutter dot, not a fill */
+  --up-s: rgba(60, 190, 150, .16); --down-s: rgba(255, 152, 56, .18); --cf-s: rgba(230, 110, 135, .14);
+
+  /* chart families (fill / stroke) */
+  --viz-reward: rgba(111, 208, 156, .38); --viz-reward-line: #6cc497;
+  --viz-run:    rgba(172, 158, 232, .36); --viz-run-line: #a594e4;
+  --viz-size:   rgba(246, 190, 140, .42); --viz-size-line: #e8a873;
+  --viz-base:   rgba(140, 190, 232, .42); --viz-base-line: #7fb2dc; --viz-median: #7fb2dc;
+
+  --shadow-1: 0 1px 0 rgba(29, 58, 80, .04), 0 6px 18px -10px rgba(29, 58, 80, .18);
+  --shadow-2: 0 24px 60px -24px rgba(29, 58, 80, .35);
+  /* radius grows with size (continuous-corner feel); nested shapes: inner = outer − padding */
+  --r-xs: 5px;   /* ≤ 20px tall: tags, small swatches, matrix cells */
+  --r-s: 10px;   /* 30–36px: buttons, chips, inputs */
+  --r-m: 11px;   /* 36–48px: segmented tracks, menus, toasts */
+  --r-l: 18px;   /* cards and panels */
+  --r-xl: 30px;  /* sheets, drawers, hero cards */
+  --r-pill: 999px;
+
+  --f-ui: "Inter", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --f-code: "JetBrains Mono", "SF Mono", ui-monospace, Menlo, Consolas, "PingFang SC", monospace;
+  --ease: cubic-bezier(.22, .8, .24, 1);
+}
+/* dark: fresh and clean at the right brightness — one clear, slightly lifted blue-navy family (not charcoal,
+   not near-black, not grey; every fill is a clear hue, nothing slate or muddy), soft off-white ink, data fills as translucent washes of the light-mode pastels.
+   Never neon blocks, never brown or maroon. Contrast on --paper: ink 11.8:1, ink-2 8.3:1, ink-3 5.9:1. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #142638; --paper: #1a2f45; --paper-2: #1f364e; --wash: #233d58;
+  --line: #2f4b68; --line-2: #284360;
+  --ink: #e6f0f8; --ink-2: #b4d0e8; --ink-3: #8fb3d4; --focus: #8cc6f2;
+  --accent: #9fd0f7; --accent-soft: rgba(140, 198, 242, .16); --accent-pastel: rgba(140, 198, 242, .34); --accent-fill: #6fa8dc;
+  --mint: rgba(130, 214, 186, .42);  --mint-soft: rgba(130, 214, 186, .14);  --mint-deep: #9be3c8;
+  --iris: rgba(186, 174, 246, .42);  --iris-soft: rgba(186, 174, 246, .15);  --iris-deep: #cbc2fb;
+  --apricot: rgba(246, 196, 148, .42); --apricot-soft: rgba(246, 196, 148, .14); --apricot-deep: #f3c99e;
+  --sky-soft: rgba(140, 198, 242, .14); --sky-deep: #a8d4f5; --blossom-soft: rgba(244, 168, 184, .14);
+  --series-1: #5cc7a4; --series-2: #a797ee; --series-3: #ecaa66;
+  --series-1-ink: #9be3c8; --series-2-ink: #cbc2fb; --series-3-ink: #f3c99e;
+  --ok: #93dcb2; --ok-soft: rgba(120, 214, 160, .16); --warn: #efcb86; --warn-soft: rgba(240, 200, 120, .16); --warn-mark: #e2b55e;
+  --bad: #f2aebb; --bad-soft: rgba(242, 150, 170, .16); --bad-mark: #e8889c; --mute-soft: rgba(140, 198, 242, .1);
+  --fill-pos: 120, 220, 170; --fill-neg: 245, 145, 165; --fill-a: .52; --d-mid: #4d86c4;
+  /* dark: magnitude runs from a clear mid tone to a bright pastel; never a wash over navy */
+  --fill-pos-lo: #3c9f82; --fill-pos-hi: #8fe8bf; --fill-neg-lo: #b5638f; --fill-neg-hi: #f7a6b8;
+  --both-zero: #7fb6ea; --na-bg: #79a9de; --na-x: #f2f7fc;
+  --ran: #3c6a99; --skip-h: #9ea4ec; --skip-o: #3d78ad; --skip-ho: #9a7ccc; --skip-bg: #1a2f45; --missing: #ee9fad; --napp: #2b5381; --v-disagree: #a690e6;
+  /* warm hues laid translucently over navy turn grey or brown, so dark matrix cells use near-solid pastels */
+  --q-g: #5fbf96; --q-b: #6f9fd0; --q-o: #dd9a7c; --q-r: #cc87a2; --mx-fill: 88%;
+  --v-accept: #5fbf96; --v-revise: #e0ae6c; --v-reject: #d98a9c; --v-none: #a99ff0;
+  --lv-0: #244b72; --lv-1: #2a7a62; --lv-2: #3a9c78; --lv-3: #56bc8f; --lv-4: #82e0b2;
+  --nodata: #30598a; --notjudged: #8db6dd; --fill-floor: .2; --missing-fill: #e08a9e; --notjudged-fill: #4a73b0;
+  --hl-sel: rgba(120, 190, 250, .14); --hl-focus: rgba(120, 190, 250, .22); --hl-mark: rgba(120, 190, 250, .4);
+  /* related range: an orange wash goes grey on navy, so dark uses lilac; the cited dot turns peach (opaque, tiny) */
+  --hl-hit: rgba(186, 174, 246, .28); --hit-ink: #d6ccff; --cited: #f3b98c;
+  --viz-reward: rgba(120, 220, 170, .36); --viz-run: rgba(186, 174, 246, .36); --viz-size: rgba(246, 196, 148, .38);
+  --viz-base: rgba(140, 198, 242, .38); --viz-median: #9fd0f7;
+  --shadow-1: 0 1px 0 rgba(6, 16, 28, .25), 0 8px 22px -12px rgba(6, 16, 28, .6);
+  --shadow-2: 0 30px 70px -20px rgba(6, 16, 28, .7);
+}
+
+/* ---------------------------------------------------------------- colour themes
+   The reader picks a theme colour (data-accent on <html>) on top of light / dark. A theme changes the chrome
+   only: page and panel tints, the accent (links, selection, focus, tabs, toggles, sliders, the tour spotlight)
+   and the highlight washes. It never changes what carries meaning in the data: verdicts, score ramps, absent
+   states, people and series colours stay the same in every theme. Every theme stays 小清新: light, bright,
+   soft, washes translucent, nothing grey or muddy. Sky (no data-accent) is the default.
+   Dark keeps the clear navy surfaces of every theme (warm tints over navy turn brown); only the cool themes
+   lean the navy slightly toward their hue. Where a theme sits near a data hue, its washes move away from it
+   (peach: "other ranges" turns lilac instead of orange).
+   The selectors also match any element with data-accent, so a picker can preview a theme on its own swatch. */
+:root { --glow: rgba(64, 156, 245, .55); --hl-rgb: 64, 156, 245; }
+:root[data-theme="dark"] { --glow: rgba(170, 215, 250, .6); --hl-rgb: 120, 190, 250; }
+:root[data-accent="lagoon"], [data-accent="lagoon"] {
+  --bg: #eef8f9; --paper-2: #f5fbfb; --wash: #e1f2f4; --line: #cfe6ea; --line-2: color-mix(in srgb, #cfe6ea 55%, #fff);
+  --accent: #1f7383; --accent-soft: #dff3f5; --accent-pastel: #ade3ea; --accent-fill: #7ccfdb; --focus: #2b8fa0;
+  --hl-rgb: 40, 175, 195; --hl-sel: rgba(40, 175, 195, .11); --hl-focus: rgba(40, 175, 195, .17); --hl-mark: rgba(40, 175, 195, .32); --glow: rgba(40, 175, 195, .55);
+}
+:root[data-theme="dark"][data-accent="lagoon"], :root[data-theme="dark"] [data-accent="lagoon"] {
+  --bg: #11262c; --paper: #17323a; --paper-2: #1c3a43; --wash: #22444e; --line: #2d5560;
+  --accent: #8fe0ea; --accent-soft: rgba(120, 210, 225, .16); --accent-pastel: rgba(120, 210, 225, .34); --accent-fill: #5cbccb; --focus: #8fe0ea;
+  --hl-rgb: 120, 210, 225; --hl-sel: rgba(120, 210, 225, .14); --hl-focus: rgba(120, 210, 225, .22); --hl-mark: rgba(120, 210, 225, .4); --glow: rgba(120, 210, 225, .6);
+}
+:root[data-accent="periwinkle"], [data-accent="periwinkle"] {
+  --bg: #f1f3fd; --paper-2: #f7f8fe; --wash: #e7eafb; --line: #d6dbf3; --line-2: color-mix(in srgb, #d6dbf3 55%, #fff);
+  --accent: #3c4fae; --accent-soft: #e6e9fb; --accent-pastel: #c1c8f4; --accent-fill: #98a4ea; --focus: #5363c9;
+  --hl-rgb: 95, 110, 235; --hl-sel: rgba(95, 110, 235, .11); --hl-focus: rgba(95, 110, 235, .17); --hl-mark: rgba(95, 110, 235, .32); --glow: rgba(95, 110, 235, .55);
+}
+:root[data-theme="dark"][data-accent="periwinkle"], :root[data-theme="dark"] [data-accent="periwinkle"] {
+  --bg: #151d36; --paper: #1b2645; --paper-2: #212d52; --wash: #27345e; --line: #33406f;
+  --accent: #b4bdf7; --accent-soft: rgba(150, 160, 245, .16); --accent-pastel: rgba(150, 160, 245, .34); --accent-fill: #8592e6; --focus: #b4bdf7;
+  --hl-rgb: 150, 160, 245; --hl-sel: rgba(150, 160, 245, .14); --hl-focus: rgba(150, 160, 245, .22); --hl-mark: rgba(150, 160, 245, .4); --glow: rgba(150, 160, 245, .6);
+}
+:root[data-accent="lavender"], [data-accent="lavender"] {
+  --bg: #f6f2fd; --paper-2: #faf7fe; --wash: #efe7fb; --line: #e1d6f3; --line-2: color-mix(in srgb, #e1d6f3 55%, #fff);
+  --accent: #6a3fae; --accent-soft: #f0e8fb; --accent-pastel: #d8c4f4; --accent-fill: #b897ea; --focus: #8257c9;
+  --hl-rgb: 150, 105, 235; --hl-sel: rgba(150, 105, 235, .11); --hl-focus: rgba(150, 105, 235, .17); --hl-mark: rgba(150, 105, 235, .32); --glow: rgba(150, 105, 235, .55);
+}
+:root[data-theme="dark"][data-accent="lavender"], :root[data-theme="dark"] [data-accent="lavender"] {
+  --bg: #1b1a35; --paper: #232144; --paper-2: #292750; --wash: #302d5c; --line: #3d3878;
+  --accent: #cdb5f7; --accent-soft: rgba(185, 160, 245, .16); --accent-pastel: rgba(185, 160, 245, .34); --accent-fill: #a586e6; --focus: #cdb5f7;
+  --hl-rgb: 185, 160, 245; --hl-sel: rgba(185, 160, 245, .14); --hl-focus: rgba(185, 160, 245, .22); --hl-mark: rgba(185, 160, 245, .4); --glow: rgba(185, 160, 245, .6);
+}
+:root[data-accent="sakura"], [data-accent="sakura"] {
+  --bg: #fcf3f7; --paper-2: #fdf8fa; --wash: #f9e8f0; --line: #efd8e3; --line-2: color-mix(in srgb, #efd8e3 55%, #fff);
+  --accent: #a53a6e; --accent-soft: #fbe7f0; --accent-pastel: #f3c2d8; --accent-fill: #eb9cc0; --focus: #c4548a;
+  --hl-rgb: 236, 110, 160; --hl-sel: rgba(236, 110, 160, .11); --hl-focus: rgba(236, 110, 160, .17); --hl-mark: rgba(236, 110, 160, .32); --glow: rgba(236, 110, 160, .55);
+}
+:root[data-theme="dark"][data-accent="sakura"], :root[data-theme="dark"] [data-accent="sakura"] {
+  --bg: #142638; --paper: #1a2f45; --paper-2: #1f364e; --wash: #233d58; --line: #2f4b68;
+  --accent: #f6b3cf; --accent-soft: rgba(240, 150, 190, .16); --accent-pastel: rgba(240, 150, 190, .34); --accent-fill: #e08ab0; --focus: #f6b3cf;
+  --hl-rgb: 240, 150, 190; --hl-sel: rgba(240, 150, 190, .14); --hl-focus: rgba(240, 150, 190, .22); --hl-mark: rgba(240, 150, 190, .4); --glow: rgba(240, 150, 190, .6);
+}
+:root[data-accent="peach"], [data-accent="peach"] {
+  --bg: #fdf5ef; --paper-2: #fef9f5; --wash: #fbebdf; --line: #f1dccd; --line-2: color-mix(in srgb, #f1dccd 55%, #fff);
+  --accent: #a3561f; --accent-soft: #fdeadb; --accent-pastel: #f8cfae; --accent-fill: #f2ad7e; --focus: #c46c2c;
+  --hl-rgb: 245, 150, 90; --hl-sel: rgba(245, 150, 90, .11); --hl-focus: rgba(245, 150, 90, .17); --hl-mark: rgba(245, 150, 90, .32); --glow: rgba(245, 150, 90, .55);
+  --hl-hit: rgba(150, 120, 235, .2); --hit-ink: #5a49b5;
+}
+:root[data-theme="dark"][data-accent="peach"], :root[data-theme="dark"] [data-accent="peach"] {
+  --bg: #142638; --paper: #1a2f45; --paper-2: #1f364e; --wash: #233d58; --line: #2f4b68;
+  --accent: #ffc9a3; --accent-soft: rgba(245, 180, 130, .16); --accent-pastel: rgba(245, 180, 130, .34); --accent-fill: #f0a06e; --focus: #ffc9a3;
+  --hl-rgb: 245, 180, 130; --hl-sel: rgba(245, 180, 130, .14); --hl-focus: rgba(245, 180, 130, .22); --hl-mark: rgba(245, 180, 130, .4); --glow: rgba(245, 180, 130, .6);
+}
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.62 var(--f-ui);
+  font-feature-settings: "cv11", "ss01"; -webkit-font-smoothing: antialiased; }
+.num, .tnum { font-variant-numeric: tabular-nums; }
+/* scrollbars: thin, rounded, a light tint of the theme — never the system's grey rectangles. The track is
+   transparent so a scrolling area keeps its own background; the thumb gets a little stronger on hover. */
+* { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--accent-fill) 55%, transparent) transparent; }
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: transparent; }
+*::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--accent-fill) 45%, transparent); border-radius: 999px; border: 3px solid transparent; background-clip: padding-box; }
+*::-webkit-scrollbar-thumb:hover { background-color: color-mix(in srgb, var(--accent-fill) 75%, transparent); }
+*::-webkit-scrollbar-corner { background: transparent; }
+/* range sliders: pale track, light knob; the browser default draws a dark track */
+input[type="range"] { -webkit-appearance: none; appearance: none; height: 16px; background: transparent; cursor: pointer; }
+input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: var(--accent-pastel); }
+input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: var(--accent-pastel); }
+input[type="range"]::-moz-range-progress { height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--focus) 55%, #fff); }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5px; border-radius: 50%; border: 0;
+  background: color-mix(in srgb, var(--focus) 55%, #fff); box-shadow: 0 1px 4px rgba(29, 58, 80, .22); transition: transform .18s var(--ease, ease); }
+input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; border: 0; background: color-mix(in srgb, var(--focus) 55%, #fff); box-shadow: 0 1px 4px rgba(29, 58, 80, .22); }
+input[type="range"]:hover::-webkit-slider-thumb, input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.18); }
+.v-Accept { background: var(--ok-soft); color: var(--ok); }
+.v-Revise { background: var(--warn-soft); color: var(--warn); }
+.v-Reject { background: var(--bad-soft); color: var(--bad); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

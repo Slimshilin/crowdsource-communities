@@ -1,0 +1,296 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "community.schema.json",
+  "title": "Community",
+  "description": "One AI community or contribution effort. Allowed values for formats, builds, status, credit, level, commitment, skills, domains and regions are listed under 'vocab' in data/communities.json; scripts/validate.py checks them.",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "org",
+    "formats",
+    "builds",
+    "status",
+    "summary",
+    "contribute",
+    "credit",
+    "level",
+    "commitment",
+    "skills",
+    "domains",
+    "channels",
+    "verify",
+    "checked"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Stable slug, used in URLs."
+    },
+    "name": {
+      "type": "string"
+    },
+    "org": {
+      "type": "string",
+      "description": "Who runs it."
+    },
+    "status": {
+      "type": "string"
+    },
+    "started": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$",
+      "description": "YYYY, YYYY-MM or YYYY-MM-DD. null when unknown."
+    },
+    "ended": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^\\d{4}(-\\d{2}(-\\d{2})?)?$"
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 400
+    },
+    "summary_zh": {
+      "type": "string",
+      "maxLength": 400,
+      "description": "Optional. Simplified Chinese translation of summary."
+    },
+    "contribute": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Steps a newcomer follows, in order."
+    },
+    "contribute_zh": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Optional. Simplified Chinese translation of contribute, same length and order."
+    },
+    "asks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "What people contribute (tasks, questions, code, recordings …)."
+    },
+    "credit": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "credit_note": {
+      "type": "string"
+    },
+    "level": {
+      "type": "string"
+    },
+    "commitment": {
+      "type": "string"
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "domains": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "channels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "label",
+          "url"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "website",
+              "github",
+              "discord",
+              "paper",
+              "contribute",
+              "forum",
+              "x",
+              "slack",
+              "mailing-list"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "date",
+          "label"
+        ],
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "calls": {
+      "type": "array",
+      "description": "Dated or rolling calls for contributions. opens and closes are YYYY, YYYY-MM or YYYY-MM-DD. closes null with opens null: rolling (accepts work any time). closes null with a future opens: expected to open then; deadline not published.",
+      "items": {
+        "type": "object",
+        "required": [
+          "title",
+          "url"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "opens": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "closes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "note": {
+            "type": "string"
+          },
+          "format": {
+            "type": "string",
+            "description": "Key of vocab.format; defaults to the community's first format."
+          },
+          "reward": {
+            "type": "string",
+            "description": "What a contributor gets, in a few plain words."
+          },
+          "reward_zh": {
+            "type": "string",
+            "description": "Chinese form of reward."
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "description": "Optional. Pages the entry's facts were taken from.",
+      "items": {
+        "type": "object",
+        "required": [
+          "label",
+          "url"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          }
+        }
+      }
+    },
+    "regions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Optional. Where contributors can come from or where the effort is focused; values from vocab.regions. 'Global' means anyone online."
+    },
+    "eligibility": {
+      "type": "string",
+      "description": "Optional. Short plain statement of who can take part, e.g. 'Anyone 16+'. Only when a source states it."
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Optional. Other names, acronyms or Chinese names people may search for."
+    },
+    "verify": {
+      "enum": [
+        "checked",
+        "secondary",
+        "unchecked"
+      ],
+      "description": "checked: confirmed on an official page on the 'checked' date. secondary: from news or an aggregator. unchecked: from papers or project pages, not re-checked."
+    },
+    "checked": {
+      "type": "string",
+      "format": "date"
+    },
+    "labels": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Specific subject words (e.g. CUDA, medicine, chemistry) used by search and matching; not shown as filters."
+    },
+    "formats": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "description": "How people take part, main one first. Keys of vocab.format."
+    },
+    "builds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "description": "What the work becomes. Keys of vocab.builds."
+    },
+    "recurring": {
+      "type": "boolean",
+      "description": "Runs in rounds. Once the last call closes, the site shows it as 'Between rounds'."
+    },
+    "host": {
+      "enum": [
+        "community",
+        "company"
+      ],
+      "description": "Who runs it. 'company' puts it in the separate block for company hackathons and challenges."
+    }
+  }
+}

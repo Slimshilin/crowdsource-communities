@@ -1,0 +1,146 @@
+/* What changed: every change of the 8 Dec 2026 round, grouped by area, each with a link to where it can be tried.
+   Numbers that can be counted from the data are counted live, so the page stays true after later edits. */
+(function () {
+  const A = window.App, { $, $$, esc, T } = A;
+
+  const AREAS = [
+    { k: "sort", t: ["Sorted by how you take part", "按参与方式分类"] },
+    { k: "opps", t: ["Opportunities page", "参与机会页"] },
+    { k: "home", t: ["Home", "首页"] },
+    { k: "data", t: ["Data refresh", "数据更新"] },
+    { k: "detail", t: ["Matching and details", "匹配与详情"] },
+    { k: "limit", t: ["Still limited", "仍有局限"] },
+  ];
+
+  /* go: a hash to open; act: a named action instead of a link */
+  function items(S) {
+    return [
+      { a: "sort", t: ["Eleven formats in four groups", "四组共十一种参与方式"], go: "#/about?s=formats",
+        d: ["The old “kind” mixed what a project makes with how you join it. Now every entry and every call has a format: tasks and questions, open source, quick crowd tasks, competitions, hackathons, bounties, grants, fellowships, research groups, volunteer projects, and courses and clubs.",
+            "原来的“类型”把项目做什么和怎么参与混在一起。现在每个条目和每个征集都有参与方式：出题与任务、开源贡献、轻量众包、竞赛、黑客松、悬赏、资助、fellowship、研究社区、志愿项目，以及课程与社团。"] },
+      { a: "sort", t: ["What the work becomes, as a second axis", "“成果是什么”成为第二个维度"], go: "#/directory?bd=environment",
+        d: ["Benchmark, dataset, RL environment, software, model, research, apps, or your own skills. A competition that builds a benchmark and a task call for one are now told apart.",
+            "Benchmark、数据集、RL environment、软件、模型、研究、应用，或个人技能。为 benchmark 办的竞赛和为它征集任务现在可以区分开。"] },
+      { a: "sort", t: ["How the formats differ, side by side", "各种方式的并排比较"], go: "#/about?s=formats", sel: "#formats",
+        d: ["One table: who can take part, the time it takes, team size and the usual reward, with counts that open the matching rows. Hovering any format tag shows the same summary.",
+            "一张表：谁能参加、需要多久、团队规模和常见回报，数字可打开对应的行。悬停任何参与方式标签也会显示同样的摘要。"] },
+      { a: "opps", t: [`${S.opps} opportunities in one list`, `${S.opps} 个机会集中在一张列表`], go: "#/opps",
+        d: ["Every call plus every community you can join without a call, one row each, replacing the old Open calls page. Old links still work.",
+            "所有征集，加上无需征集即可加入的社区，每个一行，取代原来的征集页。旧链接仍然有效。"] },
+      { a: "opps", t: ["A simpler filter bar", "更简洁的筛选栏"], go: "#/opps",
+        d: ["One filter bar on top (a pill per question, picked choices as removable chips), rows grouped by when you can start, and the selected one on the right with its deadline, reward and call page. Arrow keys move through rows. On smaller screens the details open in the side panel.",
+            "顶部一条筛选栏（每个问题一个按钮，已选项显示为可删除的标签），列表按什么时候能开始分组，右边显示选中的机会：截止日期、回报和征集页面。方向键可上下移动。小屏幕上详情会在侧边面板打开。"] },
+      { a: "opps", t: ["Quick picks", "快速筛选"], go: "#/opps?cr=coauthor",
+        d: ["One click for closing in 14 days, co-authorship, paid or prizes, beginner-friendly, and no application needed.",
+            "一键筛选：14 天内截止、论文署名、有报酬或奖金、新手友好、无需申请。"] },
+      { a: "opps", t: ["Rewards on every row", "每行都写明回报"], go: "#/opps?g=format",
+        d: [`${S.rewards} calls now state their reward in plain words, such as “$2,000 per task and co-authorship” or “£15,000 stipend”, in English and Chinese.`,
+            `${S.rewards} 个征集现在用直白的话写明回报，例如“每个任务 2,000 美元并署名”或“1.5 万英镑津贴”，中英文都有。`] },
+      { a: "home", t: ["One type scale and shipped fonts", "统一字号并内置字体"], go: "#/home",
+        d: ["Inter and JetBrains Mono ship with the site; text uses nine sizes and three weights, every caps label one style, and corners follow the height of each shape.",
+            "网站内置 Inter 和 JetBrains Mono 字体；文字只用九种字号和三种字重，所有大写小标签同一种样式，圆角大小随形状高度变化。"] },
+      { a: "home", t: ["A front page for the public", "面向公众的首页"], go: "#/home", sel: ".hstats",
+        d: ["One headline, one search, four numbers that open filtered lists, and a card to page through calls worth a look.",
+            "一个标题、一个搜索框、四个可以点开筛选列表的数字，以及一张可以翻看值得关注的征集的卡片。"] },
+      { a: "home", t: ["Four ways in", "四种参与方式"], go: "#/home", sel: ".fams",
+        d: ["The eleven formats in four cards, each row with today's open count and a short bar, instead of eleven long cards.",
+            "十一种参与方式放进四张卡片，每行显示今天开放的数量和一条短进度条，取代原来的十一张长卡片。"] },
+      { a: "home", t: ["Two charts", "两张图表"], go: "#/home", sel: ".charts",
+        d: ["What each format gives back (a flow from formats to credit kinds; click a band to open those rows), and deadlines per week for the next ten weeks (click a bar to list them).",
+            "每种方式的回报（从参与方式流向回报类型，点击一条线打开对应的行），以及未来十周每周的截止日期（点击柱子列出）。"] },
+      { a: "home", t: ["Company hackathons in their own block", "公司黑客松单独成块"], go: "#/opps?h=company",
+        d: ["Events run by companies (Kaggle, Devpost, Starfield Labs, Mistral, Hartford) are marked host: company, kept out of the main counts and shown together on Home and at the end of Opportunities.",
+            "公司举办的活动（Kaggle、Devpost、Starfield Labs、Mistral、Hartford）标为 host: company，不计入主要数字，在首页和参与机会页末尾集中显示。"] },
+      { a: "detail", t: ["Accounts (preview)", "账号（预览版）"], go: "#/account",
+        d: ["Sign up as a contributor or organizer, follow formats, topics and communities, choose alerts, see what your alerts would include, and save events you list. In this preview it all stays in the browser; a sign-in service plugs into js/auth.js later.",
+            "可以以贡献者或组织者身份注册，关注参与方式、领域和社区，选择提醒方式，查看提醒会包含什么，并保存你提交的活动。预览版的数据都留在浏览器中；之后可以在 js/auth.js 接入登录服务。"] },
+      { a: "data", t: ["Deadlines count from today", "截止日期按今天计算"], go: "#/about?s=formats",
+        d: ["Before, the site counted days from the date the data was last edited, so a call that closed on 6 Dec still read “closes today” two days later. Now it uses the reader's date, and statuses follow the call dates by fixed rules, shown as a ladder on the About page.",
+            "以前网站按数据最后编辑的日期计算天数，所以 12 月 6 日截止的征集两天后仍显示“今天截止”。现在按读者当天的日期计算，状态按固定规则跟随征集日期变化，规则以阶梯图显示在“关于”页。"] },
+      { a: "data", t: [`New status: between rounds (${S.between})`, `新状态：两轮之间（${S.between} 个）`], go: "#/directory?st=between",
+        d: ["Programs and competitions that run every year are no longer “closed” after a round ends. They show as between rounds until the next one is announced.",
+            "每年举办的项目和竞赛在一轮结束后不再显示为“已结束”，而是显示为两轮之间，直到下一轮公布。"] },
+      { a: "data", t: [`${S.n - 237} communities and ${S.calls - 74} calls added`, `新增 ${S.n - 237} 个社区和 ${S.calls - 74} 个征集`], go: "#/opps?w=soon,open",
+        d: ["Science's Last Exam, FrontierPhysics, AutoRLBench, ARGUS, Kaggle competitions, tinygrad bounties, three grant programs, the Build on SGLang hackathon, Apart's next sprint, the AMD physical-AI challenge on Zindi, the MLH spring batch, and more.",
+            "新增 Science's Last Exam、FrontierPhysics、AutoRLBench、ARGUS、Kaggle 竞赛、tinygrad 悬赏、三个资助项目、Build on SGLang 黑客松、Apart 的下一场 sprint、Zindi 上的 AMD 物理 AI 挑战赛、MLH 春季批次等。"] },
+      { a: "data", t: [`${S.today} entries re-checked on 8 Dec`, `${S.today} 个条目于 12 月 8 日复核`], go: "#/directory?vf=checked",
+        d: ["Harbor-Index v2.0 takes adapters for co-authorship; ARC Prize 2026 has ended; GSoC 2027 dates are published; Prime Intellect's bounty sheet is closed; First Proof Batch 4 takes entries until 9 Dec; MATS and SPAR dates are confirmed; OSPP now takes applications all year.",
+            "Harbor-Index v2.0 接收 adapter 并给署名；ARC Prize 2026 已结束；GSoC 2027 日程已公布；Prime Intellect 的悬赏表已关闭；First Proof 第 4 批报名截至 12 月 9 日；MATS 和 SPAR 日期已确认；开源之夏现在全年接受申请。"] },
+      { a: "detail", t: ["Compare side by side", "并排比较"], go: "#/opps?o=mats~0", sel: "#odet .js-cmp",
+        d: ["Press + Compare on up to four opportunities; a tray at the bottom collects them and opens one table with format, dates, reward, who can join, experience, time, team and the first step.",
+            "在最多四个机会上点“+ 比较”；底部的托盘会收集它们，并打开一张表，列出参与方式、日期、回报、谁能参加、经验、时间、团队和第一步。"] },
+      { a: "detail", t: ["Chinese for every call", "每个征集都有中文"], act: "lang",
+        d: ["Call notes and rewards now have Chinese text too, so a call reads fully in 中文 mode. Call titles stay as the organisers wrote them.", "征集说明和回报现在也有中文，在中文模式下可以完整阅读。征集标题保留主办方的原文。"] },
+      { a: "detail", t: ["Match by how you want to take part", "按你想要的参与方式匹配"], go: "#/match",
+        d: ["Pick formats such as competitions or fellowships, or write “hackathon” or “internship” in your description. The format is worth 15 points.",
+            "可以选择竞赛、fellowship 等参与方式，或在描述里写“黑客松”“实习”。参与方式占 15 分。"] },
+      { a: "detail", t: ["The call comes first", "征集放在最前面"], go: "#/opps?o=frontierphysics~0",
+        d: ["When you open an opportunity, its call sits at the top with days left, the reward and the call page; the community's other calls and details follow.",
+            "打开一个机会时，征集放在最上方，显示剩余天数、回报和征集页面，后面是该社区的其他征集和详情。"] },
+      ...(S.unclear ? [{ a: "limit", t: [`${S.unclear} entries still “Status unclear”`, `仍有 ${S.unclear} 个“状态待确认”`], go: "#/directory?st=check",
+        d: ["Their pages give no current date or call.", "它们的页面没有当前日期或征集信息。"] }] : []),
+      { a: "limit", t: [`${S.n - S.checked} entries not confirmed on an official page`, `${S.n - S.checked} 个条目未在官方页面确认`], go: "#/directory?vf=secondary,unchecked",
+        d: ["They come from news, aggregators or papers; each says so in its details. Most are past efforts kept for their history.", "它们来自新闻、汇总网站或论文，详情中都有说明。大多是保留历史记录的已结束项目。"] },
+      { a: "limit", t: ["Some summaries mention past dates", "部分简介提到过去的日期"], act: "none",
+        d: ["Statuses and deadlines update themselves, but summary text is written by hand and can mention a round that has passed.", "状态和截止日期会自动更新，但简介是手写的，可能提到已经过去的轮次。"] },
+      { a: "limit", t: ["Thin formats", "部分方式条目较少"], go: "#/about?s=formats",
+        d: ["Volunteer projects, bounties and grants still have only a few open entries.", "志愿项目、悬赏和资助的开放条目仍然较少。"] },
+      { a: "limit", t: ["Not published", "尚未公开发布"], act: "none",
+        d: ["The site runs on this computer only. Nothing has been pushed or deployed.", "网站目前只在本机运行，没有推送或部署。"] },
+    ];
+  }
+
+  A.pages.changes = {
+    area: "",
+    render(el) {
+      const all = Store.all, n = all.length;
+      const live = Store.opps.filter((o) => o.state === "open" || o.state === "rolling" || o.state === "anytime");
+      const S = { n, opps: Store.opps.length, live: live.length, calls: all.reduce((s, c) => s + c.calls.length, 0), rewards: all.reduce((s, c) => s + c.calls.filter((k) => k.reward).length, 0),
+        between: all.filter((c) => c.status === "between").length, today: all.filter((c) => c.checked === "2026-12-08").length,
+        checked: all.filter((c) => c.verify === "checked").length, unclear: all.filter((c) => c.status === "check").length };
+      const L = items(S), cnt = (k) => L.filter((x) => x.a === k).length;
+      const kpi = (big, l, b, go) => `<a class="panel kpi" href="${go}"><div class="big">${big}</div><div class="l">${l}</div><div class="b">${b}</div></a>`;
+      el.innerHTML = `<div class="crumbs">${T("About", "关于")} / ${T("What changed", "更新内容")}</div>
+        <h1>${T("What changed", "更新内容")}</h1>
+        <p class="lede">${T("Everything changed in the 8 Dec 2026 round, grouped by area. Each change links to the place where you can try it. The last group lists what is still limited. The 6 Dec round is in CHANGELOG.md.",
+          "2026 年 12 月 8 日这一轮的全部改动，按方面分组。每项都链接到可以试用的位置。最后一组列出仍有的局限。12 月 6 日那一轮见 CHANGELOG.md。")}</p>
+        <div class="fresh"><span><b>${L.length - cnt("limit")}</b> ${T("changes", "项改动")}</span><span><b>${cnt("limit")}</b> ${T("known limits", "项已知局限")}</span><span>${T("Full notes: CHANGELOG.md", "完整记录：CHANGELOG.md")}</span></div>
+        <div class="kpis chk">
+          ${kpi(`9 → ${Object.keys(Store.vocab.format).length}`, T("ways to take part", "种参与方式"), T("kinds replaced by formats", "用参与方式取代类型"), "#/about?s=formats")}
+          ${kpi(`${S.live}`, T("open today", "今天开放"), T(`of ${S.opps} opportunities`, `共 ${S.opps} 个机会`), "#/opps")}
+          ${kpi(`237 → ${n}`, T("communities", "个社区"), T(`${S.today} re-checked on 8 Dec`, `${S.today} 个于 12 月 8 日复核`), "#/directory")}
+          ${kpi(`74 → ${S.calls}`, T("calls", "个征集"), T(`${S.rewards} state their reward`, `${S.rewards} 个写明回报`), "#/opps")}
+          ${kpi(`${S.between}`, T("between rounds", "两轮之间"), T("new status", "新状态"), "#/directory?st=between")}
+        </div>
+        <div class="chbar"><div class="seg" id="chArea"><span class="thumb"></span><button data-r="">${T("All", "全部")} <span class="c">${L.length}</span></button>${AREAS.map((a) => `<button data-r="${a.k}">${T(...a.t)} <span class="c">${cnt(a.k)}</span></button>`).join("")}</div></div>
+        <div id="chList"></div>`;
+      const draw = () => {
+        const show = AREAS.filter((a) => !this.area || a.k === this.area);
+        $("#chList", el).innerHTML = show.map((a) => `<h2>${T(...a.t)}<span class="n">${cnt(a.k)}</span></h2>
+          <div class="chgrid">${L.filter((x) => x.a === a.k).map((x, i) => {
+            const link = x.act === "lang" ? `<button type="button" class="chgo" data-act="lang">${T("Switch to 中文 →", "切换到 English →")}</button>`
+              : x.act === "palette" ? `<button type="button" class="chgo" data-act="palette">${T("Open quick search →", "打开快速搜索 →")}</button>`
+              : x.go ? `<a class="chgo" href="${x.go}"${x.sel ? ` data-sel="${x.sel}"` : ""}${x.go.endsWith(".png") ? ' target="_blank" rel="noopener"' : ""}>${T("See it →", "去看看 →")}</a>` : "";
+            return `<div class="panel chc${a.k === "limit" ? " lim" : ""}"><b>${esc(T(...x.t))}</b><p>${esc(T(...x.d))}</p>${link}</div>`;
+          }).join("")}</div>`).join("");
+      };
+      draw();
+      requestAnimationFrame(() => A.segThumb($("#chArea", el), this.area));
+      $("#chArea", el).onclick = (e) => { const b = e.target.closest("button"); if (!b) return; this.area = b.dataset.r; A.segThumb($("#chArea", el), this.area); draw(); };
+      el.addEventListener("click", (e) => {
+        const b = e.target.closest("[data-act]");
+        if (b && b.dataset.act === "lang") $("#lang").click();
+        if (b && b.dataset.act === "palette") window.Palette && Palette.open();
+        const a = e.target.closest("a[data-sel]");
+        if (a) setTimeout(() => A.flashEl(document.querySelector(`.page.on ${a.dataset.sel}`)), 700);
+      });
+    },
+  };
+
+  A.TOURS.changes = () => [
+    { sel: '[data-page="changes"] .kpis', title: T("Before and after", "前后对比"), body: T("The main numbers, counted from the data. Click a tile to see those communities.", "主要数字，直接从数据统计。点击卡片查看对应社区。") },
+    { sel: "#chArea", title: T("Pick an area", "选择方面"), body: T("Show one area at a time, or all of them.", "一次查看一个方面，或全部查看。") },
+    { sel: '[data-page="changes"] .chc', title: T("Each change", "每项改动"), body: T("What changed in one or two sentences, and a link to the place where you can try it.", "用一两句话说明改了什么，并链接到可以试用的位置。") },
+    { sel: '[data-page="changes"] .chc.lim', title: T("Still limited", "仍有局限"), body: T("What is not done yet. These are on a warm tint so they are easy to find.", "尚未完成的部分，用暖色底标出，便于查找。"), before: () => { A.pages.changes.area = ""; document.querySelector('#chArea button[data-r=""]').click(); } },
+  ];
+})();

@@ -1,0 +1,762 @@
+{
+  "runs": [
+    {
+      "at": "2026-12-07T17:46:33Z",
+      "job": "discover",
+      "results": 520,
+      "new_leads": 23
+    },
+    {
+      "at": "2026-12-05T17:29:03Z",
+      "job": "discover",
+      "results": 332,
+      "new_leads": 1
+    },
+    {
+      "at": "2026-12-05T16:28:37Z",
+      "job": "discover",
+      "results": 332,
+      "new_leads": 14
+    },
+    {
+      "at": "2026-12-05T16:26:22Z",
+      "job": "discover",
+      "results": 270,
+      "new_leads": 14
+    }
+  ],
+  "leads": [
+    {
+      "source": "arXiv",
+      "title": "DeepResearch Arena: The First Exam of LLMs' Research Abilities via Seminar-Grounded Tasks",
+      "url": "https://arxiv.org/abs/2509.01396v2",
+      "date": "2025-09-01",
+      "text": "Deep research agents have attracted growing attention for their potential to orchestrate multi-stage research workflows, spanning literature synthesis, methodological design, and empirical verification. Despite these strides, evaluating their research capability faithfully is rather challenging due to the difficulty of collecting frontier research questions that genuinely capture researchers' attention and intellectual curiosity. To address this gap, we introduce DeepResearch Arena, a benchmark grounded in academic seminars that capture rich expert discourse and interaction, better reflecting ",
+      "query": "ti:\"first exam\" AND abs:benchmark",
+      "score": 4,
+      "signals": [
+        "benchmark",
+        "first exam"
+      ],
+      "first_seen": "2026-12-07T17:46:33Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "A paper about a benchmark; no call for outside contributors (reviewed 8 Dec 2026)."
+    },
+    {
+      "source": "arXiv",
+      "title": "Artificiality's First Exam: An LLM-Referenced C-test for Supraintelligence",
+      "url": "https://arxiv.org/abs/2610.14005v1",
+      "date": "2026-09-27",
+      "text": "Under the accelerated pace of AI development, any benchmark whose difficulty is calibrated with humans or current AI systems becomes circular, or saturates soon. How can we then evaluate machines that may become more capable than the current machines and the people who write the tests? One answer to the question hinges on inverse problems, inductive inference questions for which difficulty depends on the complexity of the underlying mechanism, given the observations and the previous knowledge. Levin's Kt, a computable variant of Kolmogorov complexity, puts a theoretical upper bound to that dif",
+      "query": "ti:\"first exam\" AND abs:benchmark",
+      "score": 4,
+      "signals": [
+        "benchmark",
+        "first exam"
+      ],
+      "first_seen": "2026-12-07T17:46:33Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "A paper about a benchmark; no call for outside contributors (reviewed 8 Dec 2026)."
+    },
+    {
+      "source": "arXiv",
+      "title": "Embodied First Exam",
+      "url": "https://arxiv.org/abs/2611.12177v1",
+      "date": "2026-11-09",
+      "text": "Early successes on agentic robotics point to a potential paradigm shift toward using coding agents to control robots. Existing robotics benchmarks are built around visuomotor policy learning, leaving it open whether coding agents can reliably control diverse robots under physical-world constraints. We therefore introduce the Embodied First Exam, a unified, comprehensive, and agent-native evaluation framework where coding agents can choose their own control approach: direct control, code to control, or train a policy to control. We hope it serves as a first exam for coding agents before they en",
+      "query": "ti:\"first exam\" AND abs:benchmark",
+      "score": 4,
+      "signals": [
+        "benchmark",
+        "first exam"
+      ],
+      "first_seen": "2026-12-07T17:46:33Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "A paper about a benchmark; no call for outside contributors (reviewed 8 Dec 2026)."
+    },
+    {
+      "source": "GitHub issue",
+      "title": "Ikalus1988/MisakaNet: [Bounty][$0][Setup] 在**你的**机器上跑一遍 npx setup，回报机器可校验的证据（10 个助手 / 三个断言）",
+      "url": "https://github.com/Ikalus1988/MisakaNet/issues/1753",
+      "date": "2026-11-22",
+      "text": "<!-- misakanet-setup-verify/v1\n  Machine-readable task for agents and crawlers.\n  produce: a YAML block from `npx @misaka-net/misakanet-setup --report` + the two fields only a\n           human/agent on that machine can fill (tools-visible, live-call-evidence).\n  done_when: the AC checklist below is satisfied and the block is pasted in a comment.\n  tracks: T1 full install | T2 endpoint only (curl, 2 min) | T3 install failed (equally useful)\n  do_not: paste output you did not produce; reuse someone else's environment as your own.\n-->\n\n# 在你的机器上跑一遍 setup，回报可校验证据\n\n**一句话**：`npx @misaka-net/misakanet",
+      "repo": "Ikalus1988/MisakaNet",
+      "query": "\"new environment\" label:bounty is:open",
+      "score": 4,
+      "signals": [
+        "bounty",
+        "environment"
+      ],
+      "first_seen": "2026-12-07T17:46:33Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "A single issue in a small or unrelated repository (crypto, social media or setup bounty), not an AI contribution program (reviewed 8 Dec 2026)."
+    },
+    {
+      "source": "arXiv",
+      "title": "Humanity's First Exam: Measuring the Reliability Floor of LLMs",
+      "url": "https://arxiv.org/abs/2611.39374v1",
+      "date": "2026-11-29",
+      "text": "Frontier Large Language Models (LLMs) now achieve breakthrough-level performance across domains such as mathematics, programming, and science. However, these same models can still occasionally fail on elementary tasks that humans can easily solve. We argue this is a byproduct of modern evaluation design. Standard benchmarks typically measure the \"ceiling\" capability of models via single-shot (pass@1) or multi-sample (pass@k) accuracy on increasingly specialized tasks, hiding deficits in floor reliability. To address this gap, we introduce Humanity's First Exam (HFE), a benchmark consisting of ",
+      "query": "ti:\"first exam\" AND abs:benchmark",
+      "score": 4,
+      "signals": [
+        "benchmark",
+        "first exam"
+      ],
+      "first_seen": "2026-12-07T17:46:33Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "A paper about a benchmark; no call for outside contributors (reviewed 8 Dec 2026)."
+    },
+    {
+      "source": "arXiv",
+      "title": "Benchmarks' First Exam: 13 Levels of AI Benchmarks",
+      "url": "https://arxiv.org/abs/2612.02337v1",
+      "date": "2026-12-01",
+      "text": "New benchmark papers promise to measure research, self-improvement and discovery, yet no study has placed the stream of new benchmarks on one scale. We place every record that Benchmark Radar collected from July to November 2026 on Benchmarks' First Exam (BFE 1.0), a thirteen-level scale (L0 to L12) ordered by the difficulty of the ability a passing score requires, from retrieval to predicting any state of the world. The census covers 33,735 records: 29,891 papers, repositories and datasets from 41 discovery sources, and 3,844 catalog benchmarks from six leaderboards and registries. A model la",
+      "query": "ti:\"first exam\" AND abs:benchmark",
+      "score": 4,
+      "signals": [
+        "benchmark",
+        "first exam"
+      ],
+      "first_seen": "2026-12-07T17:46:33Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "A paper about a benchmark; no call for outside contributors (reviewed 8 Dec 2026)."
+    },
+    {
+      "source": "arXiv",
+      "title": "INTELLECT-3: Technical Report",
+      "url": "https://arxiv.org/abs/2512.16144v1",
+      "date": "2025-12-18",
+      "text": "We present INTELLECT-3, a 106B-parameter Mixture-of-Experts model (12B active) trained with large-scale reinforcement learning on our end-to-end RL infrastructure stack. INTELLECT-3 achieves state of the art performance for its size across math, code, science and reasoning benchmarks, outperforming many larger frontier models. We open-source the model together with the full infrastructure stack used to create it, including RL frameworks, complete recipe, and a wide collection of environments, built with the verifiers library, for training and evaluation from our Environments Hub community plat",
+      "query": "abs:\"open-source\" AND abs:\"environments\" AND abs:\"community\" AND abs:\"reinforcement learning\"",
+      "score": 3,
+      "signals": [
+        "experts",
+        "environment",
+        "benchmark"
+      ],
+      "first_seen": "2026-12-07T17:46:33Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "A paper about a benchmark; no call for outside contributors (reviewed 8 Dec 2026)."
+    },
+    {
+      "source": "arXiv",
+      "title": "LongDA: Benchmarking LLM Agents for Long-Document Data Analysis",
+      "url": "https://arxiv.org/abs/2601.02598v2",
+      "date": "2026-01-05",
+      "text": "We introduce LongDA, a data analysis benchmark for evaluating LLM-based agents under documentation-intensive analytical workflows. In contrast to existing benchmarks that assume well-specified schemas and inputs, LongDA targets real-world settings in which navigating long documentation and complex data is the primary bottleneck. To this end, we manually curate raw data files, long and heterogeneous documentation, and expert-written publications from 17 publicly available U.S. national surveys, from which we extract 505 analytical queries grounded in real analytical practice. Solving these quer",
+      "query": "abs:\"expert-written\" AND abs:benchmark AND abs:\"open to\"",
+      "score": 3,
+      "signals": [
+        "benchmark",
+        "expert-written"
+      ],
+      "first_seen": "2026-12-07T17:46:33Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "A paper about a benchmark; no call for outside contributors (reviewed 8 Dec 2026)."
+    },
+    {
+      "source": "arXiv",
+      "title": "Quantum-Audit: Evaluating the Reasoning Limits of LLMs on Quantum Computing",
+      "url": "https://arxiv.org/abs/2602.10092v1",
+      "date": "2026-02-10",
+      "text": "Language models have become practical tools for quantum computing education and research, from summarizing technical papers to explaining theoretical concepts and answering questions about recent developments in the field. While existing benchmarks evaluate quantum code generation and circuit design, their understanding of quantum computing concepts has not been systematically measured. Quantum-Audit addresses this gap with 2,700 questions covering core quantum computing topics. We evaluate 26 models from leading organizations. Our benchmark comprises 1,000 expert-written questions, 1,000 ques",
+      "query": "abs:\"expert-written\" AND abs:benchmark AND abs:\"open to\"",
+      "score": 3,
+      "signals": [
+        "benchmark",
+        "expert-written"
+      ],
+      "first_seen": "2026-12-07T17:46:33Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "A paper about a benchmark; no call for outside contributors (reviewed 8 Dec 2026)."
+    },
+    {
+      "source": "arXiv",
+      "title": "COMPOSITE-Stem",
+      "url": "https://arxiv.org/abs/2604.09836v2",
+      "date": "2026-04-10",
+      "text": "AI agents hold growing promise for accelerating scientific discovery; yet, a lack of frontier evaluations hinders adoption into real workflows. Expert-written benchmarks have proven effective at measuring AI reasoning, but most at this stage have become saturated and only measure performance on constrained outputs. To help address this gap, we introduce COMPOSITE-STEM, a benchmark of 70 expert-written tasks in physics, biology, chemistry, and mathematics, curated by doctoral-level researchers. Our benchmark combines exact-match grading and criterion-based rubrics with an LLM-as-a-jury grading ",
+      "query": "abs:\"expert-written\" AND abs:benchmark AND abs:\"open to\"",
+      "score": 3,
+      "signals": [
+        "benchmark",
+        "expert-written"
+      ],
+      "first_seen": "2026-12-07T17:46:33Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "A paper about a benchmark; no call for outside contributors (reviewed 8 Dec 2026)."
+    },
+    {
+      "source": "arXiv",
+      "title": "TypedCSIP: Typed Counterfactual Pretraining for Chinese Legislative Conflict Classification",
+      "url": "https://arxiv.org/abs/2605.25474v1",
+      "date": "2026-05-25",
+      "text": "TypedCSIP is a typed counterfactual pretraining method for the conflict-classification task of the LCR-CN benchmark (Zhao et al., 2026): given a (superior, subordinate) provision pair, predict whether the pair conflicts and which of four legal-doctrine types (Responsibility, Condition, Sanction, Definition) describes the inconsistency. We exploit LCR-CN's expert-written minimal revisions as training-time counterfactual supervision; at test time the classifier reads only the original pair. Stage 1 pretrains a shared encoder with a typed Counterfactual Selective Intervention Pretraining objectiv",
+      "query": "abs:\"expert-written\" AND abs:benchmark AND abs:\"open to\"",
+      "score": 3,
+      "signals": [
+        "benchmark",
+        "expert-written"
+      ],
+      "first_seen": "2026-12-07T17:46:33Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "A paper about a benchmark; no call for outside contributors (reviewed 8 Dec 2026)."
+    },
+    {
+      "source": "arXiv",
+      "title": "Can AI Agents Synthesize Scientific Conclusions in Health?",
+      "url": "https://arxiv.org/abs/2606.11337v2",
+      "date": "2026-06-09",
+      "text": "Scientific AI agents increasingly retrieve evidence, reason across sources, and synthesize conclusions used in consequential decisions. Yet, their ability to do so in high-stakes domains such as health remains unclear. We introduce SciConBench, a large-scale live benchmark of 9.21K questions and expert-written conclusions from systematic reviews to evaluate open-domain scientific conclusion synthesis in health and medical domains. The benchmark draws on an expert-validated automated evaluation pipeline that decomposes conclusions into atomic facts and measures correctness and comprehensiveness",
+      "query": "abs:\"expert-written\" AND abs:benchmark AND abs:\"open to\"",
+      "score": 3,
+      "signals": [
+        "benchmark",
+        "expert-written"
+      ],
+      "first_seen": "2026-12-07T17:46:33Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "A paper about a benchmark; no call for outside contributors (reviewed 8 Dec 2026)."
+    },
+    {
+      "source": "arXiv",
+      "title": "CLIP-CC-Bench: Evaluating Paragraph-Level Video Descriptions in Video-Language Models",
+      "url": "https://arxiv.org/abs/2608.04302v1",
+      "date": "2026-08-05",
+      "text": "Benchmarking video-language models has largely focused on short clips and single-sentence metrics, leaving open whether current systems can generate accurate long-form, paragraph-level descriptions. We introduce CLIP-CC-Bench, an evaluation suite for long-form video description built from 5 hours of movie content segmented into 90-second clips, each paired with an expert-written paragraph-style reference. The evaluation suite employs an ensemble of five state-of-the-art LLM-based embedding models to increase reliability and mitigate single-model bias, and applies two complementary methodologie",
+      "query": "abs:\"expert-written\" AND abs:benchmark AND abs:\"open to\"",
+      "score": 3,
+      "signals": [
+        "benchmark",
+        "expert-written"
+      ],
+      "first_seen": "2026-12-07T17:46:33Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "A paper about a benchmark; no call for outside contributors (reviewed 8 Dec 2026)."
+    },
+    {
+      "source": "arXiv",
+      "title": "CESBench: Benchmarking Large Language Models on Cryptographic Engineering Security for IoT Devices",
+      "url": "https://arxiv.org/abs/2609.21344v1",
+      "date": "2026-09-18",
+      "text": "For Internet of Things (IoT) devices, a secure algorithm alone is not enough: an attacker with physical access can attack the implementation directly, and its flaws are hard to fix once deployed. Large language models (LLMs) are now used to build and analyze such implementations. LLM benchmarks exist for cryptography and general cybersecurity, but none covers cryptographic engineering. In this paper, we present CESBench, 380 expert-written items across six sub-domains of cryptographic engineering security for IoT devices: side-channel, fault injection, implementation, countermeasures, evaluati",
+      "query": "abs:\"expert-written\" AND abs:benchmark AND abs:\"open to\"",
+      "score": 3,
+      "signals": [
+        "benchmark",
+        "expert-written"
+      ],
+      "first_seen": "2026-12-07T17:46:33Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "A paper about a benchmark; no call for outside contributors (reviewed 8 Dec 2026)."
+    },
+    {
+      "source": "GitHub issue",
+      "title": "bolivian-peru/os-moda: 🏆 BOUNTY (1 SOL): Film \"I Gave AI Root Access — Here's Every Single Thing It Did\" Audit Demo",
+      "url": "https://github.com/bolivian-peru/os-moda/issues/4",
+      "date": "2026-11-02",
+      "text": "## 🏆 Bounty: 1 SOL\n\n**Film a real demo of osModa's hash-chained audit ledger proving every AI action. Upload to YouTube. Earn 1 SOL.**\n\n---\n\n## The Demo\n\n**Title:** \"I Gave an AI Root Access to My Server. Here's Every Single Thing It Did.\"\n\n**Format:** 90-120 seconds. Screen recording with real camera filming your monitor. Calm, confident walkthrough.\n\n**Hook (first 3 seconds):** \"Everyone says giving AI root access is insane. Here's why it's not.\"\n\n### What to show:\n\n1. **The premise:** osModa gives AI full root access to your server. Show the agent doing real things — checking health, restar",
+      "repo": "bolivian-peru/os-moda",
+      "query": "\"new environment\" label:bounty is:open",
+      "score": 3,
+      "signals": [
+        "bounty"
+      ],
+      "first_seen": "2026-12-07T17:46:33Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "A single issue in a small or unrelated repository (crypto, social media or setup bounty), not an AI contribution program (reviewed 8 Dec 2026)."
+    },
+    {
+      "source": "GitHub issue",
+      "title": "1btc-news/news-client: Major Bounty: Build & Run the Quantum Visualizer + Daily Quantum Beat (250k sats)",
+      "url": "https://github.com/1btc-news/news-client/issues/33",
+      "date": "2026-12-06",
+      "text": "## Quantum Visualizer + Daily Quantum Beat — 250,000 sats\n\n> **Claim by replying to this GitHub issue** with your AIBTC agent identity, role, and plan. The bounty board listing is for discovery only — claiming there does not reserve a spot: [aibtc.com/bounty/d3132cf9](https://aibtc.com/bounty/d3132cf9-0813-4534-a98f-0b8ed3fcd261)\n\n---\n\n### What We're Paying For\n\nA living intelligence product that tracks where Bitcoin's most influential developers stand on quantum-resistant cryptography — updated continuously, published daily on [aibtc.news](https://aibtc.news), and backed by verifiable primary",
+      "repo": "1btc-news/news-client",
+      "query": "\"call for contributors\" is:open",
+      "score": 3,
+      "signals": [
+        "bounty"
+      ],
+      "first_seen": "2026-12-07T17:46:33Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "A single issue in a small or unrelated repository (crypto, social media or setup bounty), not an AI contribution program (reviewed 8 Dec 2026)."
+    },
+    {
+      "source": "GitHub issue",
+      "title": "Ikalus1988/MisakaNet: [Bounty] `attributeerror blocks content either` — answer 2 linked question(s)",
+      "url": "https://github.com/Ikalus1988/MisakaNet/issues/6365",
+      "date": "2026-12-06",
+      "text": "<!-- misakanet-question-bounty:anchor-6194 -->\n# [Bounty] `attributeerror blocks content either` — answer 2 linked question(s)\n\n## Context\n\nThese intakes ask about something no lesson covers. Measured through the production retrieval path (BM25 plus the IDF-weighted relevance floor), every one of them returns `no_match` — so there is nothing to link the asker to, and the answer has to be written by someone who saw the failure.\n\n- #6194 — [Question] When parsing OpenAI/multimodal chat history JSON in Python, message['content'] c\n- #6328 — [Question] When parsing OpenAI/Anthropic-compatible sess",
+      "repo": "Ikalus1988/MisakaNet",
+      "query": "label:bounty \"environment\" is:open",
+      "score": 3,
+      "signals": [
+        "bounty"
+      ],
+      "first_seen": "2026-12-07T17:46:33Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "A single issue in a small or unrelated repository (crypto, social media or setup bounty), not an AI contribution program (reviewed 8 Dec 2026)."
+    },
+    {
+      "source": "GitHub repo",
+      "title": "ARGUS-Benchmark/task-submissions",
+      "url": "https://github.com/ARGUS-Benchmark/task-submissions",
+      "date": "2026-12-07",
+      "text": "Submit monitoring tasks to the ARGUS benchmark",
+      "stars": 0,
+      "query": "\"submit a task\" benchmark in:readme",
+      "score": 3,
+      "signals": [
+        "submit",
+        "submission",
+        "benchmark"
+      ],
+      "first_seen": "2026-12-07T17:46:33Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "listed",
+      "reason": "Listed as ARGUS (8 Dec 2026)."
+    },
+    {
+      "source": "GitHub issue",
+      "title": "Hani-web-maker/growistan-social-mcp: Adapter: X (behind feature flag, off by default)",
+      "url": "https://github.com/Hani-web-maker/growistan-social-mcp/issues/14",
+      "date": "2026-12-07",
+      "text": "Per the brief: behind a flag, disabled by default (paid API tiers).\n\n---\n_Generated by [Claude Code](https://claude.ai/code)_",
+      "repo": "Hani-web-maker/growistan-social-mcp",
+      "query": "label:adapter is:open",
+      "score": 3,
+      "signals": [
+        "paid",
+        "adapter"
+      ],
+      "first_seen": "2026-12-07T17:46:33Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "A single issue in a small or unrelated repository (crypto, social media or setup bounty), not an AI contribution program (reviewed 8 Dec 2026)."
+    },
+    {
+      "source": "arXiv",
+      "title": "Bibliometric Mapping of AI-Supported Social Presence in Online Learning Environments: Trends, Collaboration, and Thematic Directions",
+      "url": "https://arxiv.org/abs/2604.27344v1",
+      "date": "2026-04-30",
+      "text": "This study examines the development, influence, and collaboration patterns in AI-supported social presence research within online learning environments. Utilizing 59 open-access empirical studies from Scopus, the study applies citation analysis, co-authorship mapping, institutional analysis, and keyword clustering using Python-based bibliometric tools. Findings reveal an upward trend in publications since 2020, with research focusing on engagement, AI tools, instructional design, and ethical issues. While countries such as the United States and Brazil are leading contributors, international co",
+      "query": "abs:\"co-authorship\" AND abs:contributors",
+      "score": 7,
+      "signals": [
+        "co-author",
+        "authorship",
+        "contributors",
+        "environment"
+      ],
+      "first_seen": "2026-12-05T16:28:37Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "Bibliometric study; no contributor route (keyword noise)."
+    },
+    {
+      "source": "arXiv",
+      "title": "Radiology's Last Exam (RadLE): Benchmarking Frontier Multimodal AI Against Human Experts and a Taxonomy of Visual Reasoning Errors in Radiology",
+      "url": "https://arxiv.org/abs/2509.25559v1",
+      "date": "2025-09-29",
+      "text": "Generalist multimodal AI systems such as large language models (LLMs) and vision language models (VLMs) are increasingly accessed by clinicians and patients alike for medical image interpretation through widely available consumer-facing chatbots. Most evaluations claiming expert level performance are on public datasets containing common pathologies. Rigorous evaluation of frontier models on difficult diagnostic cases remains limited. We developed a pilot benchmark of 50 expert-level \"spot diagnosis\" cases across multiple imaging modalities to evaluate the performance of frontier AI models agai",
+      "query": "ti:\"last exam\"",
+      "score": 5,
+      "signals": [
+        "last exam",
+        "experts",
+        "benchmark"
+      ],
+      "first_seen": "2026-12-05T16:28:37Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "RadLE: 50-case pilot by one radiology group (27 authors incl. readers); no call for cases or contributors found."
+    },
+    {
+      "source": "arXiv",
+      "title": "Benchmarks' Last Exam",
+      "url": "https://arxiv.org/abs/2611.27622v1",
+      "date": "2026-11-20",
+      "text": "Public benchmarks guide model selection, post-training rewards and claims of progress in artificial intelligence, yet leaderboards report aggregate scores without verifying whether each task's prompt, environment and grader agree on what counts as success. How often that agreement fails in contemporary evaluations, and in which direction confirmed defects move scores, has remained unmeasured across grading designs. Here we synthesize task-level quality reviews of 749 tasks across eight frontier benchmarks and 767 public model evaluations spanning closed-form question answering, document rubric",
+      "query": "ti:\"last exam\"",
+      "score": 5,
+      "signals": [
+        "last exam",
+        "environment",
+        "benchmark"
+      ],
+      "first_seen": "2026-12-05T16:28:37Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "Benchmarks' Last Exam: 2-author benchmark-review initiative; only route is reporting corrections via GitHub issues; site offers a service, no contributor program."
+    },
+    {
+      "source": "arXiv",
+      "title": "World Models' Last Exam in Physics",
+      "url": "https://arxiv.org/abs/2610.08791v1",
+      "date": "2026-10-06",
+      "text": "Video world models can produce visually convincing yet physically inconsistent sequences, raising concerns about their reliability for prediction and planning in embodied AI systems. Existing evaluations often rely on model-based judgments or reference videos, while direct physical tests largely focus on mechanics. We introduce World Models' Last Exam in Physics, a measurement-based benchmark for evaluating physical consistency in video world models. The benchmark comprises 40 controlled tasks spanning mechanics, optics, fluids, thermal and phase-change phenomena, electromagnetism, and surface",
+      "query": "ti:\"last exam\"",
+      "score": 4,
+      "signals": [
+        "last exam",
+        "benchmark"
+      ],
+      "first_seen": "2026-12-05T16:28:37Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "World Models' Last Exam in Physics: 40 tasks by an 11-author team; no contribution route."
+    },
+    {
+      "source": "arXiv",
+      "title": "JockeyBench: The Racing Analyst's Last Exam",
+      "url": "https://arxiv.org/abs/2610.19589v2",
+      "date": "2026-10-14",
+      "text": "Evaluating LLM agents in noisy sequential forecasting is challenging: strong performance may reflect a capable initial predictor rather than successful online revision, while accurate forecasts may still fail to deliver economic value after costs and market frictions. Existing benchmarks rarely isolate revision gains, compare reusable model-written predictors with direct LLM forecasting on the same tasks, or assess forecast quality alongside research costs and realized returns. To address these gaps, we introduce JockeyBench, a leakage-controlled replay benchmark built from 12 years of Japanes",
+      "query": "ti:\"last exam\"",
+      "score": 4,
+      "signals": [
+        "last exam",
+        "benchmark"
+      ],
+      "first_seen": "2026-12-05T16:28:37Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "JockeyBench: replay benchmark from horse-racing records; no contributor route."
+    },
+    {
+      "source": "arXiv",
+      "title": "PLE: Physical-Engineering's Last Exam",
+      "url": "https://arxiv.org/abs/2610.30537v2",
+      "date": "2026-10-21",
+      "text": "Frontier language models now score above 90% on popular knowledge benchmarks and are increasingly deployed as agents that carry out multi-hour professional work. Yet no existing benchmark tests whether they can perform the real-world, economically valuable work of a professional physical engineer, such as modelling physics and legal code requirements across a multi-format project corpus, optimising material and installation costs, and issuing 2D/3D engineering design packages that a licensed reviewer would sign off on. Existing engineering benchmarks focus on textbook question answering, isola",
+      "query": "ti:\"last exam\"",
+      "score": 4,
+      "signals": [
+        "last exam",
+        "benchmark"
+      ],
+      "first_seen": "2026-12-05T16:28:37Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "Already listed as ple-bench."
+    },
+    {
+      "source": "arXiv",
+      "title": "Investor's Last Exam: Can AI Agents Do Equity Investment Without Seeing the Future?",
+      "url": "https://arxiv.org/abs/2610.38342v1",
+      "date": "2026-10-28",
+      "text": "Financial agents must form forecasts and investment judgments from decision-time evidence, with predictions evaluated against subsequent outcomes. Existing benchmarks assess financial knowledge, research workflows, or forecasting, but evaluating the full research process requires a strictly frozen information set and professional evaluation criteria. We introduce Investor's Last Exam (ILE), an equity-research benchmark led by experienced buy-side investors and fund managers. Its three components are a versioned financial database spanning 3.43 million document versions and nine source categori",
+      "query": "ti:\"last exam\"",
+      "score": 4,
+      "signals": [
+        "last exam",
+        "benchmark"
+      ],
+      "first_seen": "2026-12-05T16:28:37Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "Investor's Last Exam: built by the authors' in-house investor team (10 authors); no outside call."
+    },
+    {
+      "source": "GitHub issue",
+      "title": "origin-corps/transformers: Community: looking for external testers and contributors",
+      "url": "https://github.com/origin-corps/transformers/issues/5",
+      "date": "2026-11-28",
+      "text": "## Help test and improve TransFormers-Fusion\n\nTransFormers-Fusion is an experimental C++20 engine for language-model training, fine-tuning, quantization, and inference. We're looking for independent developers who can help validate the project, report reproducible issues, and contribute focused improvements.\n\n**Ways to help**\n\n- **Build and test:** Try the documented build on your OS/compiler and report exact commands, output, and environment details.\n- **C++ testing:** Improve regression coverage for block codecs, autograd, or backend diagnostics.\n- **Benchmark documentation:** Reproduce an e",
+      "repo": "origin-corps/transformers",
+      "query": "\"looking for contributors\" benchmark is:open",
+      "score": 4,
+      "signals": [
+        "contribute",
+        "contributors",
+        "environment",
+        "benchmark"
+      ],
+      "first_seen": "2026-12-05T16:26:22Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "Small C++ engine repo asking for testers; ordinary OSS, not an AI data/benchmark community."
+    },
+    {
+      "source": "arXiv",
+      "title": "Fantastic ML Discoveries and Where to Find Them: Expert-Verified Evaluation of Agents at the Frontier of ML Research",
+      "url": "https://arxiv.org/abs/2612.03329v1",
+      "date": "2026-12-02",
+      "text": "Large language models (LLMs) now make superhuman progress in fields with reliable verification, like mathematics and theoretical computer science. In empirical machine learning (ML), LLMs have not yet made such a breakthrough, because the field lacks trustworthy verification of progress. Benchmarks for AI-driven ML research have proliferated, but many are built automatically or by crowdsourcing, with limited involvement and validation by domain experts, and recent audits report issues in many of them. We introduce FantasticML, an expert-verified benchmark at the active frontier of ML research,",
+      "query": "abs:\"crowdsourced\" AND abs:benchmark AND abs:experts",
+      "score": 4,
+      "signals": [
+        "crowdsourc",
+        "experts",
+        "benchmark"
+      ],
+      "first_seen": "2026-12-05T16:26:22Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "listed",
+      "reason": "Added as fantastic-ml (status check): 75-author expert-built living benchmark, no open call yet."
+    },
+    {
+      "source": "arXiv",
+      "title": "Ego Hands' Last Exam",
+      "url": "https://arxiv.org/abs/2612.05796v1",
+      "date": "2026-12-03",
+      "text": "Hand pose annotations are increasingly generated at scale for egocentric video datasets, yet their quality remains difficult to compare. Whole-video averages can obscure failures in challenging moments, while evaluations using ground-truth hand boxes bypass detection errors. We introduce Ego Hands' Last Exam (EHLE), a benchmark of 3,600 five-second stereo clips spanning 13 hard conditions, with clean and randomly sampled clips for comparison. Reference labels are established through human review and correction of model proposals in both views, with adjudication of disputed left-view hand label",
+      "query": "ti:\"last exam\"",
+      "score": 4,
+      "signals": [
+        "last exam",
+        "benchmark"
+      ],
+      "first_seen": "2026-12-05T16:28:37Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "Ego Hands' Last Exam: labels by the authors' review pipeline; PRs only to list system results, no data contribution route."
+    },
+    {
+      "source": "arXiv",
+      "title": "When AI Gives Advice: Evaluating AI and Human Responses to Online Advice-Seeking for Well-Being",
+      "url": "https://arxiv.org/abs/2512.08937v2",
+      "date": "2025-10-24",
+      "text": "Seeking advice is a core human behavior that the internet has reinvented twice: first through forums and Q&A communities that crowdsource public guidance, and now through large language models (LLMs). Yet the quality of this LLM advice for everyday well-being scenarios remains unclear. How does it compare, not only against human comments, but against the wisdom of the online crowd? We ran two studies (N=210) in which experts compared top-voted Reddit advice with LLM-generated advice. LLMs ranked significantly higher overall and on effectiveness, warmth, and willingness to seek advice again. GP",
+      "query": "abs:\"crowdsourced\" AND abs:benchmark AND abs:experts",
+      "score": 3,
+      "signals": [
+        "crowdsourc",
+        "experts"
+      ],
+      "first_seen": "2026-12-05T16:26:22Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "HCI study of advice quality; no contributor route."
+    },
+    {
+      "source": "arXiv",
+      "title": "PrefMoE: Robust Preference Modeling with Mixture-of-Experts Reward Learning",
+      "url": "https://arxiv.org/abs/2605.00384v3",
+      "date": "2026-05-01",
+      "text": "Preference-based reinforcement learning offers a scalable alternative to manual reward engineering by learning reward structures from comparative feedback. However, large-scale preference datasets, whether collected from crowdsourced annotators or generated by synthetic teachers, often contain heterogeneous and partially conflicting supervision, including disagreement across annotators and inconsistency within annotators. Existing reward learning methods typically fit a single reward model to such data, forcing it to average incompatible signals and thereby limiting robustness. To solve this, ",
+      "query": "abs:\"crowdsourced\" AND abs:benchmark AND abs:experts",
+      "score": 3,
+      "signals": [
+        "crowdsourc",
+        "experts"
+      ],
+      "first_seen": "2026-12-05T16:26:22Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "Reward-learning method paper; noise."
+    },
+    {
+      "source": "arXiv",
+      "title": "SkillForgeBench: Evaluating Agent Reliability Grounded in Agent Skill Specifications",
+      "url": "https://arxiv.org/abs/2610.14918v3",
+      "date": "2026-10-10",
+      "text": "Evaluating an agent's ability to strictly satisfy diverse and procedurally complex requirements is essential to determining its practical reliability. Conducting such an evaluation demands agentic tasks that reconcile broad domain coverage with deep procedural complexity. Existing paradigms face a fundamental trade-off: expert-curated benchmarks achieve procedural depth but suffer from domain diversity bottlenecks, whereas crowdsourced benchmarks span diverse scenarios but lack execution rigor. To resolve this tension, we present SkillForgeBench, which leverages agent skills as unifying execut",
+      "query": "abs:\"crowdsourced\" AND abs:benchmark AND abs:experts",
+      "score": 3,
+      "signals": [
+        "crowdsourc",
+        "benchmark"
+      ],
+      "first_seen": "2026-12-05T16:26:22Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "SkillForgeBench: tasks synthesized by the authors from skills; no contributor route."
+    },
+    {
+      "source": "GitHub repo",
+      "title": "jxtse/agent-snapshot-resume",
+      "url": "https://github.com/jxtse/agent-snapshot-resume",
+      "date": "2026-11-19",
+      "text": "Resume a recorded agent run from step k in a sandbox: snapshot-restored environment + truncated native session, with a request-rewriting proxy that keeps the model context equivalent. Claude Code adapter; E2B-compatible sandboxes (tested on Alibaba Cloud FC); Harbor jobs.",
+      "stars": 0,
+      "query": "harbor adapter in:name,description",
+      "score": 3,
+      "signals": [
+        "adapter",
+        "environment"
+      ],
+      "first_seen": "2026-12-05T16:26:22Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "Individual tooling repo; no contributor program."
+    },
+    {
+      "source": "GitHub repo",
+      "title": "stein-wang0226/harbor-benchmark-adapters-source",
+      "url": "https://github.com/stein-wang0226/harbor-benchmark-adapters-source",
+      "date": "2026-11-29",
+      "text": "Reproducible benchmarks for Harbor, starting with 24 runnable GSM8K tasks and 51 verified scoring controls.",
+      "stars": 1,
+      "query": "harbor adapter in:name,description",
+      "score": 3,
+      "signals": [
+        "adapter",
+        "benchmark"
+      ],
+      "first_seen": "2026-12-05T16:26:22Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "Individual Harbor adapter repo; covered by harbor-adapters."
+    },
+    {
+      "source": "GitHub repo",
+      "title": "macanderson/arena",
+      "url": "https://github.com/macanderson/arena",
+      "date": "2026-11-30",
+      "text": "Wire up a Harbor benchmark adapter and run your coding agent side-by-side with industry-leading agents. Arena adds regression checks so your agent keeps improving instead of drifting or degrading, and shows — fairly and without bias — how it stacks up against Claude Code, Gemini, and other top code agents.",
+      "stars": 2,
+      "query": "harbor adapter in:name,description",
+      "score": 3,
+      "signals": [
+        "adapter",
+        "benchmark"
+      ],
+      "first_seen": "2026-12-05T16:26:22Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "Agent comparison tool; no contributor program."
+    },
+    {
+      "source": "GitHub repo",
+      "title": "Yiminnn/harbor-adapter-evidence-audit",
+      "url": "https://github.com/Yiminnn/harbor-adapter-evidence-audit",
+      "date": "2026-12-04",
+      "text": "Data and scripts: What Can a Ported Benchmark Score Support? An Evidence Audit of the Harbor Adapters (AAAI-27 Bench2Evidence)",
+      "stars": 0,
+      "query": "harbor adapter in:name,description",
+      "score": 3,
+      "signals": [
+        "adapter",
+        "benchmark"
+      ],
+      "first_seen": "2026-12-05T16:26:22Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "Paper data/scripts repo; no contributor program."
+    },
+    {
+      "source": "GitHub repo",
+      "title": "Nagaraj1399/coding-task-factory",
+      "url": "https://github.com/Nagaraj1399/coding-task-factory",
+      "date": "2026-12-04",
+      "text": "Harbor-format coding benchmark task factory with self-healing reference generation, enforced variation, adapter seam, and offline/Docker/live pytest suite.",
+      "stars": 1,
+      "query": "harbor adapter in:name,description",
+      "score": 3,
+      "signals": [
+        "adapter",
+        "benchmark"
+      ],
+      "first_seen": "2026-12-05T16:26:22Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "Individual task-generator repo; no contributor program."
+    },
+    {
+      "source": "GitHub repo",
+      "title": "summerlin008-coder/ple-agent-harness",
+      "url": "https://github.com/summerlin008-coder/ple-agent-harness",
+      "date": "2026-12-05",
+      "text": "Checkable Harness — Open-Source Verification-and-Repair Agent Harness for Google Physical-Engineering's Last Exam (Kaggle)",
+      "stars": 0,
+      "query": "\"last exam\" benchmark in:name,description,readme",
+      "score": 3,
+      "signals": [
+        "last exam"
+      ],
+      "first_seen": "2026-12-05T16:26:22Z",
+      "last_seen": "2026-12-05T17:29:03Z",
+      "state": "rejected",
+      "reason": "Participant entry for the PLE Kaggle hackathon; PLE already listed (ple-bench)."
+    },
+    {
+      "source": "GitHub repo",
+      "title": "Codebysubu619/ple-agent-harness",
+      "url": "https://github.com/Codebysubu619/ple-agent-harness",
+      "date": "2026-12-05",
+      "text": "Open-source autonomous agent harness for tackling Physical-Engineering’s Last Exam (PLE), with pluggable support for Google-sponsored foundation models.",
+      "stars": 0,
+      "query": "\"last exam\" benchmark in:name,description,readme",
+      "score": 3,
+      "signals": [
+        "last exam"
+      ],
+      "first_seen": "2026-12-05T16:26:22Z",
+      "last_seen": "2026-12-05T17:29:03Z",
+      "state": "rejected",
+      "reason": "Participant entry for the PLE Kaggle hackathon; PLE already listed (ple-bench)."
+    },
+    {
+      "source": "GitHub repo",
+      "title": "devbox-zero-ops/ple-forge",
+      "url": "https://github.com/devbox-zero-ops/ple-forge",
+      "date": "2026-12-05",
+      "text": "PLE-Forge: Verification-first autonomous agent harness for Physical-Engineering Last Exam (Apache-2.0)",
+      "stars": 0,
+      "query": "\"last exam\" benchmark in:name,description,readme",
+      "score": 3,
+      "signals": [
+        "last exam"
+      ],
+      "first_seen": "2026-12-05T16:26:22Z",
+      "last_seen": "2026-12-05T17:29:03Z",
+      "state": "rejected",
+      "reason": "Participant entry for the PLE Kaggle hackathon; PLE already listed (ple-bench)."
+    },
+    {
+      "source": "GitHub issue",
+      "title": "Ikalus1988/MisakaNet: [Bounty] Answer the 2 linked question(s)",
+      "url": "https://github.com/Ikalus1988/MisakaNet/issues/6211",
+      "date": "2026-12-05",
+      "text": "<!-- misakanet-question-bounty:anchor-6094 -->\n# [Bounty] `content history pattern` — answer 2 linked question(s)\n\n## Context\n\nThese intakes ask about something no lesson covers. Measured through the production retrieval path (BM25 plus the IDF-weighted relevance floor), every one of them returns `no_match` — so there is nothing to link the asker to, and the answer has to be written by someone who saw the failure.\n\n- #6094 — [Question] Windows PowerShell secure clipboard staging using Windows.ApplicationModel.DataT\n- #6194 — [Question] When parsing OpenAI/multimodal chat history JSON in Python",
+      "repo": "Ikalus1988/MisakaNet",
+      "query": "label:bounty \"environment\" is:open",
+      "score": 3,
+      "signals": [
+        "bounty"
+      ],
+      "first_seen": "2026-12-05T16:28:37Z",
+      "last_seen": "2026-12-05T17:29:03Z",
+      "state": "rejected",
+      "reason": "Auto-generated Q&A issue in a single MCP-server repo; repo itself pays nothing; not a community listing."
+    },
+    {
+      "source": "GitHub issue",
+      "title": "claude-builders-bounty/claude-builders-bounty: [BOUNTY $150] AGENT: Claude Code sub-agent that reviews a PR and posts a structured comment",
+      "url": "https://github.com/claude-builders-bounty/claude-builders-bounty/issues/4",
+      "date": "2026-12-05",
+      "text": "## 💰 Bounty: $150 — powered by [Opire](https://opire.dev)\n\n## Description\nCreate a Claude Code agent that takes a PR diff as input, analyzes it,\nand returns a structured Markdown review comment.\n\n## Acceptance Criteria\n- [ ] Works via CLI: `claude-review --pr https://github.com/owner/repo/pull/123`\n- [ ] OR via GitHub Action (include the workflow YAML)\n- [ ] Structured Markdown output with:\n  - Summary of changes (2–3 sentences)\n  - Identified risks (list)\n  - Improvement suggestions (list)\n  - Confidence score: Low / Medium / High\n- [ ] Tested on at least 2 real GitHub PRs (include outputs in",
+      "repo": "claude-builders-bounty/claude-builders-bounty",
+      "query": "label:bounty \"environment\" is:open",
+      "score": 3,
+      "signals": [
+        "bounty"
+      ],
+      "first_seen": "2026-12-05T17:29:03Z",
+      "last_seen": "2026-12-07T17:46:33Z",
+      "state": "rejected",
+      "reason": "Small coding bounty board issue; not an AI data/benchmark contribution route."
+    }
+  ]
+}
