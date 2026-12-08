@@ -30,10 +30,18 @@ Locally: serve the folder and open `index.html`, or just open it from disk
 
 Done: three design rounds against the Slim Web Design skill; tables follow block size
 and row-count choice; flow diagrams with replay for the match scoring and data pipeline;
-zero console errors across all 12 pages (as reported by the round-3 session).
+zero console errors across all 12 pages. Verified from this repository on 2026-12-08:
+`scripts/validate.py` 248 communities 0 problems; no horizontal page overflow on any of
+the 12 pages at 390 / 768 / 1440 px widths (36/36 clean); rail-drag motion median 8.3 ms
+per frame, p95 9.2 ms, no slow frames.
 
 Not done: no live backend or sign-in; no independent design review yet; verification
-labels age and need periodic re-checking; phone layout not re-measured in round 3.
+labels age and need periodic re-checking; the status-rules ladder on the About page is
+interactive but has no replay mode (the other two method diagrams do); the Candidates
+page shows repeated near-identical "page changed" rows unmerged. Open owner questions:
+whether the ladder needs replay, whether duplicate candidate rows should merge, and
+whether any page should get a drag-rearrangeable panel board (currently fixed panels
+with maximize and splitters).
 
 ## Working agreements
 
