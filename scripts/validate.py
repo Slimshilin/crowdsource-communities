@@ -93,6 +93,8 @@ def main() -> int:
                 problems.append(f"{cid}: call format '{k['format']}' is not in vocab.format")
             if k.get("note_zh") and not k.get("note"):
                 problems.append(f"{cid}: call '{k['title']}' has note_zh without note")
+            if "confirmed" in k and k["confirmed"] is not False:
+                problems.append(f"{cid}: call '{k['title']}' confirmed may only be false (leave it out when confirmed)")
             if "reward" in k and not (isinstance(k["reward"], str) and k["reward"].strip()):
                 problems.append(f"{cid}: call reward must be a non-empty string")
             if k.get("opens") and k.get("closes") and k["opens"] > k["closes"]:

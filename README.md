@@ -10,21 +10,22 @@ stored labels, not a live guarantee) · English + 中文 · light + dark.
 ## View it
 
 Static site, no build step. Vercel can deploy the repository root as-is.
-Locally: serve the folder and open `index.html`, or just open it from disk
-(everything is client-side; data is in `data/communities.json`).
+Locally: serve the folder, e.g. `python3 -m http.server 8765 --bind 127.0.0.1`, and open
+http://127.0.0.1:8765/. Opening `index.html` from disk does not work: the page loads
+`data/communities.json` with `fetch`, which browsers block for `file://` pages.
 
 ## What's inside
 
 | Area | What it does |
 | --- | --- |
-| Home | Search, open counts, closing-soon cards, format groups, deadline charts |
-| Opportunities | Open calls filterable by when/how/what you get; sorted by deadline |
-| Communities | All 248 entries with detail pages |
-| Timeline | Deadlines and start dates over time |
+| Home | Search, open counts, one call worth a look, where to start for who you are, closing soon, collections |
+| Opportunities | Every call and open project, filterable by when/how/what you get; not-confirmed calls in their own group |
+| Communities | All 248 entries: filter column, one-square-per-community overview, cards, detail pages |
+| Timeline | Next 12 weeks of dated calls by default; each community's history since 2023, 2020 or all years |
 | Table | Full data as a sortable sheet (multi-key sort, column menu, fit rows) |
-| Find a match | Transparent scoring against your profile (skills 40, topics 25, experience 15, time 10, credit 10) |
-| Saved / Account | Browser-local saved lists; account UI is front-end only (no backend yet) |
-| About / Sources / What changed | Method, data pipeline flow diagram, change log |
+| Find a match | Transparent scoring (skills 40, topics 25, format 15, experience 15, time 10, credit 10, your words 25); communities that meet what you want back and how you want to take part come first |
+| Saved | Browser-local saved lists |
+| About / What changed | Method, formats table and formats-to-credit chart, status rules, data pipeline, change log; links to Candidates (review queue) and the account preview, which are not in the menu |
 
 ## Status (honest)
 
@@ -34,6 +35,12 @@ zero console errors across all 12 pages. Verified from this repository on 2026-1
 `scripts/validate.py` 248 communities 0 problems; no horizontal page overflow on any of
 the 12 pages at 390 / 768 / 1440 px widths (36/36 clean); rail-drag motion median 8.3 ms
 per frame, p95 9.2 ms, no slow frames.
+
+9 Dec usability pass (branch `usability-pass`), checked with Playwright at 1440 × 900 and 390 × 844:
+validator 248 communities 0 problems; no console errors and no horizontal overflow on the pages
+checked (Home, Opportunities, Communities, Timeline, Table, Find a match, About, What changed,
+Saved, List a community), light/English and dark/中文; every tour step finds its target on the
+seven pages with tours that were checked. Tablet width and the remaining pages were not re-measured.
 
 Not done: no live backend or sign-in; no independent design review yet; verification
 labels age and need periodic re-checking; the status-rules ladder on the About page is

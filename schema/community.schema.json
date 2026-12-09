@@ -190,6 +190,10 @@
             "type": "string",
             "format": "uri"
           },
+          "confirmed": {
+            "type": "boolean",
+            "description": "false when the call rests on a secondary source or a page that could not be read. Such a call is listed as not confirmed and is not counted as open. Leave it out when the call was confirmed on the official page."
+          },
           "note": {
             "type": "string"
           },

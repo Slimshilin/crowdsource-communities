@@ -4,6 +4,7 @@
   const A = window.App, { $, $$, esc, T } = A;
 
   const AREAS = [
+    { k: "pass9", t: ["9 Dec: easier to use", "12 月 9 日：更易用"] },
     { k: "sort", t: ["Sorted by how you take part", "按参与方式分类"] },
     { k: "opps", t: ["Opportunities page", "参与机会页"] },
     { k: "home", t: ["Home", "首页"] },
@@ -15,6 +16,27 @@
   /* go: a hash to open; act: a named action instead of a link */
   function items(S) {
     return [
+      { a: "pass9", t: ["Home fits one screen", "首页一屏看完"], go: "#/home", sel: ".hpaths",
+        d: ["The headline, search, four counts and one call worth a look, then where to start for who you are, then what closes soon. The formats-to-credit chart moved to About, the weekly deadline chart gave way to the timeline's next 12 weeks, and company hackathons are linked from the footer and listed at the end of Opportunities.",
+            "标题、搜索、四个数字和一个值得一看的征集，接着是按身份出发的入口，然后是即将截止。参与方式与回报的流向图移到“关于”页，每周截止柱状图由时间线的“未来 12 周”取代，公司黑客松在页脚有链接，并列在参与机会页末尾。"] },
+      { a: "pass9", t: ["The timeline opens on the next 12 weeks", "时间线默认显示未来 12 周"], go: "#/timeline", sel: "#tl",
+        d: ["One row per dated call, soonest deadline first, each bar from when the call opens to when it closes. Each community's whole history is one click away (since 2023, since 2020, all years).",
+            "每个限期征集一行，最早截止的在前，条从征集开放画到截止。每个社区的完整历史一键可看（2023 年起、2020 年起、全部年份）。"] },
+      { a: "pass9", t: ["Matching keeps your wishes", "匹配尊重你的要求"], go: "#/match",
+        d: [`What you want back and how you want to take part now come first: a community that misses one ranks below every community that meets them, under a divider that says what it misses. Specific words from your description, such as “chemistry”, are worth ${Match.WEIGHTS.words} points instead of 15.`,
+            `你希望的回报和参与方式现在优先：缺少其中一项的社区排在所有满足要求的社区之后，分隔线会注明缺少什么。描述中的具体词（如 chemistry）现在占 ${Match.WEIGHTS.words} 分，原来是 15 分。`] },
+      { a: "pass9", t: ["Search puts the original first", "搜索把原版放在最前"], act: "palette",
+        d: ["Typing a name, short name or alias puts that entry first. When several names match equally, the one other entries mention more and the longest-running one comes first, so “last exam” starts with Humanity's Last Exam.",
+            "输入名称、简称或别名会把该条目排在最前。多个名称同样匹配时，被其他条目提到更多、运行时间更长的排在前面，所以搜 “last exam” 会先出现 Humanity's Last Exam。"] },
+      { a: "pass9", t: ["A filter column on Communities", "社区页的筛选栏"], go: "#/directory", sel: "#facets",
+        d: ["Status, how you take part, what you get and experience sit beside the overview with a count on every choice; the rest fold under More filters. On phones the column folds behind one button.",
+            "状态、参与方式、回报和经验要求放在总览旁边，每个选项都有数字；其余的折叠在“更多筛选”里。手机上整栏收在一个按钮后面。"] },
+      { a: "pass9", t: [`Calls that are not confirmed (${S.unconf})`, `未确认的征集（${S.unconf} 个）`], go: "#/opps?w=check",
+        d: ["A call that rests on a secondary source or a page that could not be read is listed as not confirmed and left out of every open count. Humanity's Last Exam is “Status unclear” again: its question submissions could not be confirmed.",
+            "依据二手来源或无法读取页面的征集标为“未确认”，不计入任何开放数量。Humanity's Last Exam 重新标为“状态待确认”：无法确认它是否仍接受新题。"] },
+      { a: "pass9", t: ["A shorter menu, clearer table", "更短的菜单，更清楚的表格"], go: "#/table",
+        d: ["Candidates (the review queue) and the account preview left the menu; both are linked from About. The table shows dates as “9 Dec” like the rest of the site and gives names room. On phones the guide sits in the top bar instead of floating over the page.",
+            "待核实候选（审核队列）和账号预览移出菜单，在“关于”页有链接。表格日期改为与全站一致的“12月9日”格式，并给名称留出空间。手机上导览按钮放在顶栏，不再浮在页面上。"] },
       { a: "sort", t: ["Eleven formats in four groups", "四组共十一种参与方式"], go: "#/about?s=formats",
         d: ["The old “kind” mixed what a project makes with how you join it. Now every entry and every call has a format: tasks and questions, open source, quick crowd tasks, competitions, hackathons, bounties, grants, fellowships, research groups, volunteer projects, and courses and clubs.",
             "原来的“类型”把项目做什么和怎么参与混在一起。现在每个条目和每个征集都有参与方式：出题与任务、开源贡献、轻量众包、竞赛、黑客松、悬赏、资助、fellowship、研究社区、志愿项目，以及课程与社团。"] },
@@ -42,15 +64,15 @@
       { a: "home", t: ["A front page for the public", "面向公众的首页"], go: "#/home", sel: ".hstats",
         d: ["One headline, one search, four numbers that open filtered lists, and a card to page through calls worth a look.",
             "一个标题、一个搜索框、四个可以点开筛选列表的数字，以及一张可以翻看值得关注的征集的卡片。"] },
-      { a: "home", t: ["Four ways in", "四种参与方式"], go: "#/home", sel: ".fams",
-        d: ["The eleven formats in four cards, each row with today's open count and a short bar, instead of eleven long cards.",
-            "十一种参与方式放进四张卡片，每行显示今天开放的数量和一条短进度条，取代原来的十一张长卡片。"] },
-      { a: "home", t: ["Two charts", "两张图表"], go: "#/home", sel: ".charts",
-        d: ["What each format gives back (a flow from formats to credit kinds; click a band to open those rows), and deadlines per week for the next ten weeks (click a bar to list them).",
-            "每种方式的回报（从参与方式流向回报类型，点击一条线打开对应的行），以及未来十周每周的截止日期（点击柱子列出）。"] },
+      { a: "home", t: ["Four ways in", "四种参与方式"], go: "#/about?s=formats", sel: "#formats",
+        d: ["The eleven formats in four groups, each with today's open count. Since 9 Dec the same counts are in the formats table on About, linked from Home.",
+            "四组共十一种参与方式，每种显示今天开放的数量。自 12 月 9 日起，同样的数字放在“关于”页的参与方式表中，首页有链接。"] },
+      { a: "home", t: ["Two charts", "两张图表"], go: "#/about?s=flow", sel: "#flow",
+        d: ["What each format gives back (a flow from formats to credit kinds; click a band to open those rows) is on About since 9 Dec. Deadlines per week gave way to the timeline's next 12 weeks.",
+            "每种方式的回报（从参与方式流向回报类型，点击一条线打开对应的行）自 12 月 9 日起放在“关于”页。每周截止柱状图由时间线的“未来 12 周”取代。"] },
       { a: "home", t: ["Company hackathons in their own block", "公司黑客松单独成块"], go: "#/opps?h=company",
-        d: ["Events run by companies (Kaggle, Devpost, Starfield Labs, Mistral, Hartford) are marked host: company, kept out of the main counts and shown together on Home and at the end of Opportunities.",
-            "公司举办的活动（Kaggle、Devpost、Starfield Labs、Mistral、Hartford）标为 host: company，不计入主要数字，在首页和参与机会页末尾集中显示。"] },
+        d: ["Events run by companies (Kaggle, Devpost, Starfield Labs, Mistral, Hartford) are marked host: company, kept out of the main counts and listed together at the end of Opportunities; Home links to them.",
+            "公司举办的活动（Kaggle、Devpost、Starfield Labs、Mistral、Hartford）标为 host: company，不计入主要数字，集中列在参与机会页末尾，首页有链接。"] },
       { a: "detail", t: ["Accounts (preview)", "账号（预览版）"], go: "#/account",
         d: ["Sign up as a contributor or organizer, follow formats, topics and communities, choose alerts, see what your alerts would include, and save events you list. In this preview it all stays in the browser; a sign-in service plugs into js/auth.js later.",
             "可以以贡献者或组织者身份注册，关注参与方式、领域和社区，选择提醒方式，查看提醒会包含什么，并保存你提交的活动。预览版的数据都留在浏览器中；之后可以在 js/auth.js 接入登录服务。"] },
@@ -85,8 +107,8 @@
         d: ["Statuses and deadlines update themselves, but summary text is written by hand and can mention a round that has passed.", "状态和截止日期会自动更新，但简介是手写的，可能提到已经过去的轮次。"] },
       { a: "limit", t: ["Thin formats", "部分方式条目较少"], go: "#/about?s=formats",
         d: ["Volunteer projects, bounties and grants still have only a few open entries.", "志愿项目、悬赏和资助的开放条目仍然较少。"] },
-      { a: "limit", t: ["Not published", "尚未公开发布"], act: "none",
-        d: ["The site runs on this computer only. Nothing has been pushed or deployed.", "网站目前只在本机运行，没有推送或部署。"] },
+      { a: "limit", t: ["Not deployed", "尚未部署"], act: "none",
+        d: ["The code is in a public GitHub repository; the site itself is not confirmed as deployed.", "代码在公开的 GitHub 仓库中；网站本身尚未确认部署。"] },
     ];
   }
 
@@ -97,13 +119,14 @@
       const live = Store.opps.filter((o) => o.state === "open" || o.state === "rolling" || o.state === "anytime");
       const S = { n, opps: Store.opps.length, live: live.length, calls: all.reduce((s, c) => s + c.calls.length, 0), rewards: all.reduce((s, c) => s + c.calls.filter((k) => k.reward).length, 0),
         between: all.filter((c) => c.status === "between").length, today: all.filter((c) => c.checked === "2026-12-08").length,
-        checked: all.filter((c) => c.verify === "checked").length, unclear: all.filter((c) => c.status === "check").length };
+        checked: all.filter((c) => c.verify === "checked").length, unclear: all.filter((c) => c.status === "check").length,
+        unconf: Store.opps.filter((o) => o.state === "check").length };
       const L = items(S), cnt = (k) => L.filter((x) => x.a === k).length;
       const kpi = (big, l, b, go) => `<a class="panel kpi" href="${go}"><div class="big">${big}</div><div class="l">${l}</div><div class="b">${b}</div></a>`;
       el.innerHTML = `<div class="crumbs">${T("About", "关于")} / ${T("What changed", "更新内容")}</div>
         <h1>${T("What changed", "更新内容")}</h1>
-        <p class="lede">${T("Everything changed in the 8 Dec 2026 round, grouped by area. Each change links to the place where you can try it. The last group lists what is still limited. The 6 Dec round is in CHANGELOG.md.",
-          "2026 年 12 月 8 日这一轮的全部改动，按方面分组。每项都链接到可以试用的位置。最后一组列出仍有的局限。12 月 6 日那一轮见 CHANGELOG.md。")}</p>
+        <p class="lede">${T("Everything changed in the 8 and 9 Dec 2026 rounds, grouped by area, newest first. Each change links to the place where you can try it. The last group lists what is still limited. The 6 Dec round is in CHANGELOG.md.",
+          "2026 年 12 月 8 日和 9 日两轮的全部改动，按方面分组，最新的在前。每项都链接到可以试用的位置。最后一组列出仍有的局限。12 月 6 日那一轮见 CHANGELOG.md。")}</p>
         <div class="fresh"><span><b>${L.length - cnt("limit")}</b> ${T("changes", "项改动")}</span><span><b>${cnt("limit")}</b> ${T("known limits", "项已知局限")}</span><span>${T("Full notes: CHANGELOG.md", "完整记录：CHANGELOG.md")}</span></div>
         <div class="kpis chk">
           ${kpi(`9 → ${Object.keys(Store.vocab.format).length}`, T("ways to take part", "种参与方式"), T("kinds replaced by formats", "用参与方式取代类型"), "#/about?s=formats")}

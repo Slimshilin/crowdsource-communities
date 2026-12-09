@@ -42,6 +42,7 @@
       const st = (s) => calls.some((k) => k._state === s);
       if (st("open")) return { s: "open", r: 1 };
       if (c.status === "rolling" || c.status === "invite" || c.status === "check") return { s: c.status, r: 2 };
+      if (st("check") && !st("upcoming") && !st("rolling")) return { s: "check", r: 2 };
       if (st("upcoming")) return { s: "upcoming", r: 3 };
       if (st("rolling")) return { s: "open", r: 4 };
       if ((c.status === "open" || c.status === "upcoming") && !calls.length) return { s: c.status, r: 2 };
@@ -50,7 +51,7 @@
     },
 
     /* One opportunity per call, plus a standing "any time" one for communities that take contributions without a call.
-       state: open (dated, accepting) · rolling (a call with no deadline) · anytime · upcoming · closed */
+       state: open (dated, accepting) · rolling (a call with no deadline) · anytime · upcoming · check (not confirmed) · closed */
     oppsOf(c) {
       const out = c.calls.map((k, i) => ({ id: `${c.id}~${i}`, c, k, i, format: k.format || c.formats[0], state: k._state, closes: k.closes, opens: k.opens }));
       const live = out.some((o) => o.state === "open" || o.state === "rolling");
@@ -59,7 +60,9 @@
     },
     oppById(id) { return this.opps.find((o) => o.id === id) || null; },
 
+    /* a call that rests on a secondary source or an unreadable page is "check" until its dates pass: listed, never counted as open */
     callState(k) {
+      if (k.confirmed === false && !(k.closes && parseDate(k.closes, true) < this.today)) return "check";
       if (!k.closes) return k.opens && parseDate(k.opens) > this.today ? "upcoming" : "rolling";   // opens later, deadline not published yet
       const end = parseDate(k.closes, true);
       if (end < this.today) return "closed";

@@ -1131,3 +1131,85 @@ h2 { margin-top: 40px; }
 .flnote { margin: 8px 0 0; font-size: 12.5px; color: var(--ink-3); }
 @media (prefers-reduced-motion: reduce) { .flc .flcd { animation: none; } .flstrip.drawin .flstep { animation: none; } }
 .flplay[hidden], .fldet[hidden] { display: none; }
+
+/* ---------- 9 Dec usability pass ---------- */
+/* home: who-you-are cards straight under the hero, each a short row (icon, text, count) so both rows fit the first screen */
+.hsec { margin-top: 40px; }
+.hpaths { margin-top: 34px; }
+.hpaths .paths { margin-top: 12px; gap: 10px; }
+.path { display: grid; grid-template-columns: 36px minmax(0, 1fr); grid-template-areas: "i t" "i c"; column-gap: 12px; row-gap: 4px; align-items: start; padding: 14px 16px; }
+.path .pi { grid-area: i; margin: 0; }
+.path .ptx { grid-area: t; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.path .ptx b { font-size: var(--fs-body); }
+.path .ptx span { font-size: var(--fs-meta); line-height: 1.5; color: var(--ink-2); }
+.path .pc { grid-area: c; margin: 0; }
+.sech a + a { margin-left: 0; }
+.scf { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 6px; }
+.scf .scr { padding-top: 0; margin-top: 0; }
+
+/* directory: a filter column beside the overview and cards */
+.dir.dside { display: grid; grid-template-columns: 252px minmax(0, 1fr); gap: 16px; align-items: start; }
+.dfac { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; padding: 12px 14px 14px; scrollbar-width: thin; }
+.dfh { display: flex; align-items: center; gap: 8px; margin: 2px 2px 10px; color: var(--ink-3); }
+.dfh b { font-size: var(--fs-ui); color: var(--ink); }
+.dfh .dfn { font-size: var(--fs-meta); color: var(--accent); font-weight: 600; }
+.dfh .linkbtn { margin-left: auto; font-size: var(--fs-meta); }
+.dftog { display: none; }
+.dfac .search { width: 100%; margin: 0 0 4px; background: var(--paper-2); }
+.dfac .fg { margin-top: 12px; }
+.dfac .fg-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.dfac .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.dfac .chip { height: 26px; padding: 0 9px; }
+.fmore { margin-top: 14px; }
+.fmore > summary { cursor: pointer; list-style: none; font-size: var(--fs-ui); font-weight: 600; color: var(--accent); padding: 6px 2px; }
+.fmore > summary::-webkit-details-marker { display: none; }
+.fmore > summary::before { content: "+ "; }
+.fmore[open] > summary::before { content: "− "; }
+.fmore > summary b { background: var(--accent-soft); border-radius: 999px; padding: 0 7px; font-size: 12px; }
+#mx .imx-grid .lab { max-width: 236px; }
+.fmx td:has(.fcell) { white-space: normal; text-overflow: clip; }
+.fmx .fcell { display: flex; white-space: normal; align-items: flex-start; line-height: 1.35; }
+.fmx .fcell b { min-width: 0; }
+.fmx .fcell svg { flex: none; margin-top: 2px; }
+@media (max-width: 1100px) {
+  .dir.dside { grid-template-columns: 1fr; }
+  .dfac { position: static; max-height: none; }
+  .dftog { display: inline-flex; margin-left: auto; height: 30px; font-size: var(--fs-meta); }
+  .dfh .linkbtn { margin-left: 0; }
+  .dfac:not(.open) #fgroups { display: none; }
+}
+
+/* match: wishes first, a divider before the ones that miss something */
+.mhead { font-size: var(--fs-ui); color: var(--ink-2); margin: 0 2px 10px; }
+.mdiv { display: flex; flex-direction: column; gap: 2px; margin: 18px 4px 10px; padding-top: 12px; box-shadow: inset 0 1px 0 var(--line-2); }
+.mdiv b { font-size: var(--fs-cap); font-weight: 650; letter-spacing: .07em; text-transform: uppercase; color: var(--apricot-deep); }
+.mdiv span { font-size: var(--fs-meta); color: var(--ink-3); }
+.res.miss { background: color-mix(in srgb, var(--paper) 72%, transparent); }
+.res .rmiss { font-size: var(--fs-meta); font-weight: 600; color: var(--apricot-deep); margin-top: 2px; }
+/* the method strip in the empty state: five steps on one row, arrows short */
+.mhowflow { margin-top: 14px; }
+.mhowflow .flstrip { flex-wrap: nowrap; }
+.mhowflow .flstep { flex: 1 1 0; min-width: 0; max-width: none; padding: 8px 9px; }
+.mhowflow .flstep .fls { display: none; }
+.mhowflow .flc { width: 12px; margin: 0 2px; }
+.mhowflow .flctl { margin-left: 6px; }
+
+/* calls that are not confirmed */
+.odue .unconf { color: var(--iris-deep); }
+.orow.w-check .ot { color: var(--ink-2); }
+.hero-call.st-check { background: color-mix(in srgb, var(--iris-soft) 70%, var(--paper)); }
+.duebar.st-check { background: var(--iris-soft); }
+
+/* quick search: names keep their length; the organiser gives way */
+.pr .pn b { flex: 0 1 auto; max-width: 74%; }
+.pr .pn span { flex: 1 1 0; }
+
+/* phones: the guide sits in the top bar instead of floating over the content */
+.mguide { display: none; }
+@media (max-width: 760px) {
+  .mguide { display: grid; margin-left: auto; width: 36px; height: 36px; color: var(--accent); }
+  .mguide + .mqs { margin-left: 0; }
+  .guide { display: none; }
+  .sptop .cd { min-width: 56px; padding: 5px 6px; }
+  .sptop .cd b { font-size: 22px; }
+}

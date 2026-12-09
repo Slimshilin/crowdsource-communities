@@ -71,6 +71,7 @@
   const isoDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const dayDiff = (s) => Math.round((Store.parseDate(s, true) - Store.today) / 864e5);
   function dueText(k) {
+    if (k._state === "check") return T("Not confirmed: read the call page before you rely on it", "未确认：请先打开征集页面核对");
     if (k._state === "rolling") return T("Rolling, no deadline", "常年开放，无截止日期");
     if (!k.closes) return T(`Opens ${fmtDate(k.opens)}; deadline not published yet`, `${fmtDate(k.opens)} 开放；截止日期尚未公布`);
     const n = dayDiff(k.closes);
@@ -276,7 +277,7 @@
     if (push) writeParams((p) => p.set("c", id));
     setTitle(current);
   }
-  const callStateLabel = (s) => ({ open: T("Open", "征集中"), rolling: T("No deadline", "无截止日期"), anytime: T("Any time", "随时"), upcoming: T("Opens soon", "即将开放"), closed: T("Closed", "已截止") }[s]);
+  const callStateLabel = (s) => ({ open: T("Open", "征集中"), rolling: T("No deadline", "无截止日期"), anytime: T("Any time", "随时"), upcoming: T("Opens soon", "即将开放"), check: T("Not confirmed", "未确认"), closed: T("Closed", "已截止") }[s]);
   function closeDrawer() { drawer.classList.remove("on"); drawer.setAttribute("aria-hidden", "true"); drawerId = null; $$(".card.sel").forEach((el) => el.classList.remove("sel"));
     writeParams((p) => p.delete("c")); if (pages.directory.mx) pages.directory.mx.select(null); setTitle(current);
     if (lastFocus && document.contains(lastFocus)) lastFocus.focus({ preventScroll: true }); }
@@ -313,8 +314,11 @@
         <div class="fresh"><span><b class="tnum">${n}</b> ${T("communities", "个社区")}</span><span><b class="tnum">${acc}</b> ${T("accepting contributions now", "正在接受贡献")}</span>
           <span>${T("Entries", "条目")}: <a data-vfl="checked">${vf("checked")} ${T("checked", "已核实")}</a> · <a data-vfl="secondary">${vf("secondary")} ${T("secondary source", "二手来源")}</a> · <a data-vfl="unchecked">${vf("unchecked")} ${T("not re-checked", "未复核")}</a></span>
           <span>${T("Entries checked up to", "条目核实至")} ${esc(fmtDate(Store.meta.updated))}</span></div>
-        <div class="dir">
-          <div class="panel obar dbar" id="facets"><div class="obr">${ico("search", 16)}<input class="search" id="q" type="search" placeholder="${T("Search name, organizer or topic", "搜索名称、组织或主题")}"><div class="opills" id="fgroups"></div></div><div class="oact" id="dact"></div></div>
+        <div class="dir dside">
+          <aside class="panel dfac" id="facets"><div class="dfh">${ico("filter", 15)}<b>${T("Filters", "筛选")}</b><span class="dfn tnum" id="dfn"></span><button class="linkbtn" id="clearAll" hidden>${T("Clear all", "全部清除")}</button>
+              <button class="btn dftog" id="ftog" aria-expanded="false">${T("Show filters", "显示筛选")}</button></div>
+            <input class="search" id="q" type="search" placeholder="${T("Search name or topic", "搜索名称或主题")}" title="${T("Search name, organizer or topic", "搜索名称、组织或主题")}">
+            <div id="fgroups"></div></aside>
           <div class="stack">
             ${panel("p-mx", "grid", T("Overview", "总览"), T("one square per community", "每个方块代表一个社区"), `<div id="mx"></div>`)}
             ${panel("p-list", "list", T("Communities", "社区列表"), "", `<div class="listbar"><label class="sortsel">${T("Sort", "排序")} <select id="sort">
@@ -339,32 +343,27 @@
       if (F.q && !this.qrank.has(c.id)) return false;
       return true;
     },
-    /* the same filter bar as Opportunities: a pill per question, choices with counts, picked ones as removable chips */
+    /* a filter column beside the overview: the four main questions always open with a count on every choice,
+       the rest folded under "More filters"; on phones the column folds behind one button */
     renderFacets() {
       const host = $("#fgroups"); const F = this.F;
-      const fac = (g) => FACETS.find((f) => f.g === g);
       const chip = (f, k) => { const cnt = Store.all.filter((c) => this.passes(c, f.g) && f.val(c).includes(k)).length; const on = F[f.g].has(k);
         return `<button class="chip${on ? " on" : ""}${cnt ? "" : " zero"}" aria-pressed="${on}" data-g="${f.g}" data-k="${esc(k)}" ${f.raw || f.lab ? "" : `data-term="${f.g}:${esc(k)}"`}>${f.dot ? `<span class="dot" style="background:${f.dot(k)}"></span>` : ""}${f.ico ? ico("f_" + k, 12) : ""}${esc(facetLabel(f, k))} <span class="c">${cnt}</span></button>`; };
-      const PILLS = [["status"], ["format"], ["credit"], ["level"], ["more", FACETS.filter((f) => f.more || f.g === "builds").map((f) => f.g)]];
-      const nOn = (gs) => gs.reduce((s, g) => s + F[g].size, 0);
-      host.innerHTML = PILLS.map(([k, gs]) => { const n = nOn(gs || [k]);
-        return `<button class="opill${n ? " on" : ""}${this.openPill === k ? " open" : ""}" data-p="${k}">${k === "more" ? T("More", "更多") : T(...fac(k).label)}${n ? ` <b class="tnum">${n}</b>` : ""}${ico("chev", 11)}</button>`; }).join("")
-        + (this.openPill ? `<div class="opop">${(PILLS.find((x) => x[0] === this.openPill)[1] || [this.openPill]).map((g) => { const f = fac(g);
-            return `<div class="fg" data-g="${g}"><div class="fg-h"><span>${T(...f.label)}</span>${F[g].size ? `<button class="linkbtn q" data-clear="${g}">${T("clear", "清除")}</button>` : ""}</div><div class="chips">${f.keys().map((k) => chip(f, k)).join("")}</div></div>`; }).join("")}
-            <div class="opf"><span>${T(`${this.shown.length} of ${Store.all.length} shown`, `显示 ${this.shown.length} / ${Store.all.length}`)}</span><button class="btn" data-done="1">${T("Done", "完成")}</button></div></div>` : "");
-      const act = FACETS.flatMap((f) => [...F[f.g]].map((k) => `<button class="achip" data-g="${f.g}" data-k="${esc(k)}">${f.ico ? ico("f_" + k, 11) : ""}${esc(facetLabel(f, k))}<span aria-hidden="true">×</span></button>`));
-      $("#dact").innerHTML = act.length ? `${act.join("")}<button class="linkbtn" id="clearAll">${T("Clear all", "全部清除")}</button>` : "";
+      const group = (f) => `<div class="fg" data-g="${f.g}"><div class="fg-h"><span>${T(...f.label)}</span>${F[f.g].size ? `<button class="linkbtn q" data-clear="${f.g}">${T("clear", "清除")}</button>` : ""}</div><div class="chips">${f.keys().map((k) => chip(f, k)).join("")}</div></div>`;
+      const main = FACETS.filter((f) => ["status", "format", "credit", "level"].includes(f.g)), more = FACETS.filter((f) => !main.includes(f));
+      const nMore = more.reduce((s, f) => s + F[f.g].size, 0), nAll = FACETS.reduce((s, f) => s + F[f.g].size, 0);
+      host.innerHTML = main.map(group).join("") + `<details class="fmore"${this.moreOpen || nMore ? " open" : ""}><summary>${T("More filters", "更多筛选")}${nMore ? ` <b class="tnum">${nMore}</b>` : ""}</summary>${more.map(group).join("")}</details>`;
+      $("#dfn").textContent = nAll ? T(`${nAll} on`, `已选 ${nAll}`) : "";
+      $("#clearAll").hidden = !nAll && !F.q;
+      $("details.fmore", host).ontoggle = (e) => { this.moreOpen = e.target.open; };
       const bar = $("#facets");
       bar.onclick = (e) => {
-        const pill = e.target.closest(".opill"), ch = e.target.closest(".chip"), cl = e.target.closest("[data-clear]"), ac = e.target.closest(".achip");
-        if (pill) { this.openPill = this.openPill === pill.dataset.p ? null : pill.dataset.p; this.renderFacets(); return; }
-        if (e.target.closest("[data-done]")) { this.openPill = null; this.renderFacets(); return; }
+        const ch = e.target.closest(".chip"), cl = e.target.closest("[data-clear]");
+        if (e.target.closest("#ftog")) { const on = !bar.classList.contains("open"); bar.classList.toggle("open", on); $("#ftog").setAttribute("aria-expanded", on); $("#ftog").textContent = on ? T("Hide filters", "收起筛选") : T("Show filters", "显示筛选"); return; }
         if (ch) { const st = F[ch.dataset.g]; st.has(ch.dataset.k) ? st.delete(ch.dataset.k) : st.add(ch.dataset.k); this.update(); }
         else if (cl) { F[cl.dataset.clear].clear(); this.update(); }
-        else if (ac) { F[ac.dataset.g].delete(ac.dataset.k); this.update(); }
         else if (e.target.id === "clearAll") { FACETS.forEach((f) => F[f.g].clear()); F.q = ""; $("#q").value = ""; this.update(); }
       };
-      if (!this.outside) { this.outside = true; document.addEventListener("pointerdown", (e) => { if (this.openPill && !e.target.closest("#facets")) { this.openPill = null; this.renderFacets(); } }); }
     },
     buildMatrix() {
       const groups = FORMATS().map((k) => ({ key: k, label: L("format", k) }));
@@ -439,23 +438,22 @@
 
   /* ---------------- Timeline ---------------- */
   pages.timeline = {
-    range: ls.get("tl.range", "2020"), kinds: new Set(), hideClosed: ls.get("tl.hideClosed", false),
+    range: ls.get("tl.view", "next"), kinds: new Set(), hideClosed: ls.get("tl.hideClosed", false),
     render(el) {
       el.innerHTML = `<div class="crumbs">${T("Explore", "浏览")} / ${T("Timeline", "时间线")}</div>
         <h1>${T("Timeline", "时间线")}</h1>
-        <p class="lede">${T("One row per community, grouped by how you take part. The thick bar runs from start to end, or to today if it is still going, coloured by status. The thin violet bar under it is a call window; dots are milestones. A paler bar means the start date is not known, so the bar starts at the first known date.",
-          "每行一个社区，按参与方式分组。粗条从开始到结束（仍在进行的到今天），颜色表示状态。下方的细紫条是征集窗口，圆点是里程碑。颜色较浅的条表示开始日期未知，从第一个已知日期画起。")}</p>
+        <p class="lede" id="tlLede"></p>
         <div class="fresh"></div>
         <div class="panel maxable" id="p-tl"><div class="tl-bar"><div class="seg" id="tlRange"><span class="thumb"></span>
-          <button data-r="2020">${T("Since 2020", "2020 年起")}</button><button data-r="2023">${T("Since 2023", "2023 年起")}</button><button data-r="all">${T("All years", "全部年份")}</button></div>
+          <button data-r="next">${T("Next 12 weeks", "未来 12 周")}</button><button data-r="2023">${T("Since 2023", "2023 年起")}</button><button data-r="2020">${T("Since 2020", "2020 年起")}</button><button data-r="all">${T("All years", "全部年份")}</button></div>
           <div class="chips" id="tlKinds">${FORMATS().map((k) => `<button class="chip${this.kinds.has(k) ? " on" : ""}" data-k="${k}" data-term="format:${k}">${ico("f_" + k, 12)}${esc(L("format", k))} <span class="c">${Store.all.filter((c) => c.formats[0] === k).length}</span></button>`).join("")}</div>
           <label class="toggle" style="margin:0"><input type="checkbox" id="tlHide" ${this.hideClosed ? "checked" : ""}>${T("Hide ended", "隐藏已结束")}</label>
           <button class="ibtn" id="tlDl" title="${T("Download timeline as SVG", "下载时间线（SVG）")}" aria-label="${T("Download SVG", "下载 SVG")}" style="margin-left:auto">${ico("dl", 15)}</button>
-          <div class="legend">${STATUS_ORDER.map((s) => `<span><i style="background:var(--st-${s})"></i>${esc(L("status", s))}</span>`).join("")}<span><i class="cl"></i>${T("Call window", "征集窗口")}</span><span><i class="ev"></i>${T("Milestone", "里程碑")}</span></div></div>
+          <div class="legend">${STATUS_ORDER.map((s) => `<span${["open", "upcoming", "check"].includes(s) ? "" : ' class="yr"'}><i style="background:var(--st-${s})"></i>${esc(L("status", s))}</span>`).join("")}<span class="yr"><i class="cl"></i>${T("Call window", "征集窗口")}</span><span class="yr"><i class="ev"></i>${T("Milestone", "里程碑")}</span></div></div>
           <div class="body" id="tl" style="padding-top:8px"></div></div>`;
       $("#tlKinds", el).onclick = (e) => { const b = e.target.closest(".chip"); if (!b) return; this.kinds.has(b.dataset.k) ? this.kinds.delete(b.dataset.k) : this.kinds.add(b.dataset.k); b.classList.toggle("on"); this.draw(); };
       $("#tlHide", el).onchange = (e) => { this.hideClosed = e.target.checked; ls.set("tl.hideClosed", this.hideClosed); this.draw(); };
-      $("#tlRange", el).onclick = (e) => { const b = e.target.closest("button"); if (!b) return; this.range = b.dataset.r; ls.set("tl.range", this.range); this.draw(); };
+      $("#tlRange", el).onclick = (e) => { const b = e.target.closest("button"); if (!b) return; this.range = b.dataset.r; ls.set("tl.view", this.range); this.draw(); };
       $("#tlDl", el).onclick = () => { const svg = $("#tl svg"); if (svg) { download("ai-communities-timeline.svg", svg.outerHTML, "image/svg+xml"); toast(T("Timeline downloaded as SVG", "已下载时间线 SVG")); } };
       this.draw();
       new ResizeObserver(() => { clearTimeout(this.rt); this.rt = setTimeout(() => this.draw(), 140); }).observe($("#tl", el));
@@ -463,6 +461,15 @@
     draw() {
       const host = $("#tl"); if (!host || !host.offsetParent) return;
       segThumb($("#tlRange"), this.range);
+      const next = this.range === "next";
+      $("#tlLede").textContent = next
+        ? T("Calls with dates in the next 12 weeks, one row each, soonest deadline first. The bar runs from when a call opens to when it closes; an arrow means it closes later. Calls without a deadline and communities you can join any time are on Opportunities.",
+          "未来 12 周内有日期的征集，每行一个，最早截止的在前。条从征集开放画到截止；箭头表示截止日期更晚。没有截止日期的征集和随时可以加入的社区见“参与机会”页。")
+        : T("One row per community, grouped by how you take part. The thick bar runs from start to end, or to today if it is still going, coloured by status. The thin violet bar under it is a call window; dots are milestones. A paler bar means the start date is not known, so the bar starts at the first known date.",
+          "每行一个社区，按参与方式分组。粗条从开始到结束（仍在进行的到今天），颜色表示状态。下方的细紫条是征集窗口，圆点是里程碑。颜色较浅的条表示开始日期未知，从第一个已知日期画起。");
+      $("#tlHide").parentElement.style.display = next ? "none" : "";
+      $$("#p-tl .legend .yr").forEach((x) => (x.style.display = next ? "none" : ""));
+      if (next) return this.drawNext(host);
       const W = Math.max(720, host.clientWidth), LBL = 230, PADR = 24, RH = 34, GH = 34, TOP = 30;
       const P = Store.parseDate;
       const minYear = this.range === "all" ? Math.min(...Store.all.map((c) => (c._start ? +c._start.slice(0, 4) : 9999))) : +this.range;
@@ -510,6 +517,52 @@
       svg.onpointerleave = hideTip;
       svg.onclick = (e) => { const g = e.target.closest(".row"); if (g) openDrawer(g.dataset.id); };
     },
+    /* the next 12 weeks: one row per dated call, open ones by deadline, then the ones that open later */
+    drawNext(host) {
+      const P = Store.parseDate, t0 = Store.today, DAY = 864e5;
+      const x0 = new Date(+t0 - 7 * DAY), x1 = new Date(+t0 + 84 * DAY);
+      const inWin = (o) => { const a = o.opens ? P(o.opens) : null, b = o.closes ? P(o.closes, true) : null;
+        return (o.state === "open" && b && b <= x1) || (o.state === "open" && b && b > x1) || ((o.state === "upcoming" || o.state === "check") && ((a && a <= x1) || (b && b <= x1 && b >= t0))); };
+      const opps = Store.opps.filter((o) => o.k && (o.closes || o.opens) && inWin(o) && (!this.kinds.size || this.kinds.has(o.format)));
+      const openRows = opps.filter((o) => o.state === "open").sort((a, b) => a.closes.localeCompare(b.closes) || a.c.name.localeCompare(b.c.name));
+      const laterRows = opps.filter((o) => o.state !== "open").sort((a, b) => (a.opens || a.closes).localeCompare(b.opens || b.closes) || a.c.name.localeCompare(b.c.name));
+      const rows = [];
+      if (openRows.length) rows.push({ group: T("Open now", "正在开放"), n: openRows.length }, ...openRows.map((o) => ({ o })));
+      if (laterRows.length) rows.push({ group: T("Opening later or not confirmed", "稍后开放或未确认"), n: laterRows.length }, ...laterRows.map((o) => ({ o })));
+      const W = Math.max(720, host.clientWidth), LBL = Math.min(330, Math.round(W * .3)), RTX = 118, PADR = 12, RH = 36, GH = 34, TOP = 34;
+      const X = (d) => LBL + ((Math.min(Math.max(+d, +x0), +x1) - x0) / (x1 - x0)) * (W - LBL - RTX - PADR);
+      const H = TOP + rows.reduce((s, r) => s + (r.group ? GH : RH), 0) + 14;
+      const fit = (s, px, fs) => { const n = Math.floor(px / (fs * .56)); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
+      let out = "";
+      for (let i = 0; i <= 12; i++) { const d = new Date(+t0 + (i * 7 - (i ? 0 : 0)) * DAY), xx = X(d);
+        out += `<line x1="${xx}" x2="${xx}" y1="${TOP - 8}" y2="${H}" stroke="var(--line-2)" stroke-width="1"/>${i % 2 === 0 ? `<text x="${xx + 4}" y="${TOP - 14}" font-size="12" style="fill:var(--ink-3)">${esc(shortDate(isoDay(d)))}</text>` : ""}`; }
+      let y = TOP;
+      for (const r of rows) {
+        if (r.group) { out += `<text x="4" y="${y + 22}" font-size="11" font-weight="650" letter-spacing=".06em" style="fill:var(--ink-3)">${esc(r.group.toUpperCase())} · ${r.n}</text>`; y += GH; continue; }
+        const o = r.o, k = o.k, a = o.opens ? P(o.opens) : null, b = o.closes ? P(o.closes, true) : null;
+        const xa = X(a && a > x0 ? a : x0), xb = b ? X(b) : X(x1), past = b && b > x1, dd = b ? dayDiff(o.closes) : null;
+        const col = o.state === "open" ? "var(--st-open)" : o.state === "check" ? "var(--st-check)" : "var(--st-upcoming)";
+        const right = o.state === "check" ? T("not confirmed", "未确认") : o.state === "upcoming" && !b ? T(`opens ${shortDate(o.opens)}`, `${shortDate(o.opens)} 开放`)
+          : o.state === "upcoming" ? T(`opens ${shortDate(o.opens)}`, `${shortDate(o.opens)} 开放`) : dd <= 0 ? T("closes today", "今天截止") : T(`${shortDate(o.closes)} · ${dd} d`, `${shortDate(o.closes)} · ${dd} 天`);
+        out += `<g class="row nrow" data-o="${o.id}" data-id="${o.c.id}"><rect class="rowbg" x="0" y="${y}" width="${W}" height="${RH}" rx="8" fill="transparent"/>
+          <text x="4" y="${y + 15}" font-size="13.5" font-weight="600" style="fill:var(--ink)">${esc(fit(k.title, LBL - 22, 13.5))}</text><text x="4" y="${y + 29}" font-size="12" style="fill:var(--ink-3)">${esc(fit(o.c.name, LBL - 22, 12))}</text>
+          <rect class="bar" x="${xa}" y="${y + 12}" width="${Math.max(6, xb - xa)}" height="10" rx="3" fill="${col}"${o.state === "upcoming" && !b ? ' opacity=".55"' : ""}/>
+          ${past ? `<path d="M${xb - 1},${y + 10} l6,7 l-6,7" fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` : ""}
+          <text x="${Math.min(xb + (past ? 10 : 6), W - RTX - PADR + 6)}" y="${y + 21}" font-size="12" style="fill:${dd != null && dd <= 7 && o.state === "open" ? "var(--apricot-deep)" : "var(--ink-2)"}">${esc(right)}</text></g>`;
+        y += RH;
+      }
+      const tx = X(t0);
+      out += `<line x1="${tx}" x2="${tx}" y1="${TOP - 8}" y2="${H}" stroke="var(--accent-fill)" stroke-width="1.5"/><text x="${tx + 4}" y="${H - 4}" font-size="12" font-weight="600" style="fill:var(--accent)">${T("Today", "今天")}</text>`;
+      const nodl = Store.opps.filter((o) => o.state === "rolling" || o.state === "anytime").length;
+      host.innerHTML = rows.length ? `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${out}</svg>` : `<div class="empty">${T("No dated call in the next 12 weeks for these formats.", "这些参与方式在未来 12 周内没有限期征集。")}</div>`;
+      host.insertAdjacentHTML("beforeend", `<p class="chint" style="margin:6px 4px 0">${T(`Not shown: ${nodl} calls and communities without a deadline.`, `未显示：${nodl} 个没有截止日期的征集和社区。`)} <a href="#/opps?w=nodeadline,anytime">${T("See them on Opportunities", "在参与机会页查看")} →</a></p>`);
+      $('[data-page="timeline"] .fresh').innerHTML = `<span><b>${openRows.length}</b> ${T("open calls with a deadline", "个开放的限期征集")}</span><span><b>${laterRows.length}</b> ${T("opening later or not confirmed", "个稍后开放或未确认")}</span><span>${T("Today is", "今天是")} ${esc(fmtDate(isoDay(t0)))}</span>`;
+      const svg = $("svg", host); if (!svg) return;
+      svg.onpointermove = (e) => { const g = e.target.closest(".nrow"); if (!g) return hideTip(); const o = Store.oppById(g.dataset.o);
+        showTip(`<b>${esc(o.k.title)}</b><br>${esc(o.c.name)} · ${esc(L("format", o.format))}<br>${esc(dueText(o.k))}${o.k.reward ? `<br>${esc(rw(o.k))}` : ""}<br><span class="muted">${T("Click to open", "点击查看")}</span>`, e); };
+      svg.onpointerleave = hideTip;
+      svg.onclick = (e) => { const g = e.target.closest(".nrow"); if (!g) return; const o = Store.oppById(g.dataset.o); openDrawer(o.c.id, { focus: { k: o.k } }); };
+    },
     onShow() { this.draw(); },
   };
   function segThumb(seg, val) { const b = $(`button[data-r="${val}"]`, seg) || $("button", seg); $$("button", seg).forEach((x) => x.classList.toggle("on", x === b));
@@ -524,22 +577,24 @@
         <div class="panel maxable" id="p-table" style="height:calc(100vh - 230px);min-height:420px"><header>${ico("table", 15)}<h3>${T("Communities", "社区")}</h3><span class="sub">${Store.all.length}</span></header><div class="body" id="tbl" style="padding:0 0 12px;overflow:hidden;flex:0 0 auto"></div></div>`;
       const rows = Store.all.map((c) => ({ id: c.id, name: c.name, format: c.formats.map((k) => L("format", k)).join(", "), builds: c.builds.map((k) => L("builds", k)).join(", "), status: c.status, credit: c.credit.map((k) => L("credit", k)).join(", "), level: L("level", c.level),
         commitment: L("commitment", c.commitment), started: c.started || "", skills: c.skills.map((k) => L("skills", k)).join(", "), domains: c.domains.map((k) => L("domains", k)).join(", "), org: c.org, verify: verifyLabel(c.verify),
-        calls: c.calls.filter((k) => k._state !== "closed").length, deadline: (nextCall(c) || {}).closes || ((nextCall(c) || {}).opens ? `${T("opens", "开放于")} ${nextCall(c).opens}` : c.calls.some((k) => k._state === "rolling") ? T("no deadline", "无截止") : ""), regions: (c.regions || []).map((r) => L("regions", r)).join(", ") }));
+        calls: c.calls.filter((k) => k._state !== "closed").length, regions: (c.regions || []).map((r) => L("regions", r)).join(", "),
+        ...(() => { const k = nextCall(c); return k && k.closes ? { deadline: k.closes, dk: "closes" } : k && k.opens ? { deadline: k.opens, dk: "opens" } : c.calls.some((x) => x._state === "rolling") ? { deadline: "", dk: "rolling" } : { deadline: "", dk: "" }; })() }));
+      const dlText = (v, r) => (r.dk === "closes" ? shortDate(v) : r.dk === "opens" ? T(`opens ${shortDate(v)}`, `${shortDate(v)} 开放`) : r.dk === "rolling" ? T("no deadline", "无截止") : "");
       DataTable($("#tbl", el), { id: "communities", name: "ai-communities", mode: "full", rows, per: "fit", fitTo: $("#p-table", el), t: T,
         showTip, hideTip, getParam: (k) => parseHash().params.get(k), setParam: (k, v) => writeParams((p) => (v == null ? p.delete(k) : p.set(k, v))),
         defaultSort: [["status", 1], ["name", 1]], defaultText: ["status (open first), then name", "先按状态（开放在前），再按名称"],
         rowTip: (r) => `<b>${esc(r.name)}</b> · ${esc(r.org)}<br>${esc(L("status", r.status))} · ${esc(r.format)}<br>${T("Click to open", "点击查看")}`,
         onOpen: (r) => openDrawer(r.id),
         cols: [
-          { k: "name", label: T("Community", "社区"), w: 170 },
+          { k: "name", label: T("Community", "社区"), w: 230 },
           { k: "status", label: T("Status", "状态"), w: 108, fmt: (v) => statusTag(v), text: (v) => L("status", v), sortv: (r) => STATUS_ORDER.indexOf(r.status), tip: T("Whether the community is accepting contributions today, updated automatically from call dates", "今天是否接受贡献，由征集日期自动更新") },
           { k: "format", label: T("How you take part", "参与方式"), w: 158, tip: T("Participation format: task call, open source, competition, hackathon, fellowship, etc.", "参与方式：出题征集、开源贡献、竞赛、黑客松、fellowship 等") },
           { k: "builds", label: T("The work becomes", "成果是"), w: 150, hidden: true, tip: T("What your contribution turns into (benchmark, dataset, software, model, research, skills)", "你的贡献会变成什么（benchmark、数据集、软件、模型、研究、技能）") },
           { k: "credit", label: T("What you get", "回报"), w: 150, tip: T("Co-authorship, pay, prizes, mentorship or acknowledgment", "论文署名、报酬、奖金、导师指导或致谢") },
           { k: "level", label: T("Experience", "经验要求"), w: 116, tip: T("Background needed to make an accepted contribution", "做出被接受贡献所需的背景") },
-          { k: "calls", label: T("Calls", "征集"), r: true, w: 112, tip: T("Calls with a future deadline or no deadline", "截止日期未到或无截止日期的征集") },
-          { k: "deadline", label: T("Deadline", "截止"), w: 126, mono: true, tip: T("Soonest deadline of a call that is open or about to open", "正在进行或即将开放的征集中最近的截止日期") },
-          { k: "started", label: T("Started", "开始"), w: 90, mono: true, hidden: true },
+          { k: "calls", label: T("Calls", "征集"), r: true, w: 72, tip: T("Calls with a future deadline or no deadline", "截止日期未到或无截止日期的征集") },
+          { k: "deadline", label: T("Deadline", "截止"), w: 118, fmt: (v, r) => esc(dlText(v, r)), text: dlText, csv: (v, r) => (r.dk === "rolling" ? "rolling" : v), sortv: (r) => (r.dk === "closes" ? "1" + r.deadline : r.dk === "opens" ? "2" + r.deadline : r.dk === "rolling" ? "3" : "4"), tip: T("Soonest deadline of a call that is open or about to open", "正在进行或即将开放的征集中最近的截止日期") },
+          { k: "started", label: T("Started", "开始"), w: 100, hidden: true, fmt: (v) => esc(v ? fmtDate(v) : ""), text: (v) => (v ? fmtDate(v) : ""), csv: (v) => v },
           { k: "commitment", label: T("Time", "时间投入"), w: 170, hidden: true },
           { k: "skills", label: T("Skills", "技能"), w: 240, hidden: true },
           { k: "domains", label: T("Topics", "领域"), w: 180, hidden: true },
@@ -567,8 +622,8 @@
           <div class="panel form"><header>${ico("match", 15)}<h3>${T("Your profile", "你的资料")}</h3></header><div class="body" id="pform"></div></div>
           <div><div class="results" id="results"></div></div>
         </div>
-        <p class="weights">${T(`How the score is made: skills ${W.skills} points, topics ${W.domains}, format ${W.formats}, experience ${W.level}, time ${W.commitment}, credit ${W.credit}. Only parts you fill in count, and the total is scaled to 100. Skills and topics score the share of matches out of the smaller list (yours or the community's). Format: full points if the community offers one of the ways you picked. Experience: full points if you have at least the level asked, 30% if one level short. Time: full if it fits, 40% if one step more. Your words (${W.words}): distinctive words from your description, such as “legal” or “Yoruba”, that a community mentions; two hits give full points. Ties go to the community that covers more of your picks, then to one focused on your region, then to one with a live call.`,
-          `分数计算：技能 ${W.skills} 分、领域 ${W.domains} 分、参与方式 ${W.formats} 分、经验 ${W.level} 分、时间 ${W.commitment} 分、回报 ${W.credit} 分。只计算你填写的部分，总分换算到 100。技能和领域按匹配数占较短列表（你的或社区的）的比例计分。参与方式：社区提供你选的任一方式即得满分。经验：达到要求得满分，差一级得 30%。时间：符合得满分，多一档得 40%。你的描述（${W.words} 分）：描述里的特征词（如 legal、Yoruba）被社区提到即得分，命中两个得满分。同分时，覆盖你所选项更多的社区优先，其次是面向你所在地区的社区，再次是有进行中征集的社区。`)}</p>`;
+        <p class="weights">${T(`How the score is made: skills ${W.skills} points, topics ${W.domains}, format ${W.formats}, experience ${W.level}, time ${W.commitment}, credit ${W.credit}. Only parts you fill in count, and the total is scaled to 100. Skills and topics score the share of matches out of the smaller list (yours or the community's). Format: full points if the community offers one of the ways you picked. Experience: full points if you have at least the level asked, 30% if one level short. Time: full if it fits, 40% if one step more. Your words (${W.words}): distinctive words from your description, such as “legal” or “Yoruba”, that a community mentions; two hits give full points. What you want back and how you want to take part are wishes: communities that meet every wish you picked come first, whatever their score, and the rest follow under a divider. Ties go to the community that covers more of your picks, then to one focused on your region, then to one with a live call.`,
+          `分数计算：技能 ${W.skills} 分、领域 ${W.domains} 分、参与方式 ${W.formats} 分、经验 ${W.level} 分、时间 ${W.commitment} 分、回报 ${W.credit} 分。只计算你填写的部分，总分换算到 100。技能和领域按匹配数占较短列表（你的或社区的）的比例计分。参与方式：社区提供你选的任一方式即得满分。经验：达到要求得满分，差一级得 30%。时间：符合得满分，多一档得 40%。你的描述（${W.words} 分）：描述里的特征词（如 legal、Yoruba）被社区提到即得分，命中两个得满分。你希望的回报和参与方式是硬性要求：满足你所选全部要求的社区无论分数高低都排在前面，其余的排在分隔线下方。同分时，覆盖你所选项更多的社区优先，其次是面向你所在地区的社区，再次是有进行中征集的社区。`)}</p>`;
       this.form(); this.results();
     },
     form() {
@@ -620,7 +675,7 @@
     },
     save() { ls.set("profile", this.P); if (this.shared) { this.shared = false; writeParams((p) => p.delete("p")); } this.results(); },
     results() {
-      const P = this.P, ranked = Match.rank(P, Store.all);
+      const P = this.P, ranked = Match.rank(P, Store.all), W = Match.WEIGHTS;
       const KW = Match.keywords(P.about, Store.all).map((k) => k.w);
       const filled = (KW.length ? 1 : 0) + P.skills.length + P.domains.length + P.formats.length + (P.level ? 1 : 0) + (P.commitment ? 1 : 0) + P.wants.length + (P.regions || []).length;
       const PART = { skills: T("Skills", "技能"), domains: T("Topics", "领域"), formats: T("Format", "方式"), level: T("Experience", "经验"), commitment: T("Time", "时间"), credit: T("Credit", "回报"), words: T("Your words", "你的描述") };
@@ -632,19 +687,24 @@
         FlowDiagram($("#mflow"), { note: T("Click a step for what it does, or press ▶ to walk through them.", "点击任意一步查看说明，或按 ▶ 逐步回放。"), steps: [
           { title: "What you fill in", zh: "你填写的内容", sub: "skills, topics, time…", detail: T("Only the parts you fill in count. Empty parts are left out of both the earned and the possible points, so a short answer is not punished.", "只有你填写的部分参与计分。未填写的部分既不计入得分也不计入满分，所以回答简略不会被扣分。"),
             detailZh: "只有你填写的部分参与计分。未填写的部分既不计入得分也不计入满分，所以回答简略不会被扣分。" },
-          { title: "Compare per part", zh: "逐项对比", sub: "for every community", detail: T("Each community is compared with your profile one part at a time: your skills against the skills it lists (40 points), topics (25), the way you want to take part (15), experience (15), time (10), credit you want (10), plus distinctive words from your description (15).", "每个社区逐项与你的资料比较：你的技能与它列出的技能（40 分）、领域（25）、参与方式（15）、经验（15）、时间（10）、期望回报（10），以及你描述中的特征词（15）。"),
-            detailZh: "每个社区逐项与你的资料比较：你的技能与它列出的技能（40 分）、领域（25）、参与方式（15）、经验（15）、时间（10）、期望回报（10），以及你描述中的特征词（15）。" },
+          { title: "Compare per part", zh: "逐项对比", sub: "for every community", detail: T(`Each community is compared with your profile one part at a time: your skills against the skills it lists (${W.skills} points), topics (${W.domains}), the way you want to take part (${W.formats}), experience (${W.level}), time (${W.commitment}), credit you want (${W.credit}), plus distinctive words from your description (${W.words}).`, `每个社区逐项与你的资料比较：你的技能与它列出的技能（${W.skills} 分）、领域（${W.domains}）、参与方式（${W.formats}）、经验（${W.level}）、时间（${W.commitment}）、期望回报（${W.credit}），以及你描述中的特征词（${W.words}）。`),
+            detailZh: `每个社区逐项与你的资料比较：你的技能与它列出的技能（${W.skills} 分）、领域（${W.domains}）、参与方式（${W.formats}）、经验（${W.level}）、时间（${W.commitment}）、期望回报（${W.credit}），以及你描述中的特征词（${W.words}）。` },
           { title: "Points per part", zh: "逐项计分", sub: "shown as bars", detail: T("Every bar in the results shows the points one part earned out of its weight, e.g. skills 26/40. The hover on a result shows the full sum.", "结果中的每条 bar 显示该项得分/权重，例如技能 26/40。悬停可看到完整求和。"),
             detailZh: "结果中的每条 bar 显示该项得分/权重，例如技能 26/40。悬停可看到完整求和。" },
           { title: "Scale to 100", zh: "换算成百分制", sub: "earned ÷ possible", detail: T("Score = points earned ÷ points possible × 100, so 100 means everything you asked for is there — not that the community is perfect for everyone.", "分数 = 得分 ÷ 满分 × 100。100 分表示你提出的条件它全部满足，而不是它对所有人都是最好的。"),
             detailZh: "分数 = 得分 ÷ 满分 × 100。100 分表示你提出的条件它全部满足，而不是它对所有人都是最好的。" },
-          { title: "Ranked list", zh: "排序输出", sub: "best first", detail: T("Communities sort by that score, best first. Nothing is hidden: a closed or non-accepting one is only left out when you ask for that.", "社区按此分数从高到低排序。没有隐藏项：只有你要求时，已结束或暂不接受的社区才会被排除。"),
-            detailZh: "社区按此分数从高到低排序。没有隐藏项：只有你要求时，已结束或暂不接受的社区才会被排除。" },
+          { title: "Ranked list", zh: "排序输出", sub: "best first", detail: T("Communities that meet every wish you picked (what you want back, how you want to take part) come first, best score first; the rest follow under a divider. A closed or non-accepting one is only left out when you ask for that.", "满足你所选全部要求（希望的回报、参与方式）的社区排在最前，按分数从高到低；其余的排在分隔线下方。只有你要求时，已结束或暂不接受的社区才会被排除。"),
+            detailZh: "满足你所选全部要求（希望的回报、参与方式）的社区排在最前，按分数从高到低；其余的排在分隔线下方。只有你要求时，已结束或暂不接受的社区才会被排除。" },
         ] });
         return; }
-      $("#results").innerHTML = ranked.slice(0, 15).map(({ c, r }) => `<div class="panel res" data-open="${c.id}">
+      const wishes = [P.wants.length ? T("what you want back", "你希望的回报") : "", P.formats.length ? T("how you want to take part", "你想要的参与方式") : ""].filter(Boolean).join(T(" and ", "和"));
+      const nMeet = ranked.filter((x) => x.r.meets).length, top = ranked.slice(0, 15);
+      const missLine = (r) => r.missed.map((k) => (k === "credit" ? T("not the credit you want", "不提供你想要的回报") : T("not a format you picked", "不是你选的参与方式"))).join(" · ");
+      const divider = (i) => wishes && nMeet && i === nMeet ? `<div class="mdiv"><b>${T("These miss something you asked for", "以下结果缺少你要求的某一项")}</b><span>${T(`Ranked below every community that offers ${wishes}, whatever their score.`, `无论分数多高，都排在提供${wishes}的社区之后。`)}</span></div>` : "";
+      const head = wishes ? `<div class="mhead">${nMeet ? T(`<b>${nMeet}</b> ${nMeet === 1 ? "community offers" : "communities offer"} ${wishes}; they come first.`, `<b>${nMeet}</b> 个社区提供${wishes}，排在最前。`) : T(`No community here offers ${wishes}; the closest come first.`, `这里没有社区提供${wishes}，按接近程度排序。`)}</div>` : "";
+      $("#results").innerHTML = head + top.map(({ c, r }, i) => divider(i) + `<div class="panel res${wishes && !r.meets ? " miss" : ""}" data-open="${c.id}">
         <div class="sc">${r.score}<small>/ 100</small></div>
-        <div><div class="nm">${esc(c.name)}</div>${c.org !== c.name ? `<div class="rorg">${esc(c.org)}</div>` : ""}
+        <div><div class="nm">${esc(c.name)}</div>${c.org !== c.name ? `<div class="rorg">${esc(c.org)}</div>` : ""}${wishes && !r.meets ? `<div class="rmiss">${esc(missLine(r))}</div>` : ""}
           ${(() => { const one = (p) => `${esc(whyZh(p.why))}${p.hit && p.hit.length && p.key !== "credit" ? ` (${esc(p.hit.map((k) => (p.key === "skills" || p.key === "domains" ? L(p.key, k) : p.key === "formats" ? L("format", k) : k)).join(", "))})` : ""}`;
             const yes = r.parts.filter((p) => p.got > 0), no = r.parts.filter((p) => p.got === 0);
             return `${yes.length ? `<div class="why"><b>${T("Fits", "符合")}</b>${yes.map(one).join(" · ")}</div>` : ""}${no.length ? `<div class="why miss"><b>${T("Not a fit", "不符合")}</b>${no.map(one).join(" · ")}</div>` : ""}`; })()}
@@ -849,12 +909,13 @@
         <h2 id="formats">${T("How the formats differ", "各种参与方式的区别")}</h2>
         <p class="sublede">${T("Every entry and every call has one of these formats. They differ in who can join, how long it takes and what you usually get. Counts open those rows on the Opportunities page.", "每个条目和每个征集都属于其中一种方式。它们在谁能参加、需要多久、通常得到什么上有所不同。点击数字可在参与机会页打开对应的行。")}</p>
         <div class="panel fmx" style="padding:10px 14px"><div id="fmxTbl"></div></div>
+        <div class="panel chart" id="flow" style="margin-top:14px"><header>${ico("match", 15)}<h3>${T("What each format gives back", "每种方式的回报")}</h3><span class="sub">${T("open today · line width = number of opportunities", "今天开放 · 线宽 = 机会数量")}</span><span class="tools"><button class="ibtn" id="flowDl" title="${T("Download chart (SVG)", "下载图表（SVG）")}" aria-label="${T("Download SVG", "下载 SVG")}">${ico("dl", 14)}</button></span></header><div class="body" id="flowb"></div></div>
         <h2>${T("How a status is worked out", "状态如何得出")}</h2>
         <p class="sublede">${T("Each entry stores what was true on the day it was checked. Dated calls then move the status on by themselves, so an expired call never shows as open. The rules run in this order; the first that applies decides.", "每个条目保存的是核实当天的状态。之后由带日期的征集自动更新状态，所以过期的征集不会显示为开放。规则按以下顺序执行，第一条适用的规则决定结果。")}</p>
         <div class="panel ladder" id="ladBox">
           <div class="lad-head"><label class="sortsel">${T("Trace one community", "查看某个社区的判定过程")} <select id="ladPick"><option value="">${T("All communities (counts)", "全部社区（按规则统计）")}</option>
             ${[...Store.all].sort((a, b) => a.name.localeCompare(b.name)).map((c) => `<option value="${c.id}">${esc(c.name)} (${esc(L("status", c.status))})</option>`).join("")}</select></label><span class="lad-why" id="ladWhy"></span></div>
-          ${[[1, T("A dated call is open today", "今天有一个限期征集正在开放"), "open"], [2, T("Stored as rolling, by invitation or unclear: keep it", "保存为常年开放、仅限邀请或待确认：保持不变"), ""], [3, T("A call opens later", "有征集稍后开放"), "upcoming"], [4, T("A call is open with no deadline", "有无截止日期的征集正在开放"), "open"], [5, T("The last call closed and the program runs in rounds", "最后一个征集已截止，且项目按轮次举办"), "between"], [6, T("Otherwise", "其他情况"), "closed"]].map(([i, t, st]) => { const n = cnt((c) => c._rule === i), mx = Store.all.length, pct = Math.max(2, (n / mx) * 100);
+          ${[[1, T("A dated call is open today", "今天有一个限期征集正在开放"), "open"], [2, T("Stored as rolling, by invitation or unclear: keep it. A call that is not confirmed makes it unclear", "保存为常年开放、仅限邀请或待确认：保持不变。征集未确认时标为待确认"), ""], [3, T("A call opens later", "有征集稍后开放"), "upcoming"], [4, T("A call is open with no deadline", "有无截止日期的征集正在开放"), "open"], [5, T("The last call closed and the program runs in rounds", "最后一个征集已截止，且项目按轮次举办"), "between"], [6, T("Otherwise", "其他情况"), "closed"]].map(([i, t, st]) => { const n = cnt((c) => c._rule === i), mx = Store.all.length, pct = Math.max(2, (n / mx) * 100);
           return `<div class="lr" data-rule="${i}"><span class="li">${i}</span><span class="lt">${t}</span><span class="lres">${st ? statusTag(st) : `<span class="muted">${T("stored status", "保存的状态")}</span>`}</span><span class="lbar"><i style="clip-path:inset(0 ${(100 - pct).toFixed(1)}% 0 0 round 3px)"></i></span><a class="ln tnum" href="#/directory?st=${st || "rolling,invite,check"}" title="${T("Open these in Communities (filtered by the resulting status)", "在社区页打开（按结果状态筛选）")}">${n}</a></div>`; }).join("")}</div>
         <h2>${T("How the list is made", "列表如何整理")}</h2>
         <div class="panel" style="padding:16px 18px 12px" id="pipeflow"></div>
@@ -862,8 +923,8 @@
           "每个条目都根据项目自己的页面、论文和公告整理。每条都注明核实方式：在所示日期对照官方页面确认、来自新闻或汇总页面，或根据论文和页面整理但未重新核实。日期和金额经常变化，安排时间前请先打开征集页面确认。")}</p>
           <p>${T("A community is listed when people outside the organising team can contribute work to it: questions, tasks, data, recordings, code, environments or research time. Closed efforts stay on the list because their papers show how credit was handled and their teams often run another round.",
           "只要组织团队之外的人可以贡献——题目、任务、数据、录音、代码、environment 或研究时间——就会被收录。已结束的项目也保留，因为它们的论文说明了署名方式，团队也常常开始下一轮。")}</p>
-          <p>${T(`Known limits: ${Store.all.length} entries, still weighted toward English-language efforts (${regionLine("en")}); ${cnt((c) => c.summary_zh) ? `Chinese summaries (${cnt((c) => c.summary_zh)}) are translations of the English text;` : "community descriptions are in English only;"} ${cnt((c) => c.status === "check") ? `entries marked “Status unclear” (${cnt((c) => c.status === "check")}) could not be confirmed from an official page; ` : `${cnt((c) => c.verify !== "checked")} entries rest on news, aggregators or papers rather than a fresh official-page check; `}the matching score is a simple rule, not a learned model. New candidates found by the automatic search wait on the Candidates page until someone checks them.`,
-          `已知局限：共 ${Store.all.length} 条，仍以英文项目为主（${regionLine("zh")}）；${cnt((c) => c.summary_zh) ? `中文介绍（${cnt((c) => c.summary_zh)} 条）译自英文原文；` : "社区介绍只有英文；"}${cnt((c) => c.status === "check") ? `标为“状态待确认”的 ${cnt((c) => c.status === "check")} 条无法从官方页面确认；` : `有 ${cnt((c) => c.verify !== "checked")} 条来自新闻、汇总网站或论文而非最新官方页面核实；`}匹配分数是简单规则，不是训练出来的模型。自动搜索找到的候选会先放在“待核实候选”页，等待人工核实。`)}</p></div>
+          <p>${T(`Known limits: ${Store.all.length} entries, still weighted toward English-language efforts (${regionLine("en")}); ${cnt((c) => c.summary_zh) ? `Chinese summaries (${cnt((c) => c.summary_zh)}) are translations of the English text;` : "community descriptions are in English only;"} ${cnt((c) => c.status === "check") ? `entries marked “Status unclear” (${cnt((c) => c.status === "check")}) could not be confirmed from an official page; ` : `${cnt((c) => c.verify !== "checked")} entries rest on news, aggregators or papers rather than a fresh official-page check; `}the matching score is a simple rule, not a learned model. New candidates found by the automatic search wait on the <a href="#/leads">Candidates page</a> until someone checks them. <a href="#/account">Accounts</a> are a preview kept in this browser; nothing is sent anywhere.`,
+          `已知局限：共 ${Store.all.length} 条，仍以英文项目为主（${regionLine("zh")}）；${cnt((c) => c.summary_zh) ? `中文介绍（${cnt((c) => c.summary_zh)} 条）译自英文原文；` : "社区介绍只有英文；"}${cnt((c) => c.status === "check") ? `标为“状态待确认”的 ${cnt((c) => c.status === "check")} 条无法从官方页面确认；` : `有 ${cnt((c) => c.verify !== "checked")} 条来自新闻、汇总网站或论文而非最新官方页面核实；`}匹配分数是简单规则，不是训练出来的模型。自动搜索找到的候选会先放在<a href="#/leads">“待核实候选”页</a>，等待人工核实。<a href="#/account">账号</a>目前是只保存在本浏览器的预览版，不会发送任何数据。`)}</p></div>
         <h2>${T("Where the communities are", "社区分布")}</h2>
         <div class="kpis">${Object.keys(Store.vocab.regions || {}).map((r) => kpi(cnt((c) => (c.regions || ["Global"]).includes(r)), esc(L("regions", r)), r === "Global" ? T("open to anyone online", "任何人可在线参与") : T("focused on this region", "聚焦该地区"), "rg=" + encodeURIComponent(r))).join("")}</div>
         <h2>${T("Terms", "术语")}</h2>
@@ -877,20 +938,20 @@
       }));
       DataTable($("#fmxTbl", el), { id: "about_formats", name: "ai-formats", mode: "compact", per: "all", height: 700, shrink: true, t: T, showTip, hideTip, rows: frows,
         cols: [
-          { k: "name", label: T("Format", "参与方式"), w: 180, fmt: (v, r) => `<span class="fcell" data-term="format:${r.key}">${ico("f_" + r.key, 15)}<b>${esc(v)}</b></span>`, text: (v) => v },
-          { k: "group", label: T("Group", "分组"), w: 118, wrap: true },
-          { k: "who", label: T("Who can take part", "谁能参加"), w: 185, wrap: true },
-          { k: "time", label: T("Time", "时间"), w: 118, wrap: true },
-          { k: "team", label: T("Team", "团队"), w: 88, wrap: true },
-          { k: "reward", label: T("Usual reward", "常见回报"), w: 178, wrap: true },
-          { k: "open", label: T("Open now", "正在开放"), r: true, w: 80, fmt: (v, r) => `<a href="#/opps?f=${r.key}">${v}</a>`, text: (v) => String(v) },
+          { k: "name", label: T("Format", "参与方式"), w: 198, wrap: true, fmt: (v, r) => `<span class="fcell" data-term="format:${r.key}">${ico("f_" + r.key, 15)}<b>${esc(v)}</b></span>`, text: (v) => v },
+          { k: "group", label: T("Group", "分组"), w: 104, wrap: true },
+          { k: "who", label: T("Who can take part", "谁能参加"), w: 168, wrap: true },
+          { k: "time", label: T("Time", "时间"), w: 120, wrap: true },
+          { k: "team", label: T("Team", "团队"), w: 92, wrap: true },
+          { k: "reward", label: T("Usual reward", "常见回报"), w: 168, wrap: true },
+          { k: "open", label: T("Open now", "正在开放"), r: true, w: 70, fmt: (v, r) => `<a href="#/opps?f=${r.key}">${v}</a>`, text: (v) => String(v) },
           { k: "comms", label: T("Communities", "社区"), r: true, w: 96, fmt: (v, r) => `<a href="#/directory?fm=${r.key}">${v}</a>`, text: (v) => String(v) },
         ] });
       FlowDiagram($("#pipeflow", el), { steps: [
         { title: "Automatic watch", zh: "自动监测", sub: "scripts watch known sources", detail: T("Scripts scan the sources that produced entries before — project pages, call pages and aggregators — plus searches for new efforts. Nothing is published automatically.", "脚本扫描之前产出过条目的来源——项目页面、征集页面和汇总网站——并搜索新的项目。不会自动发布任何内容。"),
           detailZh: "脚本扫描之前产出过条目的来源——项目页面、征集页面和汇总网站——并搜索新的项目。不会自动发布任何内容。" },
-        { title: "Candidate found", zh: "发现候选", sub: "lands on Candidates", count: Store.leads.leads.filter((l) => l.state === "new").length, detail: T("A possible new community or call lands on the Candidates page with the evidence the script captured. It is not on the directory yet — open Candidates in the rail to see the queue.", "可能的新社区或征集带着脚本抓到的证据进入“待核实候选”页，此时还不属于社区目录。左侧导航可打开候选队列。"),
-          detailZh: "可能的新社区或征集带着脚本抓到的证据进入“待核实候选”页，此时还不属于社区目录。左侧导航可打开候选队列。" },
+        { title: "Candidate found", zh: "发现候选", sub: "lands on Candidates", count: Store.leads.leads.filter((l) => l.state === "new").length, detail: T("A possible new community or call lands on the Candidates page with the evidence the script captured. It is not on the directory yet; the queue is linked below the diagram.", "可能的新社区或征集带着脚本抓到的证据进入“待核实候选”页，此时还不属于社区目录。候选队列的链接在图下方。"),
+          detailZh: "可能的新社区或征集带着脚本抓到的证据进入“待核实候选”页，此时还不属于社区目录。候选队列的链接在图下方。" },
         { title: "Human check", zh: "人工核实", sub: "official page or not", detail: T("A person opens the project's own pages and writes the entry from what is there: who can take part, what you get, dates. The entry records how it was checked — official page, secondary source, or unchecked.", "人工打开项目自己的页面，根据页面内容整理条目：谁能参与、有什么回报、日期。条目会记录核实方式——官方页面、二手来源或未复核。"),
           detailZh: "人工打开项目自己的页面，根据页面内容整理条目：谁能参与、有什么回报、日期。条目会记录核实方式——官方页面、二手来源或未复核。" },
         { title: "Listed", zh: "收录", sub: "joins the directory", count: Store.all.length, detail: T("Checked entries join the directory with the date they were checked. Closed efforts stay listed because their papers show how credit was handled.", "核实后的条目带着核实日期进入社区目录。已结束的项目保留，因为它们的论文说明了署名方式。"),
@@ -898,6 +959,8 @@
         { title: "Dates take over", zh: "日期自动更新", sub: "status moves by itself", detail: T("After that, dated calls move the status on by themselves — the rules in the ladder above run every time the data loads, so an expired call never shows as open.", "之后由带日期的征集自动更新状态——上方阶梯中的规则在每次加载时运行，过期的征集不会显示为开放。"),
           detailZh: "之后由带日期的征集自动更新状态——上方阶梯中的规则在每次加载时运行，过期的征集不会显示为开放。" },
       ] });
+      requestAnimationFrame(() => App.formatFlow && App.formatFlow($("#flowb", el)));
+      $("#flowDl", el).onclick = () => { const s = $("#flowb svg", el); if (s) { download("formats-to-credits.svg", s.outerHTML, "image/svg+xml"); toast(T("Chart downloaded (SVG)", "已下载图表（SVG）")); } };
       const ladPick = $("#ladPick", el), ladWhy = $("#ladWhy", el);
       ladPick.onchange = () => {
         const c = Store.byId.get(ladPick.value);
@@ -914,10 +977,9 @@
 
   /* ================= shell ================= */
   const NAV = [
-    { g: ["Start", "开始"], items: [["home", "home", ["Home", "首页"]], ["saved", "star", ["Saved", "收藏"], () => saved.get().size || ""],
-      ["account", "user", [() => (window.Auth && Auth.user ? Auth.user.name : "Account"), () => (window.Auth && Auth.user ? Auth.user.name : "账号")]]] },
+    { g: ["Start", "开始"], items: [["home", "home", ["Home", "首页"]], ["saved", "star", ["Saved", "收藏"], () => saved.get().size || ""]] },
     { g: ["Explore", "浏览"], items: [["opps", "opps", ["Opportunities", "参与机会"], () => openCallCount()], ["directory", "grid", ["Communities", "社区"], () => Store.all.length],
-      ["timeline", "timeline", ["Timeline", "时间线"]], ["table", "table", ["Table", "表格"]], ["leads", "bell", ["Candidates", "待核实候选"], () => Store.leads.leads.filter((l) => l.state === "new" && !dismissed().has(l.url)).length]] },
+      ["timeline", "timeline", ["Timeline", "时间线"]], ["table", "table", ["Table", "表格"]]] },
     { g: ["For contributors", "贡献者"], items: [["match", "match", ["Find a match", "匹配"]]] },
     { g: ["For organizers", "组织者"], items: [["organizers", "plus", ["List a community", "提交社区"]]] },
     { g: ["About", "关于"], items: [["about", "info", ["Sources and terms", "来源与术语"]], ["changes", "list", ["What changed", "更新内容"]]] },
@@ -1066,7 +1128,7 @@
   const TOURS = {
     directory: () => [
       { sel: "#nav", title: T("Pages", "页面"), body: T("Opportunities lists every call and open project by deadline. Communities shows every effort as one square. Timeline shows when each one ran. Find a match ranks them for your skills.", "参与机会按截止日期列出所有征集和开放项目；社区页把每个项目显示为一个方块；时间线显示各项目的时间；匹配按你的技能排序。") },
-      { sel: "#facets", title: T("Filters", "筛选"), body: T("Each pill opens its choices; each count says how many communities you would see. Picks in one group are alternatives, and picked ones show as chips you can remove.", "每个按钮打开一组选项，数字表示选中后会看到多少社区。同一组内是“或”的关系，已选项显示为可删除的标签。") },
+      { sel: "#facets", title: T("Filters", "筛选"), body: T("Status, how you take part, what you get and experience are always open; each count says how many communities you would see. Picks in one group are alternatives. Time, skills, topics, region and how the entry was checked are under More filters.", "状态、参与方式、回报和经验要求始终展开，数字表示选中后会看到多少社区。同一组内是“或”的关系。时间、技能、领域、地区和核实方式在“更多筛选”里。") },
       { sel: "#p-mx", title: T("Overview", "总览"), body: T("One square per community, rows by how you take part. Switch what the colour shows above the grid: status, main credit, experience or how the entry was checked. Click a legend entry to light only those.", "每个方块是一个社区，按参与方式分行。在网格上方切换颜色含义：状态、主要回报、经验要求或核实方式。点击图例只突出显示该类。") },
       { sel: "#p-list", title: T("Cards", "卡片"), body: T("The same communities as cards, open calls first. Click one to read how to contribute, what you get and where to talk to people.", "与上面相同的社区，以卡片列出，正在征集的在前。点击可查看参与方式、回报和交流渠道。") },
       { sel: "#drawer", title: T("Details", "详情"), body: T("Steps to contribute, calls with deadlines, credit, timeline and channels. The last section says how the entry was checked.", "参与步骤、带截止日期的征集、回报、时间线和渠道。最后一节说明条目的核实方式。"), before: () => openDrawer(pages.directory.shown[0].id) },
@@ -1082,10 +1144,10 @@
       { sel: "#oics", title: T("Calendar", "日历"), body: T("One calendar file with every deadline in the list, with a reminder three days before.", "一个日历文件，包含列表中的所有截止日期，提前三天提醒。") },
     ],
     timeline: () => [
-      { sel: "#tlRange", title: T("Range", "范围"), body: T("Show from 2020, from 2023, or all years.", "显示 2020 年起、2023 年起或全部年份。") },
-      { sel: "#tlKinds", title: T("Formats", "参与方式"), body: T("Pick formats to show only those rows. Turn on Hide ended to keep only what is still running.", "选择参与方式只显示对应的行。打开“隐藏已结束”只看仍在进行的。") },
-      { sel: '[data-page="timeline"] .legend', title: T("How to read a row", "如何读一行"), body: T("The thick bar runs from start to end (or today), coloured by status. The thin violet bar under it is a call window; dots are milestones. A pale bar means the start date is unknown.", "粗条从开始到结束（或今天），颜色表示状态。下方细紫条是征集窗口，圆点是里程碑。浅色条表示开始日期未知。") },
-      { sel: "#tl .row", title: T("Rows", "行"), body: T("Hover a row for its dates and calls; click it to open the community.", "悬停查看日期和征集，点击打开社区详情。") },
+      { sel: "#tlRange", title: T("Range", "范围"), body: T("Next 12 weeks shows the calls you can still act on, soonest deadline first. Since 2023, since 2020 and all years show each community's whole history instead.", "“未来 12 周”显示还来得及参与的征集，最早截止的在前。“2023 年起”“2020 年起”和“全部年份”显示每个社区的完整历史。") },
+      { sel: "#tlKinds", title: T("Formats", "参与方式"), body: T("Pick formats to show only those rows. In the history views, Hide ended keeps only what is still running.", "选择参与方式只显示对应的行。在历史视图中，“隐藏已结束”只保留仍在进行的。") },
+      { sel: '[data-page="timeline"] .legend', title: T("How to read a row", "如何读一行"), body: T("In the next 12 weeks each bar is one call, from when it opens to when it closes, with the deadline at its end. In the history views the thick bar is the community's life, the thin violet bar a call window and dots milestones.", "在“未来 12 周”中，每条是一个征集，从开放画到截止，末端写着截止日期。在历史视图中，粗条是社区的存续时间，细紫条是征集窗口，圆点是里程碑。") },
+      { sel: "#tl .row", title: T("Rows", "行"), body: T("Hover a row for its dates and reward; click it to open the call or community.", "悬停查看日期和回报，点击打开征集或社区详情。") },
     ],
     table: () => [
       { sel: '[data-page="table"] .js-per', title: T("Rows and pages", "行数与分页"), body: T("Fit shows as many rows as the block holds. Pick 10, 25, 50 or All instead, and page with the arrows.", "“适应”会显示区块能容纳的行数，也可选 10、25、50 或全部，用箭头翻页。") },
@@ -1096,10 +1158,10 @@
     ],
     match: () => [
       { sel: '[data-page="match"] .fg.about', title: T("Describe yourself", "介绍自己"), body: T("Write a sentence in English or Chinese: field, skills, hours a week, what you want back, where you are. Distinctive words like “legal” or “CUDA” also count toward the score.", "用中文或英文写一句话：专业、技能、每周时间、想要的回报、所在地区。像 legal、CUDA 这样的特征词也会计入分数。") },
-      { sel: '[data-page="match"] .fg[data-g="format"]', title: T("How you want to take part", "你想怎样参与"), body: T("Pick formats such as competitions or fellowships. A community that offers one of them gets the 15 format points.", "选择竞赛、fellowship 等参与方式。提供其中任一方式的社区可得 15 分。") },
+      { sel: '[data-page="match"] .fg[data-g="format"]', title: T("How you want to take part", "你想怎样参与"), body: T("Pick formats such as competitions or fellowships. Like what you want back, this is a wish: communities that offer one of them come first.", "选择竞赛、fellowship 等参与方式。和希望的回报一样，这是硬性要求：提供其中任一方式的社区排在前面。") },
       { sel: ".pex", title: T("Or try an example", "或试一个示例"), body: T("One click fills the box and the choices below.", "点一下即可填好描述和下面的选项。") },
       { sel: '[data-page="match"] .fg[data-g="skills"]', title: T("Check the picks", "检查选项"), body: T("The sentence only fills these in. Click chips to add or remove skills and topics; results update at once.", "描述只是帮你填好这些。点击标签增减技能和领域，结果即时更新。") },
-      { sel: "#results", title: T("Results", "结果"), body: T("Each community gets a score out of 100. The reasons say what matched; the bars show where the points came from. Hover for the sum, click to open.", "每个社区有一个 100 分制的分数。理由说明匹配了什么，进度条显示分数来源。悬停查看计算，点击打开。") },
+      { sel: "#results", title: T("Results", "结果"), body: T("Communities that offer what you asked for come first; the rest follow under a divider that says what they miss. Each has a score out of 100; the bars show where the points came from. Hover for the sum, click to open.", "提供你所要求回报的社区排在前面，其余的排在分隔线下，并注明缺少什么。每个社区有一个 100 分制的分数，进度条显示分数来源。悬停查看计算，点击打开。") },
       { sel: "#pshare", title: T("Share or keep", "分享或保存"), body: T("Copy a link to these results (your description is left out). Your choices stay in this browser.", "复制这些结果的链接（不含你的描述）。你的选择保存在本浏览器。") },
     ],
     organizers: () => [
@@ -1112,12 +1174,14 @@
     about: () => [
       { sel: ".kpis", title: T("How much is checked", "核实情况"), body: T("Click a tile to see those communities in the directory.", "点击卡片在目录中查看对应社区。") },
       { sel: ".fmx", title: T("How the formats differ", "各种参与方式的区别"), body: T("Who can join, the time, the team and the usual reward for each format. The counts open those rows.", "每种方式谁能参加、需要多久、团队和常见回报。数字可打开对应的行。") },
+      { sel: "#flow", title: T("What each format gives back", "每种方式的回报"), body: T("Bands join each format to the credit it gives, as wide as the number of open opportunities. Hover a band for the count, click it to open those rows.", "每条线把参与方式和它提供的回报连起来，线宽代表开放机会的数量。悬停查看数量，点击打开对应的行。") },
       { sel: ".ladder", title: T("How a status is worked out", "状态如何得出"), body: T("The rules run top to bottom and the first that applies decides. The bar and count show how many entries each rule decided.", "规则从上到下执行，第一条适用的规则决定结果。进度条和数字显示每条规则决定了多少条目。") },
       { sel: '#nav a[data-k="changes"]', title: T("What changed", "更新内容"), body: T("Every change in the latest round, each with a link to try it.", "最近一轮的全部改动，每项都附有试用链接。") },
     ],
   };
   const startTour = (i = 0) => { const steps = (TOURS[current] || TOURS.home || TOURS.directory)(); Tour({ storageKey: "tour." + current, steps, labels: { back: T("Back", "上一步"), next: T("Next", "下一步"), done: T("Done", "完成"), skip: T("Skip tour", "跳过导览"), end: T("End tour", "结束导览") } }).start(Math.max(0, Math.min(steps.length - 1, i))); };
   $("#guide").onclick = () => startTour(0);
+  $("#mguide").onclick = () => { $("#rail").classList.remove("open"); startTour(0); };
   /* a link with ?tour=3 opens that page's tour at step 3 (counted from 1) */
   addEventListener("hashchange", () => { const t = parseHash().params.get("tour"); if (t) setTimeout(() => startTour(+t - 1), 500); });
   setTimeout(() => { const t = parseHash().params.get("tour"); if (t) startTour(+t - 1); }, 1200);

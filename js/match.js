@@ -2,9 +2,11 @@
    Pure functions, no DOM, so the same rules can run on a server later (POST /v1/match).
 
    A profile: { skills: [], domains: [], formats: [format keys], level, commitment, wants: [credit keys], onlyOpen }
-   Only the parts the person filled in count. Score = points earned / points possible × 100. */
+   Only the parts the person filled in count. Score = points earned / points possible × 100.
+   What you want back and how you want to take part are wishes, not just points: communities that meet every stated
+   wish rank above those that miss one, whatever their score. */
 (function () {
-  const WEIGHTS = { skills: 40, domains: 25, formats: 15, level: 15, commitment: 10, credit: 10, words: 15 };
+  const WEIGHTS = { skills: 40, domains: 25, formats: 15, level: 15, commitment: 10, credit: 10, words: 25 };
 
   /* Specific words from the free-text description ("legal", "cuda", "yoruba") count when a community mentions them.
      Filler words are dropped, and so are words most communities mention, so only distinctive words are kept. */
@@ -77,7 +79,8 @@
     }
     const possible = parts.reduce((s, p) => s + p.weight, 0);
     const earned = parts.reduce((s, p) => s + p.got, 0);
-    return { id: c.id, score: possible ? Math.round((earned / possible) * 100) : null, earned, possible, parts };
+    const missed = parts.filter((p) => (p.key === "credit" || p.key === "formats") && !p.got).map((p) => p.key);
+    return { id: c.id, score: possible ? Math.round((earned / possible) * 100) : null, earned, possible, parts, meets: !missed.length, missed };
   }
 
   const ORDER = ["open", "rolling", "upcoming", "between", "invite", "check", "closed"];
@@ -92,8 +95,9 @@
       /* where you are: keep communities open worldwide or focused on one of your regions; entries without regions count as worldwide */
       .filter((c) => !(profile.regions && profile.regions.length) || !(c.regions && c.regions.length) || c.regions.includes("Global") || c.regions.some((r) => profile.regions.includes(r)))
       .map((c) => ({ c, r: score(profile, c) }))
-      /* ties: a live dated call first, then open before rolling, then entries checked on an official page */
-      .sort((a, b) => (b.r.score ?? -1) - (a.r.score ?? -1) || hits(b.r) - hits(a.r) || local(b.c) - local(a.c) || live(b.c) - live(a.c) || ORDER.indexOf(a.c.status) - ORDER.indexOf(b.c.status)
+      /* every stated wish met first; then score; ties: more of your picks, your region, a live dated call, open before
+         rolling, then entries checked on an official page */
+      .sort((a, b) => (b.r.meets ? 1 : 0) - (a.r.meets ? 1 : 0) || (b.r.score ?? -1) - (a.r.score ?? -1) || hits(b.r) - hits(a.r) || local(b.c) - local(a.c) || live(b.c) - live(a.c) || ORDER.indexOf(a.c.status) - ORDER.indexOf(b.c.status)
         || (a.c.verify === "checked" ? 0 : 1) - (b.c.verify === "checked" ? 0 : 1) || a.c.name.localeCompare(b.c.name));
   }
 

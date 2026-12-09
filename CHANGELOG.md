@@ -1,5 +1,15 @@
 # Changes
 
+## 9 Dec 2026, usability pass
+
+- **Home fits one screen**: headline, search, the four counts and "Worth a look", then "Start from who you are" (six short cards), "Closing soon" and collections. The formats-to-credit flow chart moved to About under the formats table; the weekly deadlines chart gave way to the timeline's next 12 weeks; "Four ways in" is covered by the formats table on About (linked from Home); company hackathons stay at the end of Opportunities and are linked from the footer.
+- **Timeline opens on the next 12 weeks**: one row per dated call, open ones by deadline, then the ones that open later or are not confirmed; each bar runs from opening to closing, with an arrow when the deadline is later. The history views (since 2023, since 2020, all years) are unchanged.
+- **Matching keeps your wishes**: what you want back and how you want to take part are wishes. Communities that meet every wish rank above those that miss one, whatever their score, and a divider says what the rest miss. Words from your description weigh 25 points (was 15). For "chemistry PhD, wants co-authorship" the top result is now FrontierPhysics, not a community that gives no co-authorship.
+- **Search puts the original first**: a query that is a name, short name or alias puts that entry first; when every query word is in several names, mentions by other entries and age decide, so "last exam" starts with Humanity's Last Exam and "terminal bench" with Terminal-Bench. Quick search no longer cuts names short in favour of the organiser.
+- **A filter column on Communities**: status, how you take part, what you get and experience sit beside the overview with counts; the rest fold under More filters; on phones the column folds behind one button.
+- **Calls that are not confirmed**: a call can carry `"confirmed": false` (schema and validator updated). Such a call shows as "Not confirmed", gets its own group on Opportunities and is left out of every open count. Marked: both Humanity's Last Exam calls (the submission page could not be read; new questions not confirmed), tinygrad's bounties (secondary source) and the OpenAtom contribution track (secondary source). Humanity's Last Exam is "Status unclear" again.
+- **Shorter menu and clearer table**: Candidates and the account preview left the rail (linked from About). The table shows dates as "9 Dec" like the rest of the site and gives community names more room; the About formats table no longer cuts format names. On phones the guide moved into the top bar so it no longer covers content.
+
 ## 8 Dec 2026, full Slim Web Design pass (§1–§18)
 
 - **Zero deep fills, fresh dark mode (§4)**: replaced the headline's gradient text fill with `var(--accent)`, switched dark-mode warm washes (`.cd.hot`, `.odue.hot`, `.scd.hot`, `.hero-call.st-upcoming`, `.chc.lim`) from translucent orange over navy to a crisp lilac wash with bright apricot ink, removed all literal hexes from component CSS, and added `corner-shape: squircle` and frosted sticky headers.

@@ -7,7 +7,9 @@
    - Field weights: name 12, short names and aliases 10, org 5, asks/skills/topics/labels 3, summary 2, the rest 1.
      Exact > prefix > typo (1, .7, .4 of the field weight).
    - Synonyms widen a word before matching: "hle" also looks for "humanity's last exam", "paid" for "pay", "stipend" …
-   - Quoted phrases ("last exam") must appear as written. */
+   - Quoted phrases ("last exam") must appear as written.
+   - A query that is a name, short name or alias puts that entry first. When every word is in the name, the entry
+     gets a lift that grows with how many other entries mention it, so Humanity's Last Exam leads the "Last Exam" family. */
 (function () {
   const SYN = {
     hle: ["humanity's last exam"], ple: ["physical-engineering's last exam"], pale: ["personal agents' last exam"], exam: ["exam", "last exam"],
@@ -64,7 +66,18 @@
         ];
         const W = new Map(), F = new Map();   // word → best field weight; word → how often it appears
         fields.forEach(([w, text]) => words(text).forEach((x) => { if ((W.get(x) || 0) < w) W.set(x, w); F.set(x, (F.get(x) || 0) + 1); }));
-        return { c, W, F, keys: [...W.keys()], flat: norm(fields.map((f) => f[1]).join(" \u0001 ")) };
+        const raw = fields.map((f) => f[1]).join(" \u0001 ");
+        const names = [norm(c.name), norm(c.name.replace(/\s*\([^)]*\)/g, "")), norm(short), ...(c.aliases || []).map(norm)].map((s) => s.replace(/[’']/g, "").trim()).filter(Boolean);
+        return { c, W, F, keys: [...W.keys()], flat: norm(raw), raw, nameW: new Set(words(c.name)), names };
+      });
+      /* how many other entries mention this one by name or acronym ("HLE"): the original of a family outranks its
+         namesakes when a query matches all their names equally */
+      const rx = (s) => new RegExp("(^|[^A-Za-z0-9])" + s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![A-Za-z0-9])");
+      this.docs.forEach((d) => {
+        const c = d.c, base = norm(c.name.replace(/\s*\([^)]*\)/g, "").trim()), short = (c.name.match(/\(([^)]+)\)/) || [])[1] || "";
+        const acr = [short, ...(c.aliases || [])].filter((a) => /^[A-Z][A-Z0-9-]{2,}$/.test(a)).map(rx);
+        const full = [base, ...(c.aliases || []).filter((a) => a.length >= 6).map(norm)].map(rx);
+        d.refs = this.docs.filter((o) => o !== d && (acr.some((r) => r.test(o.raw)) || full.some((r) => r.test(o.flat)))).length;
       });
       return this;
     },
@@ -73,6 +86,7 @@
     query(q) {
       q = String(q || "").trim(); if (!q) return { results: this.docs.map((d) => ({ c: d.c, score: 0, hits: [] })), mode: "none", terms: [] };
       const phrases = [...q.matchAll(/"([^"]+)"/g)].map((m) => norm(m[1]));
+      const whole = norm(q.replace(/"/g, "")).replace(/[’']/g, "").trim();
       /* CJK: a run of 2+ characters is searched as its bigrams (single characters match too much); a lone character stays */
       const multiCjk = /[㐀-鿿]{2,}/.test(q);
       const terms = [...new Set(words(q.replace(/"[^"]*"/g, " ")))].filter((t) => (/^[㐀-鿿]$/.test(t) ? !multiCjk : t.length > 1 || /[㐀-鿿$]/.test(t)));
@@ -99,13 +113,22 @@
         }
         /* breadth: the word and its synonyms appearing often in the entry add up to 1.8 points, so a project that is about
            the topic outranks one that only carries the label */
-        if (best > 0) { let n = 0; for (const a of alts) if (!/\s/.test(a)) n += Math.min(3, d.F.get(a) || 0); best += Math.min(1.8, n * .3); }
-        return { best, hit };
+        let breadth = 0;
+        if (best > 0) { let n = 0; for (const a of alts) if (!/\s/.test(a)) n += Math.min(3, d.F.get(a) || 0); breadth = Math.min(1.8, n * .3); }
+        return { best, hit, breadth };
       };
+      const yearsOld = (c) => { const s = c.started || c._start; return s ? Math.max(0, (Date.now() - new Date(s.length === 4 ? s + "-07-01" : s.length === 7 ? s + "-15" : s)) / 3156e7) : 0; };
       const scored = this.docs.map((d) => {
         if (phrases.some((p) => !d.flat.includes(p))) return null;
-        let total = phrases.length * 8, matched = 0; const hits = [];
-        groups.forEach((g, i) => { const { best, hit } = scoreTerm(d, g); if (best > 0) { if (allOpt || !opt[i]) matched++; total += best; hits.push(hit); } });
+        let total = phrases.length * 8, wide = 0, matched = 0; const hits = [];
+        groups.forEach((g, i) => { const { best, hit, breadth } = scoreTerm(d, g); if (best > 0) { if (allOpt || !opt[i]) matched++; total += best; wide += breadth; hits.push(hit); } });
+        /* the query is the name (or a short name or alias): first. Every required word in the name: names tie, so how
+           often the entry is wordy no longer counts; the lift grows with mentions by other entries and with age,
+           so the original of a family of namesakes comes first */
+        if (whole && d.names.includes(whole)) total += 20;
+        const inName = (g) => g.some((a) => (/\s/.test(a) ? d.names[0].includes(a) : d.nameW.has(a) || [...d.nameW].some((k) => k.startsWith(a) && k.length - a.length <= 4)));
+        if (groups.length && groups.every((g, i) => (!allOpt && opt[i]) || inName(g))) total += 3 + Math.min(3, Math.log2(1 + d.refs)) + Math.min(3, 1.5 * yearsOld(d.c));
+        else total += wide;
         return { c: d.c, score: total, matched, hits };
       }).filter(Boolean);
       let results = scored.filter((r) => r.matched === need && (need || phrases.length)), mode = "all";

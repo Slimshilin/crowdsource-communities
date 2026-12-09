@@ -4,17 +4,18 @@
   const A = window.App, { $, $$, esc, T, L, ico } = A;
 
   /* when an opportunity can be taken up; closed ones older than 120 days are left out of this page */
-  const WHEN = ["soon", "open", "nodeadline", "anytime", "upcoming", "closed"];
+  const WHEN = ["soon", "open", "nodeadline", "anytime", "upcoming", "check", "closed"];
   const whenOf = (o) => o.state === "open" ? (A.dayDiff(o.closes) <= 14 ? "soon" : "open") : o.state === "rolling" ? "nodeadline" : o.state;
   const WHEN_L = {
     soon: ["Closing within 14 days", "14 天内截止"], open: ["Open, later deadline", "开放中，截止较晚"], nodeadline: ["Open, no deadline", "开放中，无截止日期"],
-    anytime: ["Join any time", "随时加入"], upcoming: ["Opening soon", "即将开放"], closed: ["Closed recently", "最近截止"],
+    anytime: ["Join any time", "随时加入"], upcoming: ["Opening soon", "即将开放"], check: ["Not confirmed", "未确认"], closed: ["Closed recently", "最近截止"],
   };
   const WHEN_H = {
     soon: ["A dated call that closes in the next two weeks.", "两周内截止的限期征集。"], open: ["A dated call that is open now and closes later.", "正在开放、截止日期较晚的限期征集。"],
     nodeadline: ["A call that is open now with no published deadline.", "正在开放、没有公布截止日期的征集。"],
     anytime: ["No call needed: the community takes contributions every day.", "不需要等征集：这个社区每天都接受贡献。"],
-    upcoming: ["Announced, not open yet. Save it to remember.", "已公布但尚未开放，可以先收藏。"], closed: ["Closed in the last 120 days. Many run again; watch for the next round.", "过去 120 天内截止。很多会再办，可以关注下一轮。"],
+    upcoming: ["Announced, not open yet. Save it to remember.", "已公布但尚未开放，可以先收藏。"],
+    check: ["Seen on a secondary source or a page we could not read. Not counted as open; check the call page first.", "来自二手来源或无法读取的页面，不计入开放数量；请先核对征集页面。"], closed: ["Closed in the last 120 days. Many run again; watch for the next round.", "过去 120 天内截止。很多会再办，可以关注下一轮。"],
   };
   const NO_APPLY = new Set(["task_call", "open_source", "micro", "competition", "hackathon"]);
   const FAC = [
@@ -113,7 +114,7 @@
       const all = pool();
       this.shown = all.filter((o) => this.passes(o));
       this.facets(); this.lenses(); this.rows();
-      const live = all.filter((o) => o.state !== "closed" && o.state !== "upcoming");
+      const live = all.filter((o) => o.state === "open" || o.state === "rolling" || o.state === "anytime");
       const soon = all.filter((o) => whenOf(o) === "soon").length, up = all.filter((o) => o.state === "upcoming").length;
       $("#ofresh").innerHTML = `<span><b class="tnum">${live.length}</b> ${T("open now", "个正在开放")}</span><span><b class="tnum">${soon}</b> ${T("close within 14 days", "个 14 天内截止")}</span>
         <span><b class="tnum">${up}</b> ${T("opening soon", "个即将开放")}</span><span>${T("Deadlines counted from today,", "截止日期按今天计算：")} ${esc(A.fmtDate(A.isoDay(Store.today)))} · ${T("entries checked up to", "条目核实至")} ${esc(A.fmtDate(Store.checkedOn))}</span>`;
@@ -159,7 +160,7 @@
     },
     lensOn(l) { return Object.entries(l.set).every(([g, ks]) => this.F[g].size === ks.length && ks.every((k) => this.F[g].has(k))); },
     lenses() {
-      const cnt = (l) => pool().filter((o) => Object.entries(l.set).every(([g, ks]) => FAC.find((f) => f.g === g).val(o).some((v) => ks.includes(v))) && o.state !== "closed").length;
+      const cnt = (l) => pool().filter((o) => Object.entries(l.set).every(([g, ks]) => FAC.find((f) => f.g === g).val(o).some((v) => ks.includes(v))) && o.state !== "closed" && o.state !== "check").length;
       $("#olens").innerHTML = `<span class="lh">${T("Quick picks", "快速筛选")}</span>` + LENSES.map((l) => `<button class="lens${this.lensOn(l) ? " on" : ""}" data-l="${l.k}">${esc(T(...l.label))} <b class="tnum">${cnt(l)}</b></button>`).join("");
       $("#olens").onclick = (e) => { const b = e.target.closest(".lens"); if (!b) return; const l = LENSES.find((x) => x.k === b.dataset.l); const on = this.lensOn(l);
         Object.entries(l.set).forEach(([g, ks]) => { this.F[g].clear(); if (!on) ks.forEach((k) => this.F[g].add(k)); }); this.update(); };
@@ -211,7 +212,8 @@
       const c = o.c, k = o.k, n = o.closes ? A.dayDiff(o.closes) : null, w = whenOf(o);
       const due = w === "soon" || w === "open" ? `<b class="tnum">${n <= 0 ? T("today", "今天") : n}</b><small>${n > 0 ? T(n === 1 ? "day" : "days", "天") + " · " : ""}${esc(A.shortDate(o.closes))}</small>`
         : w === "upcoming" ? `<small>${T("opens", "开放")}</small><b class="sm">${esc(A.shortDate(o.opens || ""))}</b>`
-        : w === "closed" ? `<small>${T("closed", "截止于")}</small><b class="sm">${esc(A.shortDate(o.closes))}</b>` : `<b class="sm">${w === "anytime" ? T("Any time", "随时") : T("No deadline", "无截止")}</b>`;
+        : w === "closed" ? `<small>${T("closed", "截止于")}</small><b class="sm">${esc(A.shortDate(o.closes))}</b>`
+        : w === "check" ? `<b class="sm unconf">${T("Not confirmed", "未确认")}</b>` : `<b class="sm">${w === "anytime" ? T("Any time", "随时") : T("No deadline", "无截止")}</b>`;
       const reward = k && k.reward ? esc(A.rw(k)) : c.credit.filter((x) => x !== "none").slice(0, 2).map((x) => esc(L("credit", x))).join(" · ") || `<span class="muted">${T("No formal credit", "无正式回报")}</span>`;
       return `<div class="orow${this.sel === o.id ? " sel" : ""} w-${w}" data-o="${o.id}" tabindex="0" role="button" aria-label="${esc(k ? k.title : c.name)}">
         <span class="oi" data-term="format:${o.format}">${ico("f_" + o.format, 16)}</span>

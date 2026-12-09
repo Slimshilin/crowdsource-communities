@@ -2,7 +2,7 @@
   "meta": {
     "schema_version": "1.1",
     "updated": "2026-12-08",
-    "note": "Each entry stores what was true on its 'checked' date. 'checked' entries were confirmed against a public page on that date; 'secondary' came from a news or aggregator page; 'unchecked' come from published papers and project pages and were not re-checked. Call states (open, upcoming, closed) are worked out from the call dates and the reader's today. Always confirm dates on the official page before you plan around them."
+    "note": "Each entry stores what was true on its 'checked' date. 'checked' entries were confirmed against a public page on that date; 'secondary' came from a news or aggregator page; 'unchecked' come from published papers and project pages and were not re-checked. Call states (open, upcoming, closed) are worked out from the call dates and the reader's today. Always confirm dates on the official page before you plan around them. Calls with \"confirmed\": false rest on a secondary source or a page that could not be read; they are listed as not confirmed and left out of the open counts."
   },
   "vocab": {
     "family": {
@@ -583,7 +583,7 @@
       "builds": [
         "benchmark"
       ],
-      "status": "rolling",
+      "status": "check",
       "started": "2024-09-16",
       "ended": null,
       "summary": "2,500 expert-written questions built to stay hard for frontier models, from nearly 1,000 experts at 500+ institutions. HLE-Rolling (Oct 2025) is a dynamic fork that still added questions in 2026; HLE-Diamond (Sep 2026) is a refined 1,000-question subset. Whether new question submissions are open now is unclear.",
@@ -685,6 +685,7 @@
           "opens": null,
           "closes": null,
           "url": "https://agi.safe.ai/submit",
+          "confirmed": false,
           "note": "Status unclear: the page is rendered by JavaScript and the dashboard link returned 404 on 6 Dec 2026. Co-authorship only.",
           "reward": "Co-authorship; prizes in the 2024 round",
           "reward_zh": "论文署名；2024 年轮次有奖金",
@@ -696,6 +697,7 @@
           "opens": null,
           "closes": null,
           "url": "https://huggingface.co/datasets/cais/hle-rolling",
+          "confirmed": false,
           "note": "HLE-Rolling is a fork of HLE that is updated with feedback from the research community; on 17 Sep 2026 a lead author asked people who find a bad question to tell the team. New question submissions are not confirmed.",
           "note_zh": "HLE-Rolling 是 HLE 的分支，会根据研究社区的反馈持续更新；2026 年 9 月 17 日一位主要作者请发现问题题目的人告诉团队。是否接收新题尚未确认。",
           "reward": "Not stated",
@@ -15628,6 +15630,7 @@
           "opens": "2026-10-01",
           "closes": "2026-12-31",
           "url": "https://bbs.csdn.net/topics/620572840",
+          "confirmed": false,
           "note": "Merged pull requests to the Agentic OS repositories count: features, bug fixes, docs, tests, examples and data. Individuals only, free to enter. Later periods run quarterly to Sep 2027.",
           "reward": "RMB 100,000 in prizes for the year",
           "reward_zh": "全年奖金共 10 万元",
@@ -23496,6 +23499,7 @@
           "opens": "2026-08-20",
           "closes": null,
           "url": "https://bounties.tinygrad.org",
+          "confirmed": false,
           "note": "The team said on 20 Aug 2026 that the bounty program is back after a pause; white rows are open, yellow in progress, green claimed (secondary source: a mirror of the team's posts).",
           "reward": "$200–$2,000 per bounty (current list)",
           "reward_zh": "每个悬赏 200–2,000 美元（当前列表）",
