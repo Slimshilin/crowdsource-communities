@@ -529,13 +529,16 @@
       const rows = [];
       if (openRows.length) rows.push({ group: T("Open now", "正在开放"), n: openRows.length }, ...openRows.map((o) => ({ o })));
       if (laterRows.length) rows.push({ group: T("Opening later or not confirmed", "稍后开放或未确认"), n: laterRows.length }, ...laterRows.map((o) => ({ o })));
-      const W = Math.max(720, host.clientWidth), LBL = Math.min(330, Math.round(W * .3)), RTX = 118, PADR = 12, RH = 36, GH = 34, TOP = 34;
+      const W = Math.max(600, host.clientWidth), LBL = Math.min(330, Math.max(190, Math.round(W * .3))), RTX = 118, PADR = 12, RH = 36, GH = 34, TOP = 34;
       const X = (d) => LBL + ((Math.min(Math.max(+d, +x0), +x1) - x0) / (x1 - x0)) * (W - LBL - RTX - PADR);
       const H = TOP + rows.reduce((s, r) => s + (r.group ? GH : RH), 0) + 14;
-      const fit = (s, px, fs) => { const n = Math.floor(px / (fs * .56)); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
+      /* CJK characters are about twice as wide as Latin ones */
+      const fit = (s, px, fs) => { let w = 0, i = 0; const lim = px - fs; for (; i < s.length; i++) { w += (/[\u3000-\u9fff\uff00-\uffef]/.test(s[i]) ? 1 : .56) * fs; if (w > lim) break; } return i < s.length ? s.slice(0, i) + "…" : s; };
+      const wk = X(new Date(+t0 + 7 * DAY)) - X(t0), every = Math.max(1, Math.ceil(64 / wk));
+      const dm = (d) => (lang === "zh" ? `${d.getMonth() + 1}月${d.getDate()}日` : `${d.getDate()} ${MONTHS[d.getMonth()]}`);
       let out = "";
-      for (let i = 0; i <= 12; i++) { const d = new Date(+t0 + (i * 7 - (i ? 0 : 0)) * DAY), xx = X(d);
-        out += `<line x1="${xx}" x2="${xx}" y1="${TOP - 8}" y2="${H}" stroke="var(--line-2)" stroke-width="1"/>${i % 2 === 0 ? `<text x="${xx + 4}" y="${TOP - 14}" font-size="12" style="fill:var(--ink-3)">${esc(shortDate(isoDay(d)))}</text>` : ""}`; }
+      for (let i = 0; i <= 12; i++) { const d = new Date(+t0 + i * 7 * DAY), xx = X(d);
+        out += `<line x1="${xx}" x2="${xx}" y1="${TOP - 8}" y2="${H}" stroke="var(--line-2)" stroke-width="1"/>${i % every === 0 && i < 12 ? `<text x="${xx + 4}" y="${TOP - 14}" font-size="12" style="fill:var(--ink-3)">${esc(dm(d))}</text>` : ""}`; }
       let y = TOP;
       for (const r of rows) {
         if (r.group) { out += `<text x="4" y="${y + 22}" font-size="11" font-weight="650" letter-spacing=".06em" style="fill:var(--ink-3)">${esc(r.group.toUpperCase())} · ${r.n}</text>`; y += GH; continue; }
@@ -1042,8 +1045,11 @@
     setTimeout(() => document.addEventListener("click", function off(ev) { if (!pop.contains(ev.target)) { pop.remove(); set(kept); document.removeEventListener("click", off); } }), 0);
   };
 
-  /* rail: drag to resize (180–360) using transform during drag for 60 fps, fold to icons ( [ ), both remembered */
-  const shell = $("#shell"); let railW = ls.get("rail.w", 232), folded = ls.get("rail.folded", false);
+  /* rail: drag to resize (180–360) using transform during drag for 60 fps, fold to icons ( [ ), both remembered.
+     Until the reader folds or unfolds it, the rail starts folded on tablet widths so the page keeps its room. */
+  const shell = $("#shell"), tablet = matchMedia("(min-width: 761px) and (max-width: 1099px)");
+  let railW = ls.get("rail.w", 232), foldPref = ls.get("rail.folded", null), folded = foldPref == null ? tablet.matches : foldPref;
+  tablet.addEventListener("change", () => { if (foldPref == null && folded !== tablet.matches) { folded = tablet.matches; setRail(false); } });
   function setRail(animate) {
     const main = $("#main"), before = main.getBoundingClientRect().left;
     shell.classList.toggle("folded", folded); shell.style.gridTemplateColumns = `${folded ? 56 : railW}px 1fr`;
@@ -1051,7 +1057,7 @@
     $("#fold").title = folded ? T("Unfold the menu ( [ )", "展开菜单（[）") : T("Fold the menu ( [ )", "收起菜单（[）");
     clearTimeout(setRail.t); setRail.t = setTimeout(() => window.dispatchEvent(new Event("resize")), 380);
   }
-  $("#fold").onclick = () => { folded = !folded; ls.set("rail.folded", folded); setRail(true); };
+  $("#fold").onclick = () => { folded = !folded; foldPref = folded; ls.set("rail.folded", folded); setRail(true); };
   const grip = $("#grip");
   grip.onpointerdown = (e) => {
     if (folded) return;
@@ -1107,7 +1113,7 @@
       if (drawerId) return closeDrawer();
       return;
     }
-    if (e.key === "[") { folded = !folded; ls.set("rail.folded", folded); setRail(true); }
+    if (e.key === "[") { folded = !folded; foldPref = folded; ls.set("rail.folded", folded); setRail(true); }
     if (current === "home" && !drawerId && !$("#keyModal")) {
       if (e.key === "ArrowLeft" && $("#spPrev")) { e.preventDefault(); $("#spPrev").click(); }
       if (e.key === "ArrowRight" && $("#spNext")) { e.preventDefault(); $("#spNext").click(); }

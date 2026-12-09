@@ -40,7 +40,8 @@ per frame, p95 9.2 ms, no slow frames.
 validator 248 communities 0 problems; no console errors and no horizontal overflow on the pages
 checked (Home, Opportunities, Communities, Timeline, Table, Find a match, About, What changed,
 Saved, List a community), light/English and dark/中文; every tour step finds its target on the
-seven pages with tours that were checked. Tablet width and the remaining pages were not re-measured.
+seven pages with tours that were checked. Tablet widths 768 / 900 / 1024 / 1180 px: no page overflow,
+nothing outside its block and no console errors on all 12 pages (light, English).
 
 Not done: no live backend or sign-in; no independent design review yet; verification
 labels age and need periodic re-checking; the status-rules ladder on the About page is
