@@ -1,0 +1,91 @@
+/* KPI tiles, strips, number + sentence, A vs B, goal (kpi.js). Needs references/tokens.css. */
+.kp-tile, .kp-sent, .kp-cmp, .kp-goal { --kp-r: 16px; position: relative; display: flex; flex-direction: column; gap: 6px; min-width: 0; padding: 14px 16px 14px; border-radius: var(--kp-r); background: var(--paper); box-shadow: var(--shadow-1); font-family: var(--f-ui); color: var(--ink); }
+.kp-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.kp-l { font: 600 12.5px/1.4 var(--f-ui); color: var(--ink-2); overflow-wrap: anywhere; }
+.kp-dir { color: var(--ink-3); font-weight: 500; }
+.kp-main { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.kp-v { font: var(--w-num, 650) calc(30px * var(--t-num, 1))/1.1 var(--f-num, var(--f-ui)); letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; cursor: help; border-radius: 6px; transition: background .2s; }
+.kp-v:hover, .kp-v.kp-pinned, .kp-v:focus-visible { background: rgba(var(--hl-rgb), .12); outline: none; }
+.kp-s .kp-v { font-size: calc(22px * var(--t-num, 1)); } .kp-l.kp-big, .kp-lg .kp-v { font-size: calc(40px * var(--t-num, 1)); }
+.kp-u { font: 500 13px var(--f-ui); color: var(--ink-3); }
+.kp-na { font: 500 15px var(--f-ui); color: var(--ink-3); }
+.kp-spark { flex: 1; min-width: 72px; max-width: 140px; height: 32px; align-self: center; margin-left: auto; }
+.kp-spark .ch { min-height: 30px; }
+.kp-sub { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-height: 18px; }
+.kp-base { font: 400 12px/1.4 var(--f-ui); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.kp-small { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; background: var(--iris-soft); color: var(--iris-deep); font: 600 11px var(--f-ui); }
+/* a status chip with a note may be wider than a phone-width strip item: it takes a second line instead of spilling */
+.kp-prov { display: inline-flex; align-items: center; min-height: 20px; padding: 2px 8px; border-radius: 10px; background: var(--wash); color: var(--ink-2); font: 600 11px/1.3 var(--f-ui); }
+/* the change: words, coloured by better / worse (ink only, on paper) */
+.kp-delta { font: 500 12.5px/1.45 var(--f-ui); color: var(--ink-2); }
+.kp-delta.good, .kp-sd.good { color: var(--ok); } .kp-delta.bad, .kp-sd.bad { color: var(--bad); }
+.kp-delta.none, .kp-sd.none, .kp-delta.muted, .kp-sd.muted { color: var(--ink-3); }
+.kp-ar { display: inline-block; margin-right: 3px; font-weight: 600; }
+.kp-nw { white-space: nowrap; } .kp-by { overflow-wrap: anywhere; }   /* "since the 90 days before" wraps inside a narrow tile */
+.kp-why { color: var(--ink-3); }
+/* target: a thin track, the value, the target tick */
+.kp-target { display: flex; flex-direction: column; gap: 4px; margin-top: 2px; }
+.kp-track { position: relative; height: 6px; border-radius: 0 var(--bar-r, 5px) var(--bar-r, 5px) 0; background: color-mix(in oklab, var(--accent-fill) var(--ov-track, 16%), var(--ov-tbase, var(--paper))); }
+/* bars as in the charts kit: square at the baseline, rounded at the value end, fading from the baseline, grown in from it */
+.kp-fill { position: absolute; inset: 0 auto 0 0; width: var(--p); border-radius: 0 var(--bar-r, 5px) var(--bar-r, 5px) 0; background: var(--accent-fill); -webkit-mask: var(--bar-fade-right); mask: var(--bar-fade-right); transform-origin: left center; animation: kp-stem .7s cubic-bezier(.22,1,.36,1) backwards; }
+@keyframes kp-stem { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .kp-fill { animation: none; } }
+.kp-target.short .kp-fill { background: color-mix(in srgb, var(--accent-fill) 55%, var(--paper)); }
+/* the target tick: a deeper step of the bar's own hue on a paper seam, so it reads where it crosses the fill */
+.kp-tick { position: absolute; top: -3px; width: 2px; height: 12px; margin-left: -1px; border-radius: 1px; background: color-mix(in oklab, var(--accent) 70%, var(--paper)); box-shadow: 0 0 0 1.5px var(--paper); }
+.kp-tw { font: 400 11.5px var(--f-ui); color: var(--ink-3); }
+.kp-target.ok .kp-tw { color: var(--ink-2); }
+.kp-ctx { display: flex; align-items: center; gap: 8px; margin-top: 2px; }
+.kp-rank { font: 500 11.5px var(--f-ui); color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kp-note { margin: 2px 0 0; font: 400 12px/1.5 var(--f-ui); color: var(--ink-3); }
+
+/* strip: compact KPIs in a page header, one row that wraps */
+.kp-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 4px 6px; font-family: var(--f-ui); }
+.kp-si { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 8px 12px 9px; border-radius: 12px; transition: background .2s; }
+.kp-si:hover { background: var(--paper-2); }
+.kp-sl { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font: 600 11.5px/1.35 var(--f-ui); color: var(--ink-3); }
+.kp-sl .ic-prov, .kp-sl .kp-prov { height: 18px; font-size: 10.5px; }
+/* one evidence label for the whole strip (every item the same kind): under the numbers, at the right */
+.kp-sev { grid-column: 1 / -1; justify-self: end; margin: -2px 6px 0; }
+.kp-pev { text-align: right; }
+.kp-sev .ic-prov, .kp-sev .kp-prov { height: 18px; font-size: 10.5px; }
+.kp-sl .kp-prov, .kp-sev .kp-prov { height: auto; min-height: 18px; padding-block: 1px; border-radius: 9px; }
+.kp-sv { display: flex; align-items: baseline; gap: 4px; }
+.kp-si .kp-v { font-size: 22px; }
+.kp-sch { margin-top: 3px; }
+.kp-sd { font: 500 11.5px/1.4 var(--f-ui); color: var(--ink-2); }
+.kp-sb .kp-base { font-size: 11px; }
+
+/* number + sentence */
+.kp-sent { flex-direction: row; align-items: center; gap: 18px; padding: 16px 20px; }
+.kp-sn { display: flex; flex-direction: column; flex: none; min-width: 96px; }
+.kp-sn .kp-v { font-size: 38px; color: var(--accent); }
+.kp-sn .kp-sl { margin-top: 2px; font: 600 11.5px var(--f-ui); color: var(--ink-3); }
+.kp-st { margin: 0; font: 400 14px/1.6 var(--f-ui); color: var(--ink); }
+.kp-st b { font-weight: 600; }
+.kp-sf { position: absolute; top: 10px; right: 12px; }
+
+/* A vs B */
+.kp-cr { display: grid; grid-template-columns: minmax(70px, auto) 1fr auto auto; align-items: center; gap: 10px; padding: 4px 6px; border-radius: 10px; cursor: help; transition: background .2s; }
+.kp-cr:hover, .kp-cr.kp-pinned { background: var(--paper-2); }
+/* a long name wraps inside its column (a narrow block, a model with its harness) instead of losing its end */
+.kp-cn { min-width: 0; font: 600 12.5px/1.3 var(--f-ui); color: var(--ink-2); overflow-wrap: break-word; }
+.kp-cr.lead .kp-cn { color: var(--ink); }
+.kp-cb { position: relative; height: 18px; }
+.kp-cb::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 4px; border-radius: 999px; background: var(--wash); }
+.kp-ci { position: absolute; top: 5px; height: 8px; border-radius: 999px; background: rgba(var(--hl-rgb), .2); }
+.kp-cv { position: absolute; top: 3px; left: var(--p); width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--accent-fill); box-shadow: 0 0 0 2.5px var(--paper); }
+.kp-cr:not(.lead) .kp-cv { background: color-mix(in srgb, var(--accent-fill) 50%, var(--paper)); }
+.kp-cr .kp-v { font-size: 18px; }
+.kp-cs { margin: 4px 0 0; font: 400 12.5px/1.5 var(--f-ui); color: var(--ink-2); }
+.kp-cs.real { color: var(--ink); }
+
+/* goal */
+.kp-gp { margin-left: auto; font: 600 12px var(--f-ui); color: var(--accent); font-variant-numeric: tabular-nums; }
+.kp-gtrack { position: relative; height: 10px; margin: 4px 0 2px; border-radius: 0 var(--bar-r, 5px) var(--bar-r, 5px) 0; background: var(--wash); }
+.kp-gfill { position: absolute; inset: 0 auto 0 0; width: var(--p); border-radius: 0 var(--bar-r, 5px) var(--bar-r, 5px) 0; background: var(--accent-fill); -webkit-mask: var(--bar-fade-right); mask: var(--bar-fade-right); }
+.kp-gpace { position: absolute; top: -4px; width: 2px; height: 18px; margin-left: -1px; border-radius: 1px; background: color-mix(in srgb, var(--ink-3) 50%, var(--paper)); }
+.kp-gt { margin: 0; font: 400 12.5px/1.5 var(--f-ui); color: var(--ink-2); }
+.kp-gt.behind { color: var(--bad); }
+
+@media (prefers-reduced-motion: reduce) { .kp-v, .kp-si, .kp-cr { transition: none; } }

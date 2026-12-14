@@ -1,0 +1,84 @@
+/* Side drawer (drawer.js): slides in from the right; a panel header, a resizable inner edge, a fold tab on the window
+   edge, a bottom sheet under 640 px. Tokens from references/tokens.css; no frame lines. */
+.slim-drawer { position: fixed; top: 10px; right: 10px; bottom: 10px; z-index: 140; width: 440px; max-width: calc(100vw - 20px); box-sizing: border-box;
+  display: flex; flex-direction: column; background: var(--paper); color: var(--ink); border-radius: var(--r-xl, 30px); box-shadow: var(--shadow-2);
+  outline: none; transform: translateX(calc(100% + 24px)); opacity: .4; visibility: hidden;
+  transition: transform .45s var(--ease), opacity .3s var(--ease), visibility 0s linear .45s; }
+.slim-drawer.on { transform: none; opacity: 1; visibility: visible; transition: transform .45s var(--ease), opacity .3s var(--ease), visibility 0s; }
+.slim-drawer.on.folded { transform: translateX(calc(100% + 24px)); opacity: .4; visibility: hidden; transition: transform .4s var(--ease), opacity .3s var(--ease), visibility 0s linear .4s; }
+.slim-drawer.sd-glide { transition: transform .45s var(--ease), opacity .3s var(--ease), width .28s var(--ease), height .28s var(--ease); }
+.slim-drawer.sd-sizing { transition: none; user-select: none; }
+body.sd-dragging, body.sd-dragging * { cursor: col-resize !important; user-select: none; }
+body.sd-dragging.sd-dragv, body.sd-dragging.sd-dragv * { cursor: row-resize !important; }
+
+/* the inner edge: a wide, quiet hit area with a small handle that wakes on hover, focus and drag */
+.sd-grip { position: absolute; left: 0; top: 28px; bottom: 28px; width: 14px; z-index: 3; cursor: col-resize; touch-action: none; outline: none; border-radius: 7px; }
+.sd-grip i { position: absolute; left: 5px; top: 50%; width: 4px; height: 36px; margin-top: -18px; border-radius: 2px; background: var(--ink-3); opacity: .22;
+  transition: opacity .2s var(--ease), background-color .2s var(--ease), height .25s var(--ease), margin .25s var(--ease); }
+.sd-grip:hover i, .slim-drawer.sd-sizing .sd-grip i { opacity: .9; background: var(--accent); height: 56px; margin-top: -28px; }
+.sd-grip:focus-visible i { opacity: 1; background: var(--accent); height: 56px; margin-top: -28px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 32%, transparent); }
+
+/* the header reads like a panel header: icon, title, count, then the tools */
+.sd-head { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 8px 12px 4px 22px; flex: none; min-width: 0; }
+.sd-ic { flex: none; display: grid; color: var(--accent); }
+.sd-ic svg { width: 16px; height: 16px; }
+.sd-ttl { margin: 0; font-family: var(--f-head); font-size: 14px; font-weight: var(--w-head, 650); line-height: 1.3; color: var(--ink); flex: none; max-width: 70%; white-space: nowrap; overflow-wrap: anywhere; }
+.sd-sub { font-size: 12px; line-height: 1.35; color: var(--ink-2); overflow-wrap: break-word; min-width: 0; flex: 0 1 auto; }
+.sd-sp { flex: 1 1 0; min-width: 4px; }
+.sd-tools { display: contents; }
+.sd-tb { width: 30px; height: 30px; padding: 0; border: 0; border-radius: var(--r-s, 8px); background: transparent; color: var(--ink-2); cursor: pointer; display: grid; place-items: center; flex: none;
+  transition: background-color .15s, color .15s, transform .2s var(--spring); }
+.sd-tb:hover { background: var(--paper-2); color: var(--accent); transform: scale(1.1); }
+.sd-tb:active { transform: scale(.94); }
+.sd-tb:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 32%, transparent); }
+.sd-tb svg { width: 14px; height: 14px; }
+.sd-tb[hidden] { display: none; }
+.sd-tabs { flex: none; padding: 2px 22px 6px; }
+.sd-tabs[hidden] { display: none; }
+.sd-body { flex: 1; min-height: 0; overflow: auto; position: relative; padding: 6px 22px 22px; font-size: 13px; line-height: 1.6; color: var(--ink); scrollbar-width: thin; overscroll-behavior: contain; }
+
+/* folded: a slim tab on the window edge with the drawer's icon and title (× closes it) */
+.sd-tab { position: fixed; right: 0; top: 30%; z-index: 139; display: flex; flex-direction: column; align-items: stretch; border-radius: var(--r-m, 11px) 0 0 var(--r-m, 11px);
+  background: var(--paper); box-shadow: var(--shadow-2); transform: translateX(110%); visibility: hidden;
+  transition: transform .32s var(--ease), visibility 0s linear .32s, top .3s var(--ease); }
+.sd-tab.on { transform: none; visibility: visible; transition: transform .38s var(--ease) .14s, visibility 0s, top .3s var(--ease); }
+.sd-tab-o { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 9px 10px 10px; border: 0; background: transparent; color: var(--ink-2); cursor: pointer;
+  font: 600 12.5px/1.2 var(--f-ui); border-radius: inherit; transition: color .2s, transform .25s var(--ease); }
+.sd-tab-o:hover, .sd-tab-o:focus-visible { color: var(--accent); outline: none; }
+.sd-tab.on:hover { transform: translateX(-3px); }
+.sd-tab-o:focus-visible { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent) 40%, transparent); }
+.sd-tic { display: grid; color: var(--accent); } .sd-tic svg { width: 16px; height: 16px; }
+.sd-tt { writing-mode: vertical-rl; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: min(180px, 42vh); letter-spacing: .01em; }
+.sd-tab-x { display: grid; place-items: center; height: 28px; padding: 0; border: 0; background: transparent; color: var(--ink-2); cursor: pointer;
+  transition: color .15s; }
+.sd-tab-x:hover, .sd-tab-x:focus-visible { color: var(--accent); outline: none; }
+.sd-tab-x svg { width: 12px; height: 12px; }
+
+/* a modal drawer dims the page behind it */
+.sd-back { position: fixed; inset: 0; z-index: 139; background: var(--veil, rgba(16, 38, 60, .28)); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); animation: sd-fade .3s var(--ease); }
+.sd-back.out { pointer-events: none; animation: sd-fade-out .25s var(--ease) both; }
+@keyframes sd-fade { from { opacity: 0; } } @keyframes sd-fade-out { to { opacity: 0; } }
+
+/* narrow windows: a bottom sheet; its top edge resizes the height, fold leaves a tab at the bottom */
+.slim-drawer.sd-sheet { top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; max-width: none; height: 60vh; transform: translateY(calc(100% + 24px)); }
+.slim-drawer.sd-sheet.on { transform: none; }
+.slim-drawer.sd-sheet.on.folded { transform: translateY(calc(100% + 24px)); }
+.sd-sheet .sd-grip { left: 50%; top: 0; bottom: auto; width: 112px; height: 18px; margin-left: -56px; cursor: row-resize; }
+.sd-sheet .sd-grip i { left: 50%; top: 7px; width: 40px; height: 4px; margin: 0 0 0 -20px; opacity: .35; }
+.sd-sheet .sd-grip:hover i, .sd-sheet.sd-sizing .sd-grip i, .sd-sheet .sd-grip:focus-visible i { width: 56px; height: 4px; margin: 0 0 0 -28px; }
+.sd-sheet .sd-head { padding-top: 16px; padding-left: 18px; }
+/* narrow (a sheet, or a drawer under 420 px): the subtitle takes its own line under the title, so the tools keep one row */
+.slim-drawer[data-size="s"] .sd-head { flex-wrap: wrap; row-gap: 0; }
+.slim-drawer[data-size="s"] .sd-sub { order: 9; flex: 1 0 100%; padding-left: 24px; margin-top: -4px; }
+.sd-sheet .sd-body, .sd-sheet .sd-tabs { padding-left: 18px; }
+.sd-sheet .sd-fold svg { transform: rotate(90deg); }
+.sd-tab.sd-sheet { top: auto !important; bottom: var(--sd-tab-offset, 0px); left: 50%; right: auto; flex-direction: row; max-width: calc(100vw - 32px); border-radius: var(--r-m, 11px) var(--r-m, 11px) 0 0; transform: translate(-50%, calc(110% + var(--sd-tab-offset, 0px))); }
+.sd-tab.sd-sheet.on { transform: translate(-50%, 0); }
+.sd-tab.sd-sheet.on:hover { transform: translate(-50%, -3px); }
+.sd-tab.sd-sheet .sd-tab-o { flex-direction: row; padding: 10px 14px 12px 16px; }
+.sd-tab.sd-sheet .sd-tt { writing-mode: horizontal-tb; max-width: 60vw; max-height: none; }
+.sd-tab.sd-sheet .sd-tab-x { height: auto; width: 34px; }
+
+@media (prefers-reduced-motion: reduce) { .slim-drawer, .slim-drawer.on, .slim-drawer.on.folded, .sd-tab, .sd-tab.on, .sd-grip i, .sd-tb, .sd-tab-o, .sd-tab-x, .sd-back { transition: none !important; animation: none !important; } }
+body.calm .slim-drawer, body.calm .sd-tab, html.swap .slim-drawer, html.swap .sd-tab { transition: none !important; }
+@media print { .slim-drawer, .sd-tab, .sd-back { display: none !important; } }

@@ -1,0 +1,48 @@
+/* Encode legend and the quiet tint (encode.js). Needs references/tokens.css. Every colour is a token or a mix of
+   tokens: the quiet "Other / everything else" tint is a pale wash of the accent, never grey. */
+:root, [data-theme="light"] {
+  --enc-quiet: color-mix(in oklab, var(--accent-fill) 40%, var(--paper));
+  --enc-quiet-soft: color-mix(in oklab, var(--accent-fill) 14%, var(--paper));
+  --enc-soft-to: var(--paper);
+  --enc-shape-ink: var(--ink-3);
+}
+:root[data-theme="dark"], [data-theme="dark"] {
+  /* light enough to stay a fill (OKLab L ≥ 0.70), low in chroma so the data hues lead */
+  --enc-quiet: color-mix(in oklab, var(--d-mid) 80%, var(--line));
+  --enc-quiet-soft: color-mix(in oklab, var(--d-mid) 18%, var(--paper));
+  --enc-soft-to: var(--paper);
+  --enc-shape-ink: var(--ink-2);
+}
+
+/* a soft tint per series hue (plan tints, chips): the colour library sets its own for every other set; Fresh, the
+   default, has none, so these sit at zero specificity under them */
+:where(:root) { --series-1-soft: color-mix(in oklab, var(--series-1) 26%, var(--paper)); --series-2-soft: color-mix(in oklab, var(--series-2) 26%, var(--paper));
+  --series-3-soft: color-mix(in oklab, var(--series-3) 26%, var(--paper)); --series-4-soft: color-mix(in oklab, var(--series-4) 26%, var(--paper));
+  --series-5-soft: color-mix(in oklab, var(--series-5) 26%, var(--paper)); --series-6-soft: color-mix(in oklab, var(--series-6) 26%, var(--paper));
+  --series-7-soft: color-mix(in oklab, var(--series-7) 26%, var(--paper)); --series-8-soft: color-mix(in oklab, var(--series-8) 26%, var(--paper));
+  --series-9-soft: color-mix(in oklab, var(--series-9) 26%, var(--paper)); --series-10-soft: color-mix(in oklab, var(--series-10) 26%, var(--paper)); }
+.enc-legend { display: grid; gap: 6px; font: 400 12px/1.4 var(--f-ui); color: var(--ink-2); }
+.enc-words { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+.enc-keys { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; }
+.enc-key, .sl-legend.enc-key, .sl-legend.enc-row { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; }
+.enc-kl { margin-right: 4px; font-size: 11.5px; color: var(--ink-3); white-space: nowrap; }
+.enc-rows { display: grid; gap: 2px; }
+.enc-row { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; }
+.enc-gl { display: inline-flex; align-items: center; gap: 6px; min-width: 76px; margin-right: 4px; font-weight: 650; font-size: 12px; }
+/* entries look like a chart's legend entries (.ch-li): the same swatch, size, ink and hover / lock fills */
+.enc-li { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; padding: 3px 9px; border: 0; border-radius: 7px; background: none; color: var(--ink-2);
+  font: inherit; font-size: var(--legend-fs, 12.5px); cursor: pointer; transition: background .18s var(--ease), opacity .18s var(--ease); }
+.enc-li.static { cursor: default; }
+.enc-li:not(.static):hover, .enc-li.lit { background: var(--hl-sel, var(--wash)); }
+.enc-li.lock { background: var(--hl-focus, var(--accent-soft)); color: var(--ink); }
+.enc-legend:has(.enc-li.lock) .enc-li:not(.lock) { opacity: .55; }
+.enc-n { margin-left: 2px; font-weight: 600; font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.enc-sub { color: var(--ink-3); font-weight: 400; }
+.enc-dot { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 50%; }
+.enc-sw { flex: none; display: block; overflow: visible; }
+.enc-note { font-size: 11.5px; color: var(--ink-3); }
+
+/* linking: while an entry is lit, other encoded marks step back (only marks a plan drew: their key holds "|") */
+.enc-focusing [data-enc], .enc-focusing [data-s*="|"] { transition: opacity .22s var(--ease); }
+.enc-focusing [data-enc]:not(.enc-lit), .enc-focusing [data-s*="|"]:not(.enc-lit) { opacity: .14; }
+@media (prefers-reduced-motion: reduce) { .enc-li, .enc-focusing [data-enc], .enc-focusing [data-s*="|"] { transition: none; } }

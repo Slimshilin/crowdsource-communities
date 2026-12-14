@@ -1,5 +1,18 @@
 # Changes
 
+## 15 Dec 2026, the latest Slim Web Design (page starter, version 2026-12-14 20:50)
+
+- **One page shape**: the site runs on the design's page starter (`templates/page/`): a rail of ten sections with counts, one header with the theme colour, Light / Dark and English / 中文 switches and the Guide, and every block a panel that resizes and maximises, with layouts remembered per section. The templates are copied into `slim/` by the skill's `copy_deps.py` and never edited; the old `vendor/` copies, the hand-made shell and its 1,500-line stylesheet are gone (`css/site.css` keeps only the site's own pieces, by token name).
+- **Communities**: the item matrix (latest template, with the full Arrange bar) beside a "Selected community" panel that opens on the most useful entry; below it every community as cards or a list (`Collection`: one component, two views, search, counted filters, the same selection).
+- **Opportunities**: the template's filter chips (a checklist with counts each) and search box; rows, groups, quick picks, Compare and calendar export as before.
+- **Timeline**: the template's gantt chart. The next 12 weeks show one row per community, soonest deadline first, the call's title beside its bar; the history views show each community in four rows, one per group of formats.
+- **Charts and diagrams**: what each format gives back is a sankey chart; how the list is made and how a match is scored are flow diagrams; counts are KPI tiles that open their lists.
+- **Details in the drawer**: a community's whole entry opens in the design's side drawer from any section, resizable, folded by Esc, kept in the address (`?c=`).
+- **Opens from disk**: `scripts/build_data_js.py` writes `data/data.js` from the JSON files; the store reads it before trying `fetch`.
+- **Wording**: "对齐实验" (parity experiments, three places in the data) now reads "等价性实验".
+- **Not carried over**: the account preview (`js/auth.js`, browser-only) is not loaded; the About text says accounts are not offered. Candidates moved from their own page into About.
+- **Checks**: the skill's gate passes 8 of 8 on all 10 sections, light/English and dark/中文, 1440 × 900 and 390 × 844.
+
 ## 9 Dec 2026, usability pass
 
 - **Home fits one screen**: headline, search, the four counts and "Worth a look", then "Start from who you are" (six short cards), "Closing soon" and collections. The formats-to-credit flow chart moved to About under the formats table; the weekly deadlines chart gave way to the timeline's next 12 weeks; "Four ways in" is covered by the formats table on About (linked from Home); company hackathons stay at the end of Opportunities and are linked from the footer.

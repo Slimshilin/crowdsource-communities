@@ -1,0 +1,159 @@
+/* Item matrix component (item-matrix.js). Needs references/tokens.css. */
+.imx { --cell-glow: var(--glow, rgba(64, 156, 245, .55)); font-size: 13px; color: var(--ink-2); }
+:root[data-theme="dark"] .imx { --cell-glow: var(--glow, rgba(170, 215, 250, .6)); }
+
+/* controls */
+.imx-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 12px; }
+.imx-sp { flex: 1; }
+.imx-seg { position: relative; display: inline-flex; flex-wrap: wrap; max-width: 100%; padding: 2px; border-radius: 9px; background: var(--wash); }   /* wraps before it widens the page */
+.imx-seg .thumb { position: absolute; top: 0; height: 26px; left: 0; border-radius: 7px; background: var(--paper); box-shadow: 0 1px 3px rgba(29, 58, 80, .14);
+  transition: transform .32s var(--ease), width .32s var(--ease), height .32s var(--ease); }
+.imx-seg button { position: relative; z-index: 1; border: 0; background: transparent; height: 26px; min-width: 30px; padding: 0 9px; border-radius: 7px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; color: var(--ink-2); font: 500 12px var(--f-ui); cursor: pointer; white-space: nowrap; }
+.imx-seg button[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
+.imx-seg button svg { width: 12px; height: 12px; fill: var(--accent-pastel); transition: fill .2s; }
+.imx-seg button[aria-pressed="true"] svg { fill: var(--accent-fill); }
+.imx-btn { border: 0; background: var(--paper-2); color: var(--ink-2); height: 28px; padding: 0 12px; border-radius: 999px; font: 600 12px var(--f-ui); cursor: pointer;
+  transition: background .2s var(--ease), color .2s, transform .18s cubic-bezier(.34, 1.56, .64, 1); }
+.imx-btn:hover { background: var(--accent-soft); color: var(--accent); }
+.imx-btn:active { transform: scale(.94); }
+.imx-btn[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+/* folded in a narrow block (foldAt, 420 px), as the Arrange bar: one toggle that names the choices made */
+.imx-bar .ar-tog { display: none; align-items: center; gap: 4px; max-width: 100%; }
+.imx-bar .ar-tog .ar-tsum { min-width: 0; overflow-wrap: anywhere; white-space: normal; font-weight: 500; color: var(--ink-3); text-align: left; }
+.imx-bar .ar-tog svg { flex: none; width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s var(--ease); }
+.imx-bar.ar-fold .ar-tog { display: inline-flex; height: auto; min-height: 28px; white-space: normal; }
+.imx-bar.ar-fold.ar-open .ar-tog svg { transform: rotate(180deg); }
+.imx-bar.ar-fold:not(.ar-open) > :not(.ar-tog) { display: none; }
+.imx-bar.ar-fold { margin-bottom: 8px; }
+.imx-bar.ar-fold .imx-sp { display: none; }
+
+/* legend: sticky, frosted, every entry counted and clickable */
+.imx-legend { position: sticky; top: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding: 6px 0 10px; margin-bottom: 4px;
+  background: color-mix(in srgb, var(--paper) 90%, transparent); backdrop-filter: blur(6px); font-size: var(--legend-fs, 12.5px); }
+.imx-le, .imx-lvc { border: 0; background: transparent; color: var(--ink-2); font: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  padding: 2px 8px; border-radius: 999px; transition: background .2s var(--ease), opacity .2s; }
+.imx-le b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.imx-le:hover, .imx-lvc:hover { background: var(--accent-soft); }
+.imx-legend.pinned [data-k]:not(.on) { opacity: .45; }
+.imx-legend [data-k].on { background: var(--accent-soft); color: var(--ink); }
+.imx-legend svg { width: 13px; height: 13px; overflow: visible; flex: none; }
+.imx-lv { display: inline-flex; align-items: center; gap: 1px; padding: 0 8px; color: var(--ink-3); }
+.imx-lv > :first-child { margin-left: 5px; } .imx-lv > :last-child { margin-right: 5px; }
+.imx-lvc { padding: 2px 2px; }
+.imx-ramp-w { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; }
+.imx-ramp { width: 90px; height: 10px; border-radius: 5px;
+  background: linear-gradient(90deg in oklch, var(--fill-neg-hi), var(--fill-neg-lo) 44%, var(--d-mid) 50%, var(--fill-pos-lo) 56%, var(--fill-pos-hi)); }
+
+/* grid: label | cells | count; the cells take every pixel in between */
+.imx-grid { display: grid; grid-template-columns: minmax(0, max-content) minmax(0, 1fr) max-content; column-gap: 16px; row-gap: var(--row-gap, 12px); align-items: center; }
+.imx-grid:not(.fill) { grid-template-columns: minmax(0, max-content) max-content max-content; }
+/* packed: small groups side by side; every column gets the same label and count width, so the cell areas match */
+/* (the column template is written by item-matrix.js: one label | cells | count triple per column) */
+.imx-grid.packed .lab:not(.col0) { padding-left: 12px; }   /* 16px column gap + 12px = the 28px gutter between columns */
+.imx-grid.packed .lab { max-width: none; }
+/* a group name never ellipsizes: in a narrow group (packed columns, "Model · Harness") it wraps, balanced, to a second line */
+.imx-grid .lab { max-width: 200px; font-size: 13px; line-height: 1.3; color: var(--ink); font-weight: 600; white-space: normal; overflow-wrap: break-word; text-wrap: balance; }
+/* a badged label is a flex row so a badge of any size sits centred on the name; the name wraps */
+.imx-grid .lab:has(.imx-badge) { display: flex; align-items: center; }
+.imx-grid .lab .imx-badge { display: inline-flex; flex: none; margin-right: 6px; }
+.imx-grid .lab .lt { min-width: 0; overflow-wrap: break-word; }
+.imx-grid .lab .imx-badge > * { flex: none; }
+.imx-grid .lab.bonly .lt { display: none; }
+.imx-grid .lab.bonly .imx-badge { margin-right: 0; }
+.imx-grid .lab small { display: block; color: var(--ink-3); font-weight: 500; font-size: 11.5px; }
+.imx-grid .cnt { font-size: 12.5px; text-align: right; color: var(--ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.imx-grid .cnt b { color: var(--ink); font-weight: 600; } .imx-grid .cnt i { font-style: normal; }
+.imx-grid .grp { position: relative; transition: height var(--imx-move, .26s) var(--ease); }
+/* Blocks of n: a mosaic of stacks on shelves; item-matrix.js places each head (label · count) and stack, and they
+   glide between layouts. Each head is as tall as its shelf's longest name needs, so a name never runs under cells */
+.imx-grid.mosaic { display: block; position: relative; transition: height var(--imx-move, .26s) var(--ease); }
+.imx-grid.mosaic > .lab, .imx-grid.mosaic > .grp, .imx-grid.mosaic > .cnt { position: absolute; left: 0; top: 0; }
+.imx-grid.mosaic > .lab, .imx-grid.mosaic > .cnt { line-height: 16px; font-size: 12px; transition: transform var(--imx-move, .26s) var(--ease), max-width var(--imx-move, .26s) var(--ease), color .25s, opacity .3s; }
+.imx-grid.mosaic > .lab small { display: none; }
+.imx-grid.mosaic > .grp { transition: transform var(--imx-move, .26s) var(--ease), height var(--imx-move, .26s) var(--ease), width var(--imx-move, .26s) var(--ease), background .25s, box-shadow .25s; }
+.imx-grid.snap.mosaic > *, .imx-grid.quick.mosaic > * { transition: none !important; }
+.imx-grid .grp svg { position: absolute; left: 0; top: 0; overflow: visible; will-change: transform; }
+.imx-grid .grp, .imx-grid .lab, .imx-grid .cnt { transition: background .25s var(--ease), color .25s var(--ease), box-shadow .25s var(--ease), opacity .3s; }
+.imx-grid .grp.hot { background: var(--hl-sel); box-shadow: 0 0 0 5px var(--hl-sel); border-radius: 6px; }
+.imx-grid .lab.hot, .imx-grid .cnt.hot, .imx-grid .cnt.hot b { color: var(--accent); }
+
+/* cells: a move takes --imx-move, which item-matrix.js sets to Change.DUR (order, filter, lens, size) or ~.52 s for
+   the Fill width ↔ Blocks of n morph */
+.imx .cell { cursor: pointer; transition: transform var(--imx-move, .26s) var(--ease), opacity .3s var(--ease); }
+.imx .cell .s { transform-box: fill-box; transform-origin: center; transition: transform .32s cubic-bezier(.34, 1.56, .64, 1), fill .4s var(--ease), filter .25s var(--ease); }
+.imx .cell .x { stroke: var(--na-x); stroke-width: 1.4; stroke-linecap: round; fill: none; pointer-events: none; }
+/* hover and selection: a soft pop into the cell's own gap; no glow or saturation (it tints the neighbouring cells), never an outline */
+.imx .cell:hover .s { transform: scale(var(--hover-scale, 1.08)); filter: brightness(1.04); }
+/* with SlimCells (templates/effects/effects.js) one lifted copy of the cell glides between cells instead */
+.imx [data-cells] .cell:not(.sel):hover .s { transform: none; filter: none; }
+/* the selected cell lifts: scaled into its gap on a paper ring with a small shadow of the theme's hue (overlap.css lift) */
+.imx .cell.sel .s { transform: scale(var(--hover-scale, 1.08)); stroke: var(--paper); stroke-width: 1.5px; paint-order: stroke; filter: drop-shadow(0 1.5px 2px rgba(var(--hl-rgb, 64, 156, 245), .35)); }
+.imx .cell.dim { opacity: .18; }
+/* a cell that left stays invisible whatever dim class a host or a pin adds */
+.imx .cell.out { opacity: 0 !important; pointer-events: none; }
+/* live filtering (a control being dragged): cells take their places at once, every 120 ms, and glide only on
+   the final call. Any transition on hundreds of SVG cells restyles them every frame (measured at 4x CPU: p95 67–117
+   ms with a .2 s glide, 33 ms without) */
+.imx-grid.quick .cell, .imx-grid.quick .cell .s, .imx-grid.quick .grp { transition: none !important; }
+.imx-where { background: var(--accent-soft); color: var(--ink); }
+.imx-where span { margin-left: 4px; color: var(--ink-3); }
+.imx .cell.out .s { transform: scale(.3); }
+.imx-grid.bloom .cell .s { animation: imxIn .5s var(--ease) both; animation-delay: var(--d, 0ms); }
+@keyframes imxIn { from { transform: scale(.2); opacity: 0; } }
+.imx-grid.snap .cell, .imx-grid.snap .cell .s, .imx-grid.snap .grp { transition: none !important; }
+
+.imx-tip { position: fixed; z-index: 90; pointer-events: none; box-sizing: border-box; width: max-content; max-width: min(340px, calc(100vw - 24px)); padding: 7px 10px; border-radius: 10px; background: var(--paper); box-shadow: var(--shadow-2);
+  font-size: 12.5px; line-height: 1.5; color: var(--ink); opacity: 0; transform: translateY(4px); transition: opacity .15s, transform .15s var(--ease); }
+.imx-tip.on { opacity: 1; transform: none; }
+/* a cell's card in the chart card (Charts.tip): quiet text keeps its ink */
+.ch-tip .tl { color: var(--ink-3); }
+@media (prefers-reduced-motion: reduce) { .imx .cell, .imx .cell .s, .imx-grid .grp { transition: none !important; animation: none !important; } }
+.imx-grid.live .grp { clip-path: inset(-6px 0 -6px -6px); }
+
+/* 4-D: shape by a field */
+.imx-sb { display: inline-flex; align-items: center; gap: 6px; }
+.imx-sbl { font: 600 11.5px var(--f-ui); color: var(--ink-3); }
+.imx-4d .js-shape { display: none; }
+/* the one-shape picker: shapes in a calm ink (not the pale accent), the picked one in the accent with its name beside it */
+.js-shape.ar-seg button svg, .js-shape.imx-seg button svg { fill: color-mix(in oklab, var(--ink-3) 62%, var(--paper)); }
+.js-shape.ar-seg button[aria-pressed="true"] svg, .js-shape.imx-seg button[aria-pressed="true"] svg { fill: var(--accent-fill); }
+/* every shape in the one-shape picker carries its name (the picked one in the accent) */   /* a field drives shape: the one-shape picker has nothing to set */
+.imx-ck, .imx-shk { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.imx-shk { padding-left: 10px; margin-left: 4px; }
+.imx-shl { font: 600 11.5px var(--f-ui); color: var(--ink-3); margin-right: 2px; }
+.imx-legend .imx-shk.pinned [data-s]:not(.on), .imx-legend .imx-ck.pinned [data-k]:not(.on) { opacity: .45; }
+.imx-legend.pinned [data-k]:not(.on) { opacity: 1; }
+.imx-sh.on { background: var(--accent-soft); color: var(--ink); }
+.imx-tsh { margin-top: 3px; color: var(--ink-2); }
+.imx-pick { position: fixed; z-index: 130; display: flex; gap: 6px; padding: 8px; border-radius: 12px; background: var(--paper); box-shadow: var(--shadow-2); }
+.imx-pick button { width: 32px; height: 32px; border: 0; border-radius: 9px; background: var(--paper-2); display: grid; place-items: center; cursor: pointer; transition: background .2s, transform .2s cubic-bezier(.34, 1.56, .64, 1); }
+.imx-pick button:hover { transform: translateY(-2px); background: var(--accent-soft); }
+.imx-pick button.on { background: var(--accent-soft); }
+.imx-pick svg { width: 16px; height: 16px; }
+
+/* Blocks of n: the chevron beside the layout segment opens the block sizes (Blocks layout only) */
+.imx-bn { display: inline-grid; place-items: center; width: 24px; height: 26px; padding: 0; border: 0; border-radius: 7px; background: var(--wash); color: var(--ink-2); cursor: pointer; transition: background .2s var(--ease), color .2s; }
+.imx-bn[hidden] { display: none; }
+.imx-bn:hover, .imx-bn[aria-expanded="true"] { background: var(--accent-soft); color: var(--ink); }
+.imx-bn svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s var(--ease); }
+.imx-bn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.imx-npick { flex-direction: column; gap: 8px; padding: 10px 12px; font: 500 12px var(--f-ui); color: var(--ink-2); }
+.imx-nh { font-size: 11.5px; font-weight: 600; color: var(--ink-3); }
+.imx-nrow { display: flex; gap: 4px; }
+.imx-npick .imx-nrow button { position: relative; width: 30px; height: 28px; color: var(--ink-2); font: 600 12.5px var(--f-ui); font-variant-numeric: tabular-nums; }
+.imx-npick .imx-nrow button.on { background: var(--accent-soft); color: var(--ink); }
+/* the content's own n: a small dot under it, the same dot as the line naming why */
+.imx-npick .imx-nrow button.rec::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--accent-fill); }
+.imx-nother { display: flex; align-items: center; gap: 8px; }
+.imx-nother input { width: 58px; height: 26px; padding: 0 8px; border: 0; border-radius: 7px; background: var(--paper-2); color: var(--ink); font: 600 12.5px var(--f-ui); font-variant-numeric: tabular-nums; }
+.imx-nrec { display: flex; align-items: center; gap: 6px; max-width: 240px; color: var(--ink-3); font-size: 11.5px; line-height: 1.4; }
+.imx-nrec i { flex: none; width: 5px; height: 5px; border-radius: 50%; background: var(--accent-fill); }
+/* measures a stack's head (name, count) in the head's own font, out of sight */
+.imx-meas { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; }
+.imx-meas .imx-ml { font-size: 12px; line-height: 16px; font-weight: 600; white-space: normal; overflow-wrap: break-word; text-wrap: balance; }
+.imx-meas .imx-ml:has(.imx-badge) { display: flex; align-items: center; }
+.imx-meas .imx-ml .imx-badge { display: inline-flex; flex: none; margin-right: 6px; }
+.imx-meas .imx-ml small { display: none; }
+.imx-meas .imx-mc { font-size: 12px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.imx-meas .imx-mc b { font-weight: 600; }

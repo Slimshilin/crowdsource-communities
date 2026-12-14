@@ -1,0 +1,147 @@
+/* Page starter: header, tabs and the 12-column board a real site mounts its components into.
+   Needs references/tokens.css first. No frame lines: panels are paper on the page ground with a soft shadow. */
+body.pg { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.6 var(--f-ui, system-ui, sans-serif); }
+.pg-page { max-width: 1600px; margin: 0 auto; padding: 18px 28px 48px; box-sizing: border-box; }
+/* Page.init({ wide: true }): a report board uses the whole window; prose keeps its line length (.pg-text, .pg-lede) */
+body.pg-wide .pg-page { max-width: none; }
+
+/* header: one title, one line of real numbers, the page tools on the right; no hero band */
+.pg-head { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 10px; }
+.pg-head h1 { margin: 0; font: var(--w-head, 650) 22px/1.3 var(--f-head, inherit); letter-spacing: var(--ls-head, -.01em); }
+.pg-facts { margin-top: 2px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.pg-facts b { color: var(--ink-num, var(--ink)); font-weight: 600; }
+.pg-tools { margin-left: auto; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.pg-switches { display: inline-flex; gap: 8px; }
+
+.pg-tabs { margin: 6px 0 14px; }
+.pg-btn { font: inherit; border: 0; background: transparent; color: var(--ink-2); padding: 4px 10px; border-radius: 8px; cursor: pointer; }
+.pg-btn.on { background: var(--accent-soft); color: var(--accent); }
+.pg-n { color: var(--ink-3); font-variant-numeric: tabular-nums; }
+
+/* board: 12 columns; a panel says its width with data-w (master : detail 5 : 7, key : view 4 : 8, A | B 6 : 6,
+   view + side 9 : 3, full 12). Under 900 px every panel takes the full row. */
+.pg-board { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.pg-panel { grid-column: span 12; min-width: 0; box-sizing: border-box; background: var(--paper); border-radius: 14px; box-shadow: var(--shadow-1); padding: 16px 20px 18px; display: flex; flex-direction: column; }
+.pg-panel[data-w="3"] { grid-column: span 3; } .pg-panel[data-w="4"] { grid-column: span 4; } .pg-panel[data-w="5"] { grid-column: span 5; }
+.pg-panel[data-w="6"] { grid-column: span 6; } .pg-panel[data-w="7"] { grid-column: span 7; } .pg-panel[data-w="8"] { grid-column: span 8; }
+.pg-panel[data-w="9"] { grid-column: span 9; }
+.pg-ph { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.pg-ph h2 { margin: 0; font: 600 15px/1.35 var(--f-head, inherit); }
+.pg-ph .pg-n { font-size: 12.5px; }
+.pg-ph .pg-tools { font-size: 12.5px; }
+/* the panel's evidence label (Page.panel o.evidence): right of the title, under it when the row is narrow; the body
+   below keeps its height */
+.pg-ph.pg-ph-ev { flex-wrap: wrap; row-gap: 4px; }
+.pg-ev { margin-left: auto; flex: none; max-width: 100%; display: inline-flex; align-items: center; align-self: center; font-size: 12px; line-height: 1.3; }
+.pg-ph-ev > .pg-ev ~ .pg-maxb { margin-left: 4px; }
+.pg-ev .ic-prov { white-space: normal; }
+.pg-evw { color: var(--ink-3); }
+.pg-lede { margin: -2px 0 10px; color: var(--ink-3); font-size: 13px; max-width: 78ch; }
+/* a body with no height grows to fill its panel (a stretched row); a body given a height keeps the height the
+   board's balance sets (page.js: what its content uses, from the author's height) */
+.pg-body { flex: 1 1 auto; min-height: 0; min-width: 0; position: relative; }
+.pg-body.pg-fixed, .pg-body[style*="height"] { flex: none; }
+
+/* text panels (references/layout-motion.md "Balancing text panels"): balance by structure, not by retrying.
+   .pg-text   one reading column, 60–78 characters a line
+   .pg-row    inside one panel: the reading column and a side column (decisions, the evidence key, links) that share
+              the panel's height, so no band opens between two panels of unequal text; the side stacks under 900 px
+   .pg-cols   a list or short paragraphs in balanced columns (each about 32 characters wide), filled top to bottom
+   .pg-cards  decision or option cards that wrap, 260 px and up; a row of cards takes its tallest card's height */
+.pg-text { max-width: 78ch; }
+.pg-text > :first-child, .pg-side > :first-child { margin-top: 0; }
+.pg-row { display: grid; grid-template-columns: minmax(0, 78ch) minmax(220px, 1fr); gap: 16px 32px; align-items: start; }
+.pg-row > .pg-side { font-size: 13px; color: var(--ink-2); }
+.pg-cols { columns: 32ch auto; column-gap: 32px; }
+.pg-cols li, .pg-cols > p, .pg-cols > h3 { break-inside: avoid; }
+.pg-cols > h3 { break-after: avoid; margin: 12px 0 4px; font-size: 13.5px; }
+.pg-cols > :first-child { margin-top: 0; }
+.pg-cols > ul, .pg-cols > ol { margin: 0 0 8px; padding-left: 18px; }
+.pg-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.pg-cards > * { background: var(--paper-2); border-radius: 12px; padding: 12px 14px; min-width: 0; }
+@media (max-width: 900px) { .pg-row { grid-template-columns: minmax(0, 1fr); } }
+/* a text block taller than everything beside it flows into columns (page.js balance sets .pg-flow and --pg-cols) */
+.pg-body.pg-flow { columns: var(--pg-cols, 2); column-gap: 28px; }
+.pg-body.pg-flow .pg-text, .pg-body.pg-flow .pg-lede { max-width: none; }
+.pg-body.pg-flow :is(p, li, dd, pre, tr, h3, h4, blockquote, figure), .pg-body.pg-flow .pg-text > div { break-inside: avoid; }
+.pg-body.pg-flow :is(dt, h3, h4) { break-after: avoid; }
+.pg-body.pg-flow .pg-text > :first-child { margin-top: 0; }
+
+/* the board reaches the bottom of the window (page.js fillBoard stretches the rows of a short tab that can use height,
+   capped); in those rows (.pg-last) a body given a height grows with the row (charts redraw to it) */
+.pg-tab-body.pg-filled > .pg-board > .pg-panel.pg-last > .pg-body.pg-fixed,
+.pg-tab-body.pg-filled > .pg-board > .pg-panel.pg-last > .pg-body[style*="height"] { flex: 1 0 auto; }
+/* a text block in that row keeps the height it had: the stretch goes to blocks that can use it */
+.pg-tab-body.pg-filled > .pg-board > .pg-panel.pg-hold { align-self: start; min-height: var(--pg-hold); }
+
+/* rail: more than 8 sections (Page.tabs rail): a left column of groups, each item with its count */
+.pg-railed { display: grid; grid-template-columns: 212px minmax(0, 1fr); gap: 0 18px; align-items: stretch; }
+.pg-rail { position: sticky; top: 12px; align-self: start; max-height: calc(100vh - 24px); overflow: auto; display: flex; flex-direction: column; gap: 1px; padding: 2px 2px 12px 0; }
+.pg-rg { margin: 14px 10px 3px; font-size: 11px; font-weight: 650; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
+.pg-rg:first-child { margin-top: 2px; }
+.pg-ri { display: flex; align-items: baseline; gap: 8px; width: 100%; text-align: left; font: inherit; font-size: 13.5px; line-height: 1.4; border: 0; background: transparent; color: var(--ink-2); padding: 5px 10px; border-radius: 8px; cursor: pointer; }
+.pg-ri .pg-rl { flex: 1 1 auto; min-width: 0; }
+.pg-ri .pg-n { font-size: 12px; }
+.pg-ri:hover { background: var(--paper-2); color: var(--ink); }
+.pg-ri.on { background: var(--accent-soft); color: var(--accent-ink, var(--accent)); font-weight: 600; }
+.pg-ri:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--k-focus, var(--accent-soft)); }
+@media (max-width: 900px) { .pg-railed { grid-template-columns: minmax(0, 1fr); } .pg-rail { position: static; max-height: none; flex-direction: row; flex-wrap: wrap; margin-bottom: 10px; } .pg-ri { width: auto; } .pg-rg { width: 100%; margin: 6px 10px 0; } }
+
+/* panel furniture (page.js): edges that resize live, ⤢ maximise, header drag with movable: true */
+.pg-board { position: relative; }
+.pg-panel.pg-furn { position: relative; }
+.pg-panel[data-w="2"] { grid-column: span 2; } .pg-panel[data-w="10"] { grid-column: span 10; } .pg-panel[data-w="11"] { grid-column: span 11; }
+.pg-rz { position: absolute; z-index: 3; display: block; touch-action: none; }
+.pg-rz-e { top: 14px; bottom: 14px; right: -7px; width: 12px; cursor: ew-resize; }
+.pg-rz-s { left: 14px; right: 14px; bottom: -7px; height: 12px; cursor: ns-resize; }
+.pg-rz-se { right: -6px; bottom: -6px; width: 18px; height: 18px; cursor: nwse-resize; }
+/* the grip shows only near the pointer: a short soft bar at the edge's middle, a dotted corner */
+.pg-rz-e::after, .pg-rz-s::after { content: ""; position: absolute; border-radius: 3px; background: var(--accent-fill, var(--accent)); opacity: 0; transition: opacity .18s; }
+.pg-rz-e::after { top: calc(50% - 16px); left: 4px; width: 4px; height: 32px; }
+.pg-rz-s::after { left: calc(50% - 16px); top: 4px; height: 4px; width: 32px; }
+.pg-rz-se::after { content: ""; position: absolute; right: 9px; bottom: 9px; width: 7px; height: 7px; opacity: 0; transition: opacity .18s;
+  background: radial-gradient(circle, var(--ink-3) 1px, transparent 1.3px) 0 0 / 3.5px 3.5px; }
+.pg-furn:hover > .pg-rz::after { opacity: .35; }
+.pg-furn > .pg-rz:hover::after, .pg-furn > .pg-rz.on::after { opacity: .9; }
+.pg-panel.pg-sizing { z-index: 2; transition: none; }
+.pg-panel.pg-sizing-nb { justify-self: end; }
+.pg-panel.pg-sized > .pg-body, .pg-panel.pg-sized > .pg-body.pg-fixed { flex: 1 1 0; height: auto !important; min-height: 0; overflow: hidden; }
+body.pg-dragging, body.pg-dragging * { user-select: none; }
+.pg-maxb { margin-left: auto; align-self: center; flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 7px; background: transparent; color: var(--ink-3); cursor: pointer; opacity: .45; transition: opacity .18s, background .18s, color .18s; }
+.pg-maxb svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.pg-furn:hover .pg-maxb, .pg-maxb:focus-visible, .pg-max .pg-maxb { opacity: 1; }
+.pg-maxb:hover, .pg-maxb:focus-visible { background: var(--paper-2); color: var(--accent-ink, var(--accent)); outline: none; }
+.pg-ph:has(> .pg-maxb) .pg-n + .pg-maxb, .pg-ph .pg-tools + .pg-maxb { margin-left: 8px; }
+.pg-movable > .pg-ph { cursor: grab; }
+.pg-ghost { border-radius: 14px; background: var(--paper-2); opacity: .55; min-width: 0; }
+.pg-panel.pg-lift { position: fixed; z-index: 75; margin: 0; box-shadow: var(--shadow-2, var(--shadow-1)); cursor: grabbing; pointer-events: none; }
+.pg-panel.pg-max { position: fixed; z-index: 70; inset: 28px max(28px, calc((100vw - 1600px) / 2 + 28px)); margin: 0; height: auto !important; overflow: auto; box-shadow: var(--shadow-2, var(--shadow-1)); }
+body.pg-wide .pg-panel.pg-max { inset: 28px; }
+.pg-panel.pg-max > .pg-body, .pg-panel.pg-max > .pg-body.pg-fixed { flex: 1 1 0; height: auto !important; min-height: 0; }
+.pg-panel.pg-max > .pg-rz { display: none; }
+.pg-backdrop { position: fixed; inset: 0; z-index: 65; background: color-mix(in oklab, var(--bg) 62%, transparent); backdrop-filter: blur(2px); opacity: 0; pointer-events: none; transition: opacity .25s; }
+.pg-backdrop.on { opacity: 1; pointer-events: auto; }
+
+/* theme colour picker (Page.switches): a swatch of the current accent, the themes in a popover */
+.pg-acc-btn { display: inline-grid; place-items: center; width: 30px; height: 28px; padding: 0; border: 0; border-radius: 8px; background: var(--paper-2); cursor: pointer; }
+.pg-acc-btn:hover, .pg-acc-btn:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--k-focus, var(--accent-soft)); }
+.pg-acc-sw { width: 13px; height: 13px; border-radius: 50%; background: var(--accent-fill, var(--accent)); box-shadow: 0 0 0 3px var(--accent-soft); }
+.pg-acc-note { margin: 0 0 8px; font-size: 12px; color: var(--ink-3); }
+.pg-acc-grp { font-size: 10.5px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin: 10px 4px 4px; }
+.pg-acc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px 6px; }
+.pg-acc { border: 0; background: transparent; display: grid; justify-items: center; gap: 6px; padding: 8px 4px; border-radius: 12px; cursor: pointer; color: var(--ink-2); font: 500 12px var(--f-ui, inherit); transition: background .2s, transform .24s; }
+.pg-acc:hover { background: var(--paper-2); transform: translateY(-2px); }
+.pg-acc.on { background: var(--accent-soft); color: var(--accent-ink, var(--accent)); font-weight: 650; }
+.pg-acc > span:last-child { max-width: 100%; text-align: center; line-height: 1.3; word-break: keep-all; overflow-wrap: break-word; }
+.pg-acc-dot { width: 22px; height: 22px; border-radius: 50%; background: var(--accent-fill, var(--accent)); box-shadow: 0 0 0 4px var(--accent-soft); }
+
+/* the Guide button (Page.guide) docks in the header before the switches; [data-tip] hovers (page.js) when no chart card is loaded */
+.pg-guide.pg-guide-dock { position: static; box-shadow: none; background: var(--paper-2); padding: 6px 12px 6px 10px; }
+body.pg-guide-float .pg-page { padding-bottom: 72px; }
+.pg-guide { position: fixed; right: 20px; bottom: 16px; z-index: 40; display: inline-flex; align-items: center; gap: 6px; font: 600 13px/1 var(--f-ui, inherit); border: 0; border-radius: 999px; padding: 8px 14px 8px 11px; background: var(--paper); color: var(--ink-2); box-shadow: var(--shadow-2, var(--shadow-1)); cursor: pointer; }
+.pg-guide:hover, .pg-guide:focus-visible { color: var(--accent-ink, var(--accent)); outline: none; }
+.pg-tip { position: fixed; z-index: 60; box-sizing: border-box; width: max-content; max-width: min(360px, calc(100vw - 24px)); padding: 7px 10px; border-radius: 9px; background: var(--paper); color: var(--ink-2); box-shadow: var(--shadow-2, var(--shadow-1)); font-size: 12.5px; line-height: 1.5; pointer-events: none; opacity: 0; transition: opacity .15s; }
+.pg-tip.on { opacity: 1; }
+
+@media (max-width: 900px) { .pg-page { padding: 12px 14px 32px; } .pg-panel[data-w] { grid-column: span 12; } .pg-head { flex-wrap: wrap; } }
+@media print { .pg-tools, .pg-tabs, .pg-rail, .pg-guide { display: none; } .pg-railed { display: block; } body.pg .pg-page { min-height: 0; } .pg-panel { box-shadow: none; break-inside: avoid; } }

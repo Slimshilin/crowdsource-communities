@@ -1,0 +1,165 @@
+/* Collection: list ↔ cards. Needs tokens.css and ../table/table.css. No frame lines: fills, spacing and soft shadows. */
+.co { display: flex; flex-direction: column; gap: 10px; min-width: 0; --co-card-bg: var(--paper); }
+.co svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.co svg[data-icon] { stroke-width: 2; }
+
+/* toolbar */
+.co-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 0; }
+.co-search { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 11px; border-radius: var(--r-s); background: var(--paper-2);
+  color: var(--ink-3); transition: background .2s var(--ease), box-shadow .2s var(--ease); }
+.co-search:focus-within { background: var(--paper); box-shadow: 0 0 0 3px var(--hl-sel), var(--shadow-1); color: var(--accent); }
+.co-search input { width: 170px; border: 0; outline: 0; background: none; color: var(--ink); font: 13px var(--f-ui); }
+.co-search input::placeholder { color: var(--ink-3); }
+.co-facets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; min-width: 0; }
+.co-fg { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.co-fl { margin-right: 3px; font-size: 10.5px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.co-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 24px; padding: 3px 10px; border: 0; border-radius: var(--r-pill);
+  background: var(--paper-2); color: var(--ink-2); font: 600 12px/1.4 var(--f-ui); cursor: pointer; white-space: nowrap;
+  transition: background .2s var(--ease), color .2s var(--ease), transform .18s var(--ease), opacity .2s; }
+.co-chip b { font-size: 11px; font-weight: 600; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.co-chip:hover { transform: translateY(-1px); background: var(--co-soft); color: var(--co-ink); }
+.co-chip.on { background: var(--co-soft); color: var(--co-ink); }
+.co-chip.on b { color: inherit; opacity: .8; }
+.co-chip.zero { opacity: .45; }
+.co-sp { flex: 1; }
+.co-seg { position: relative; display: inline-flex; padding: 2px; border-radius: 9px; background: var(--wash); flex: none; }
+.co-seg button { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px; border: 0; border-radius: 7px;
+  background: transparent; color: var(--ink-2); font: 500 12.5px var(--f-ui); cursor: pointer; white-space: nowrap; transition: color .2s; }
+.co-seg button[aria-pressed="true"] { color: var(--ink); font-weight: 600; }
+.co-seg button:active { transform: scale(.96); }
+.co-thumb { position: absolute; z-index: 0; top: 2px; left: 0; height: 26px; border-radius: 7px; background: var(--paper);
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--ink) 16%, transparent); transition: transform .32s var(--ease), width .32s var(--ease); }
+.co-status { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; min-height: 18px; font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.co-sep { width: 3px; height: 3px; border-radius: 50%; background: var(--accent-pastel); }
+.co-lnk { padding: 0; border: 0; background: none; color: var(--accent); font: 600 12px var(--f-ui); cursor: pointer; }
+.co-lnk:hover { text-decoration: underline; }
+
+.co-bar > .co-status { flex: none; }
+.co-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 0; }
+.co-tools[hidden], .co-selbox[hidden] { display: none; }
+.co-slot { display: inline-flex; align-items: center; flex: none; } .co-slot:empty { display: none; }
+/* the selected item: one pill in the first row, the same tint as its marked row and card */
+.co-selbox { display: inline-flex; align-items: center; min-width: 0; height: 30px; padding: 0 3px 0 4px; border-radius: var(--r-pill);
+  background: color-mix(in srgb, var(--focus) 11%, var(--paper)); animation: co-in .28s var(--ease); }
+.co-sel { display: inline-flex; align-items: center; gap: 7px; min-width: 0; height: 26px; padding: 0 6px 0 3px; border: 0; border-radius: var(--r-pill);
+  background: none; color: var(--ink); font: 600 12.5px var(--f-ui); white-space: nowrap; cursor: pointer; }
+.co-sel span { font-weight: 500; color: var(--ink-3); }
+.co-sel.gone b { color: var(--ink-2); }
+.co-sel:hover b { color: var(--accent); }
+.co-sel:focus-visible, .co-selx:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.co-sel .co-mono, .co-sel .co-ic { flex: none; }
+/* the chip never runs under its ×: a sub line that does not fit leaves (co-selfit), then the name ellipsizes */
+.co-selbox { max-width: 100%; } .co-sel { flex: 0 1 auto; overflow: hidden; } .co-selx { flex: none; }
+.co-sel b, .co-sel span { flex: none; } .co-selbox.co-selfit .co-sel span { display: none; }
+.co-selbox.co-selfit .co-sel b { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.co-selx { display: grid; place-items: center; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink-3); cursor: pointer;
+  transition: background .2s var(--ease), color .2s var(--ease); }
+.co-selx:hover { background: var(--paper); color: var(--ink); }
+.co-selx svg { width: 12px; height: 12px; }
+@keyframes co-in { from { opacity: 0; transform: translateY(2px); } }
+
+.co-bare .co-bar, .co-bare .co-status, .co-bare .co-tools { display: none; }
+
+/* stage: both views live here; ghosts glide above them while the view changes */
+.co-stage { position: relative; min-width: 0; }
+.co-list[hidden], .co-cards[hidden] { display: none; }
+/* the inactive table, once built, stays laid out out of sight (no height, no pointer) so switching to it is cheap */
+.co-list.co-pre { display: block; position: absolute; left: 0; right: 0; top: 0; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+.co-ghosts { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.co-ghost { position: absolute; transform-origin: 0 0; will-change: transform, opacity;
+  background: linear-gradient(rgba(var(--hl-rgb), .1), rgba(var(--hl-rgb), .1)), var(--co-card-bg); box-shadow: var(--shadow-1); }
+
+/* cards: the grid's column count is set by collection.js so cards fill the width */
+.co-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; align-items: stretch; padding: 2px 2px 8px; }
+/* balanced columns (collection.js balanceCards): 1 px rows, each card spans its own height plus the gap */
+.co-cards.co-bal, .co-cards.co-bal.cd-summary { grid-auto-rows: 1px; row-gap: 0; align-items: start; }
+/* in balanced columns a card has no row to line up with, so it is its own column of parts */
+.co-cards.co-bal .co-card { display: flex; flex-direction: column; gap: 10px; }
+.co-card { position: relative; min-width: 0; box-sizing: border-box; padding: 14px 16px; border-radius: var(--r-l); background: var(--co-card-bg);
+  box-shadow: var(--shadow-1); cursor: pointer; color: var(--ink); outline: 0;
+  transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+.co-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-2); }
+.co-card:focus-visible { box-shadow: 0 0 0 3px var(--hl-focus), var(--shadow-1); }
+.co-card.on { background: color-mix(in srgb, var(--focus) 9%, var(--co-card-bg)); box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus) 55%, transparent), var(--shadow-1); }
+.co-cards .co-card.on:hover { box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus) 55%, transparent), var(--shadow-2); }
+.cd-metric .co-card.on { background: color-mix(in srgb, var(--co-c) var(--co-mix), var(--co-card-bg)); }
+.co-ghost.sel { z-index: 1; background: color-mix(in srgb, var(--focus) 14%, var(--co-card-bg)); box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus) 55%, transparent), var(--shadow-2); }
+.co-card b, .co-card .cd-t span, .co-card .cd-s { overflow-wrap: anywhere; }
+.co-tag { display: inline-flex; align-items: center; flex: none; min-height: 22px; padding: 2px 9px; border-radius: var(--r-pill); font-size: 11.5px; font-weight: 600; line-height: 1.4; white-space: nowrap; }
+.co-mono { display: inline-grid; place-items: center; flex: none; border-radius: 50%; background: var(--sky-soft); color: var(--sky-deep); font-weight: 650; font-size: 13px; line-height: 0; }
+.co .brand-ico.badge { flex: none; }
+.co-ic { display: inline-grid; place-items: center; flex: none; border-radius: 30%; background: var(--co-tint, var(--accent-soft)); color: var(--co-ink, var(--accent)); }
+.co-ic svg { width: 58%; height: 58%; }
+.co-empty { grid-column: 1 / -1; padding: 40px 12px; text-align: center; color: var(--ink-3); font-size: 13.5px; }
+
+/* A · summary: logo badge, name, category tag; two lines of description; the key number as a bar; small facts */
+/* the card's rows (title, description, number, facts) are rows of the grid itself (subgrid), so they line up
+   across every card in a row however long each part is */
+.cd-summary .co-card { display: flex; flex-direction: column; gap: 10px; }
+@supports (grid-template-rows: subgrid) {
+  .co-cards.cd-summary { row-gap: 12px; }
+  .cd-summary .co-card { display: grid; grid-template-rows: subgrid; grid-row: span var(--co-rows, 4); row-gap: 10px; align-content: start; }
+}
+.cd-d.derived { color: var(--ink-3); font-size: 12.5px; }
+/* the folded rest of a long list: one row that says how many and what range, opens in place */
+.co-fold { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 10px 16px;
+  border: 0; border-radius: var(--r-m); background: var(--paper-2); color: var(--ink-2); font: 13px var(--f-ui); text-align: left; cursor: pointer;
+  font-variant-numeric: tabular-nums; transition: background .2s var(--ease), transform .2s var(--ease); }
+.co .co-cards .co-fold { background: color-mix(in srgb, var(--accent-soft) 55%, var(--co-card-bg)); }
+.co-fold:hover { background: var(--accent-soft); transform: translateY(-1px); }
+.co-fold-t { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.co-fold-a { flex: none; color: var(--accent); font-weight: 650; }
+.co-more { grid-column: 1 / -1; padding: 10px 0 2px; text-align: center; font-size: 12.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.cd-h { display: flex; align-items: flex-start; gap: 10px; min-width: 0; }
+.cd-t { display: flex; flex-direction: column; min-width: 0; flex: 1; line-height: 1.35; }
+.cd-summary .cd-t b { font-size: 14px; font-weight: 650; white-space: normal; overflow-wrap: anywhere; }
+.cd-t b { font-size: 14px; font-weight: 650; }
+.cd-t span { font-size: 12px; color: var(--ink-3); }
+/* the whole text, never clamped: long text widens the card (text-long, a two-column span) rather than being cut */
+.cd-d { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+/* content-adaptive cards */
+.cd-summary .co-card.wide { grid-column: span 2; }
+.cd-summary.text-short .co-card { padding: 12px 14px; }
+.cd-summary.text-short .cd-t b { font-size: 13.5px; }
+.cd-m.none { grid-template-columns: var(--co-lab, auto) auto; }
+.cd-nv { justify-self: start; padding: 1px 9px; border-radius: var(--r-pill); background: var(--notjudged-fill, var(--sky-soft)); color: var(--ink-2); font-size: 11.5px; font-weight: 600; }
+:root[data-theme="dark"] .cd-nv { color: var(--ink); }
+/* logo-led head: a bigger badge on a faint band of the brand's own hue that bleeds to the card edge */
+.cd-summary .co-card.cd-lead .cd-h { margin: -14px -16px 0; padding: 14px 16px 10px; border-radius: var(--r-l) var(--r-l) 0 0;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--co-brand, var(--accent-fill)) 16%, transparent), transparent); }
+.cd-summary.text-short .co-card.cd-lead .cd-h { margin: -12px -14px 0; padding: 12px 14px 8px; }
+.cd-summary .co-card.cd-lead .cd-t b { font-size: 15px; }
+.cd-m { display: grid; grid-template-columns: var(--co-lab, auto) var(--co-track, minmax(40px, 1fr)) minmax(40px, max-content); justify-content: start; align-items: center; gap: 10px; }
+.cd-ml { font-size: 12px; color: var(--ink-3); white-space: nowrap; }
+.cd-bar { position: relative; height: 10px; border-radius: 0 var(--bar-r, 5px) var(--bar-r, 5px) 0; background: var(--wash); overflow: hidden; }
+.cd-bar i { position: absolute; inset: 0; border-radius: 0 var(--bar-r, 5px) var(--bar-r, 5px) 0; clip-path: inset(0 calc(100% - var(--p) * 1%) 0 0 round 0 var(--bar-r, 5px) var(--bar-r, 5px) 0);
+  -webkit-mask: var(--bar-fade-right) 0 0 / calc(var(--p) * 1%) 100% no-repeat; mask: var(--bar-fade-right) 0 0 / calc(var(--p) * 1%) 100% no-repeat; transition: clip-path .6s var(--ease), mask-size .6s var(--ease), -webkit-mask-size .6s var(--ease); }
+.cd-m b { font-size: 12.5px; font-weight: 650; text-align: right; white-space: nowrap; }
+.cd-f { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: auto; font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.co-fk { color: var(--ink-3); }
+
+/* B · metric tile: the number first, on a light tint of what it means; lifts in its own colour (effects.css .fx-sem.lift) */
+.cd-metric .co-card { --co-mix: 40%; display: flex; flex-direction: column; gap: 1px; padding: 14px 16px 13px;
+  background: color-mix(in srgb, var(--co-c) var(--co-mix), var(--co-card-bg)); transition: transform .42s cubic-bezier(.34, 1.56, .64, 1); }
+:root[data-theme="dark"] .cd-metric .co-card { --co-mix: 26%; }
+.cd-metric .co-card:hover { transform: translateY(-4px) scale(1.02); box-shadow: var(--shadow-1); }
+.cd-v { font-size: 26px; font-weight: 650; letter-spacing: -.02em; line-height: 1.15; }
+.cd-vl { font-size: 11.5px; color: var(--ink-2); }
+.cd-n { display: flex; align-items: center; gap: 7px; min-width: 0; margin-top: 10px; }
+.cd-n b { font-size: 13px; font-weight: 600; }
+.cd-s { font-size: 11.5px; color: var(--ink-2); }
+
+/* C · compact: one line per card — badge, name and family, the key number as a ring */
+.cd-compact .co-card { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: var(--r-m); }
+.cd-compact .co-ghost { border-radius: var(--r-m); }
+.co-ring { position: relative; display: inline-grid; place-items: center; flex: none; width: 50px; height: 50px; }
+.co-ring svg { position: absolute; inset: 0; width: 50px; height: 50px; transform: rotate(-90deg); }
+.co-ring circle { fill: none; stroke-width: 3; }
+.co-ring .tr { stroke: var(--wash); }
+.co-ring .fg { stroke-linecap: round; }
+.co-ring b { position: relative; font-size: 11px; font-weight: 650; letter-spacing: -.01em; white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .co *, .co-ghost { transition: none !important; animation: none !important; }
+  .co-card:hover, .cd-metric .co-card:hover { transform: none; }
+}

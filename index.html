@@ -3,89 +3,95 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Find AI communities to contribute to · AI communities</title>
+<title>AI communities you can contribute to</title>
 <meta name="description" content="A free list of ways to help build open AI: benchmark task calls, open-source projects, competitions, hackathons, bounties, grants, fellowships and research groups, with what each asks for, what you get back and when it closes.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AI communities you can contribute to">
 <meta property="og:description" content="Last Exam task calls, open-source projects, competitions, hackathons, bounties, grants and fellowships in one list, sorted by how you take part, with deadlines, rewards and how to join.">
 <meta property="og:image" content="og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f0f6fc" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#142638" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script>
-  /* theme and accent before first paint, so the page never flashes the wrong colours */
-  (function () { const r = document.documentElement, s = localStorage;
-    const th = s.getItem("theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-    r.dataset.theme = th; const a = s.getItem("accent"); if (a) r.dataset.accent = a;
-    r.lang = s.getItem("lang") === "zh" ? "zh" : "en"; })();
-</script>
-<link rel="stylesheet" href="css/tokens.css">
-<link rel="stylesheet" href="vendor/item-matrix.css">
-<link rel="stylesheet" href="vendor/table.css">
-<link rel="stylesheet" href="vendor/tour.css">
+<!-- proper names the wording check would otherwise flag (Pivotal Research Fellowship) -->
+<meta name="wording-ok" content="pivotal">
+
+<!-- templates from Slim Web Design (copied by scripts/copy_deps.py into slim/; never edited here) -->
+<link rel="stylesheet" href="slim/references/tokens.css">
+<link rel="stylesheet" href="slim/references/effects.css">
+<link rel="stylesheet" href="slim/references/palettes.css">
+<link rel="stylesheet" href="slim/references/lines.css">
+<link rel="stylesheet" href="slim/templates/icons/icons.css">
+<link rel="stylesheet" href="slim/templates/encode/encode.css">
+<link rel="stylesheet" href="slim/templates/charts/charts.css">
+<link rel="stylesheet" href="slim/templates/brand-icons/brand-icons.css">
+<link rel="stylesheet" href="slim/templates/controls/controls.css">
+<link rel="stylesheet" href="slim/templates/controls/drawer.css">
+<link rel="stylesheet" href="slim/templates/table/table.css">
+<link rel="stylesheet" href="slim/templates/controls/arrange.css">
+<link rel="stylesheet" href="slim/templates/table/number-matrix.css">
+<link rel="stylesheet" href="slim/templates/tour/tour.css">
+<link rel="stylesheet" href="slim/templates/tour/block-tour.css">
+<link rel="stylesheet" href="slim/templates/charts/charts-dist-rel.css">
+<link rel="stylesheet" href="slim/templates/charts/charts-stats.css">
+<link rel="stylesheet" href="slim/templates/collection/collection.css">
+<link rel="stylesheet" href="slim/templates/item-matrix/item-matrix.css">
+<link rel="stylesheet" href="slim/templates/pale-learned/pale-learned.css">
+<link rel="stylesheet" href="slim/templates/kpi/kpi.css">
+<link rel="stylesheet" href="slim/templates/relseq/relseq.css">
+<link rel="stylesheet" href="slim/templates/flows/flows.css">
+<link rel="stylesheet" href="slim/templates/effects/change.css">
+<link rel="stylesheet" href="slim/templates/page/fonts.css">
+<link rel="stylesheet" href="slim/templates/page/page.css">
 <link rel="stylesheet" href="css/site.css">
 </head>
-<body>
-<a class="skip" href="#main" data-t="Skip to content|跳到正文"></a>
-<div class="shell" id="shell">
-  <nav class="rail" id="rail" aria-label="Site">
-    <div class="rail-head">
-      <a class="mark" href="#/home" aria-label="Home">
-        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
-          <circle cx="12" cy="6" r="3.2" fill="var(--accent-pastel)"/><circle cx="5.5" cy="17" r="3.2" fill="var(--mint)"/><circle cx="18.5" cy="17" r="3.2" fill="var(--iris)"/>
-          <path d="M10.4 8.6 7 14.3M13.6 8.6 17 14.3M8.8 17h6.4" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-        </svg>
-        <span class="mark-name" data-t="AI communities|AI 社区"></span>
-      </a>
-      <button class="ibtn mguide" id="mguide" aria-label="Guide"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6.3 6.2a1.8 1.8 0 0 1 3.4.6c0 1.2-1.7 1.4-1.7 2.6M8 11.3v.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
-      <button class="ibtn mqs" id="mqs" aria-label="Search"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><circle cx="7" cy="7" r="4.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.3 10.3 3.2 3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-      <button class="ibtn menu" id="menu" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-      <button class="ibtn fold" id="fold" title="Fold the menu ( [ )" aria-label="Fold the menu">
-        <svg viewBox="0 0 16 16" width="16" height="16"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-    </div>
-    <button class="qs" id="qs" aria-label="Quick search"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="7" cy="7" r="4.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m10.3 10.3 3.2 3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="lbl" data-t="Search|搜索"></span><kbd>/</kbd></button>
-    <div class="nav" id="nav"></div>
-    <div class="rail-foot">
-      <button class="pill" id="lang" title="Switch language"></button>
-      <button class="pill" id="theme" title="Light or dark"></button>
-      <button class="swatch" id="accent" title="Theme colour" aria-label="Theme colour"></button>
-    </div>
-    <div class="rail-grip" id="grip" title="Drag to resize · double-click to reset"></div>
-  </nav>
-  <main id="main" tabindex="-1">
-    <section class="page" data-page="home"></section>
-    <section class="page" data-page="saved"></section>
-    <section class="page" data-page="directory"></section>
-    <section class="page" data-page="opps"></section>
-    <section class="page" data-page="timeline"></section>
-    <section class="page" data-page="table"></section>
-    <section class="page" data-page="match"></section>
-    <section class="page" data-page="organizers"></section>
-    <section class="page" data-page="leads"></section>
-    <section class="page" data-page="about"></section>
-    <section class="page" data-page="changes"></section>
-    <section class="page" data-page="account"></section>
-  </main>
+<body class="pg">
+<div class="pg-page">
+  <header class="pg-head">
+    <div><h1 id="title"></h1><div class="pg-facts" id="facts"></div></div>
+    <div class="pg-tools"><button class="btn quiet qs" id="qs" type="button"></button><div id="switches"></div></div>
+  </header>
+  <main id="tabs"></main>
 </div>
-<aside class="drawer" id="drawer" aria-hidden="true"></aside>
-<div class="tip" id="tip" role="tooltip"></div>
-<div class="toast" id="toast" role="status"></div>
-<button class="guide" id="guide" aria-label="Guide"><span class="q">?</span><span class="w" data-t="Guide|导览"></span></button>
-<script src="vendor/item-matrix.js"></script>
-<script src="vendor/table.js"></script>
-<script src="vendor/tour.js"></script>
+<script src="slim/templates/icons/icon-data.js"></script>
+<script src="slim/templates/icons/icons.js"></script>
+<script src="slim/templates/controls/controls.js"></script>
+<script src="slim/templates/controls/drawer.js"></script>
+<script src="slim/templates/encode/encode.js"></script>
+<script src="slim/templates/item-matrix/item-matrix.js"></script>
+<script src="slim/templates/charts/charts-core.js"></script>
+<script src="slim/templates/lines/arrows.js"></script>
+<script src="slim/templates/charts/charts-basic.js"></script>
+<script src="slim/templates/brand-icons/brand-icons.js"></script>
+<script src="slim/templates/brand-icons/brand-icons-alias.js"></script>
+<script src="slim/templates/table/table.js"></script>
+<script src="slim/templates/controls/arrange.js"></script>
+<script src="slim/templates/table/number-matrix.js"></script>
+<script src="slim/templates/charts/charts-dist.js"></script>
+<script src="slim/templates/charts/charts-rel.js"></script>
+<script src="slim/templates/charts/charts-sets-graph-time.js"></script>
+<script src="slim/templates/charts/charts-stats.js"></script>
+<script src="slim/templates/collection/collection.js"></script>
+<script src="slim/templates/pale-learned/context.js"></script>
+<script src="slim/templates/kpi/kpi.js"></script>
+<script src="slim/templates/dataviews/models.js"></script>
+<script src="slim/templates/tour/tour.js"></script>
+<script src="slim/templates/tour/block-tour.js"></script>
+<script src="slim/templates/tour/block-features.js"></script>
+<script src="slim/templates/relseq/relseq.js"></script>
+<script src="slim/templates/flows/flows.js"></script>
+<script src="slim/templates/flows/flows-seq.js"></script>
+<script src="slim/templates/effects/link.js"></script>
+<script src="slim/templates/page/page.js"></script>
+<script src="slim/templates/effects/effects.js"></script>
+<script src="slim/templates/effects/cards.js"></script>
+<!-- the site: data (written by scripts/build_data_js.py), data access, search, matching, then the tabs -->
+<script src="data/data.js"></script>
 <script src="js/store.js"></script>
 <script src="js/search.js"></script>
-<script src="js/flow.js"></script>
 <script src="js/match.js"></script>
-<script src="js/app.js"></script>
-<script src="js/palette.js"></script>
-<script src="js/opps.js"></script>
-<script src="js/home.js"></script>
-<script src="js/saved.js"></script>
+<script src="js/site.js"></script>
+<script src="js/tabs-explore.js"></script>
+<script src="js/tabs-more.js"></script>
 <script src="js/changes.js"></script>
-<script src="js/auth.js"></script>
+<script src="js/palette.js"></script>
 </body>
 </html>

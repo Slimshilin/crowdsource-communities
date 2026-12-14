@@ -7,9 +7,10 @@
     meta: null, vocab: null, all: [], byId: new Map(), today: null,
 
     async load() {
-      const res = await fetch(SOURCE, { cache: "no-cache" });
-      if (!res.ok) throw new Error(`Could not load ${SOURCE} (${res.status})`);
-      const data = await res.json();
+      /* data/data.js (window.DATA, written by scripts/build_data_js.py) lets the page open from disk; else fetch the JSON */
+      const pre = window.DATA && window.DATA.communities;
+      let data = pre;
+      if (!data) { const res = await fetch(SOURCE, { cache: "no-cache" }); if (!res.ok) throw new Error(`Could not load ${SOURCE} (${res.status})`); data = await res.json(); }
       this.meta = data.meta; this.vocab = data.vocab;
       /* deadlines count from the reader's today; ?today=2027-01-05 in the address shows the list as of another day */
       const forced = new URLSearchParams(location.search).get("today");
@@ -21,7 +22,8 @@
       this.byId = new Map(this.all.map((c) => [c.id, c]));
       /* review queues written by scripts/discover.py; optional, the site works without them */
       const opt = async (u, d) => { try { const r = await fetch(u, { cache: "no-cache" }); return r.ok ? await r.json() : d; } catch { return d; } };
-      [this.leads, this.watch] = await Promise.all([opt("data/leads.json", { runs: [], leads: [] }), opt("data/watch.json", { runs: [], changes: [] })]);
+      if (pre) { this.leads = window.DATA.leads; this.watch = window.DATA.watch; }
+      else [this.leads, this.watch] = await Promise.all([opt("data/leads.json", { runs: [], leads: [] }), opt("data/watch.json", { runs: [], changes: [] })]);
       return this;
     },
 

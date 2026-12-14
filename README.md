@@ -9,51 +9,67 @@ stored labels, not a live guarantee) · English + 中文 · light + dark.
 
 ## View it
 
-Static site, no build step. Vercel can deploy the repository root as-is.
-Locally: serve the folder, e.g. `python3 -m http.server 8765 --bind 127.0.0.1`, and open
-http://127.0.0.1:8765/. Opening `index.html` from disk does not work: the page loads
-`data/communities.json` with `fetch`, which browsers block for `file://` pages.
+Static site, no build step. Open `index.html` from disk, or serve the folder
+(`python3 -m http.server 8765 --bind 127.0.0.1`, then http://127.0.0.1:8765/). Vercel can deploy the
+repository root as is.
+
+## How it is built
+
+The site is a page on the Slim Web Design page starter (version 2026-12-14 20:50):
+
+- `slim/`: the design's templates, copied with the skill's `scripts/copy_deps.py page collection item-matrix
+  table controls kpi charts flows tour --to slim --prefix slim`. They are never edited here; to update them,
+  copy them again from a newer skill.
+- `index.html`: the page shell (header, switches, rail) and the load order `copy_deps.py` printed.
+- `js/site.js`: shared helpers, the community details drawer and `Page.init`.
+  `js/tabs-explore.js` (Home, Opportunities, Communities, Timeline, Table) and `js/tabs-more.js`
+  (Find a match, List a community, Saved, About) build each tab's panels; `js/changes.js` is What changed.
+- `js/store.js` (data access), `js/search.js` (ranked search), `js/match.js` (matching rules): no DOM.
+- `css/site.css`: only this site's own pieces, by token name.
+- `data/communities.json` is the source of truth; `scripts/build_data_js.py` writes `data/data.js` from the
+  JSON files so the page opens from disk. Run it after every data edit (`--check` fails when it is stale).
+- `js/auth.js` (the browser-only account preview) is not loaded; whether to keep, remove or show it is open.
 
 ## What's inside
 
-| Area | What it does |
+| Section | What it does |
 | --- | --- |
-| Home | Search, open counts, one call worth a look, where to start for who you are, closing soon, collections |
-| Opportunities | Every call and open project, filterable by when/how/what you get; not-confirmed calls in their own group |
-| Communities | All 248 entries: filter column, one-square-per-community overview, cards, detail pages |
-| Timeline | Next 12 weeks of dated calls by default; each community's history since 2023, 2020 or all years |
-| Table | Full data as a sortable sheet (multi-key sort, column menu, fit rows) |
-| Find a match | Transparent scoring (skills 40, topics 25, format 15, experience 15, time 10, credit 10, your words 25); communities that meet what you want back and how you want to take part come first |
-| Saved | Browser-local saved lists |
-| About / What changed | Method, formats table and formats-to-credit chart, status rules, data pipeline, change log; links to Candidates (review queue) and the account preview, which are not in the menu |
+| Home | Search, open counts (KPI tiles that open their lists), one call worth a look, where to start for who you are, closing soon, collections |
+| Opportunities | Every call and open project with counted filters and quick picks, grouped by when you can start; the selected one beside the list; not-confirmed calls in their own group; Compare up to four |
+| Communities | One square per community (item matrix) with the selected one answered beside it, then every community as cards or a list (collection) with search and counted filters |
+| Timeline | Gantt chart: the next 12 weeks of dated calls by default, each community's history since 2023 or all years |
+| Table | Every field as a sheet (multi-key sort, column menu, fit rows, CSV) |
+| Find a match | Transparent scoring (skills 40, topics 25, format 15, experience 15, time 10, credit 10, your words 25); communities that meet what you want back and how you want to take part come first; the method as a flow diagram |
+| List a community | The entry form with a live JSON preview |
+| Saved | Browser-local saved list: share as a link, deadlines as .ics, CSV |
+| About | How much is checked, how the formats differ, what each format gives back (sankey), how a status is worked out, how the list is made (flow), candidates waiting for a check, sources and terms |
+| What changed | Every change since 8 Dec, newest first, each with a link |
+
+Community details open in the design's side drawer from any section; `#directory?c=<id>` opens one directly.
+Press `/` anywhere for quick search; the Guide button walks through each section.
+
+## Checks
+
+The skill's gate, from the skill folder, on a served copy of the site:
+
+```sh
+PLAYWRIGHT_BROWSERS_PATH=$HOME/Library/Caches/ms-playwright ~/.cache/pwv/bin/python scripts/gate.py http://127.0.0.1:8765/index.html
+```
+
+On 15 Dec 2026 (branch `swd-2050`): 8 of 8 checks pass (screenshots and console errors, truncation, layout,
+deep fills, wording, bands, text contrast, text fit) on all 10 sections, light/English and dark/中文, at
+1440 × 900 and 390 × 844. `scripts/validate.py`: 248 communities, 0 problems. Tablet widths were not
+re-checked after the move to the page starter.
 
 ## Status (honest)
 
-Done: three design rounds against the Slim Web Design skill; tables follow block size
-and row-count choice; flow diagrams with replay for the match scoring and data pipeline;
-zero console errors across all 12 pages. Verified from this repository on 2026-12-08:
-`scripts/validate.py` 248 communities 0 problems; no horizontal page overflow on any of
-the 12 pages at 390 / 768 / 1440 px widths (36/36 clean); rail-drag motion median 8.3 ms
-per frame, p95 9.2 ms, no slow frames.
-
-9 Dec usability pass (branch `usability-pass`), checked with Playwright at 1440 × 900 and 390 × 844:
-validator 248 communities 0 problems; no console errors and no horizontal overflow on the pages
-checked (Home, Opportunities, Communities, Timeline, Table, Find a match, About, What changed,
-Saved, List a community), light/English and dark/中文; every tour step finds its target on the
-seven pages with tours that were checked. Tablet widths 768 / 900 / 1024 / 1180 px: no page overflow,
-nothing outside its block and no console errors on all 12 pages (light, English).
-
-Not done: no live backend or sign-in; no independent design review yet; verification
-labels age and need periodic re-checking; the status-rules ladder on the About page is
-interactive but has no replay mode (the other two method diagrams do); the Candidates
-page shows repeated near-identical "page changed" rows unmerged. Open owner questions:
-whether the ladder needs replay, whether duplicate candidate rows should merge, and
-whether any page should get a drag-rearrangeable panel board (currently fixed panels
-with maximize and splitters).
+Not done: no live backend or sign-in; verification labels age and need periodic re-checking; 26 entries
+taken out of "Status unclear" on 8 Dec were not re-checked; the Candidates list shows repeated
+near-identical "page changed" rows unmerged; the site is not deployed.
 
 ## Working agreements
 
-- `data/communities.json` is the data source of truth; `scripts/validate.py` checks it.
-- Don't remove features silently; keep the Slim Web Design component set intact.
-- Branches: `main` is the deployable site; `import-original` is the byte-faithful
-  copy of the workspace project as of 2026-12-08 for reference.
+- `data/communities.json` is the data source of truth; `scripts/validate.py` checks it; rebuild `data/data.js`.
+- Templates come from the skill unchanged; a missing behaviour is an option to add to the skill, not a fork.
+- Branches: `main` is the deployable site; `import-original` is the byte-faithful copy of the workspace project
+  as of 2026-12-08; `swd-2050` is the move to the page starter.

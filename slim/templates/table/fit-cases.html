@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheets that fit their block: the usual mistakes</title>
+<link rel="stylesheet" href="../../references/tokens.css">
+<link rel="stylesheet" href="../../references/effects.css">
+<link rel="stylesheet" href="table.css">
+<link rel="stylesheet" href="number-matrix.css">
+<style>
+body { padding: 30px 40px 60px; }
+h1 { margin: 0 0 6px; font-size: 34px; font-weight: 650; letter-spacing: -.02em; }
+.lede { margin: 0 0 22px; max-width: 76ch; color: var(--ink-2); line-height: 1.7; }
+.cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: start; }
+@media (max-width: 1200px) { .cases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.case { background: var(--paper); border-radius: var(--r-l); box-shadow: var(--shadow-1); padding: 14px 18px 16px; min-width: 0; display: flex; flex-direction: column; }
+.case h3 { margin: 0 0 3px; font-size: 14px; }
+.case .why { margin: 0 0 8px; font-size: 12.5px; color: var(--ink-3); line-height: 1.5; }
+.case code { font: 11.5px var(--f-code); background: var(--paper-2); padding: 1px 5px; border-radius: 5px; }
+.out { margin: 6px 0 0; font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.out b { color: var(--ink); }
+.grow { flex: 1; min-height: 0; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; grid-column: 1 / -1; }
+.note { padding: 10px 12px; border-radius: 12px; background: var(--paper-2); font-size: 12.5px; line-height: 1.55; color: var(--ink-2); }
+#theme { float: right; border: 0; height: 28px; padding: 0 12px; border-radius: 999px; background: var(--paper); font: 600 12px var(--f-ui); color: var(--ink-2); cursor: pointer; }
+</style>
+</head>
+<body>
+<button id="theme">Dark</button>
+<h1>Sheets that fit their block</h1>
+<p class="lede">Each card is a block with one of the mistakes found in sites built with this skill. The same plain
+<code>DataTable(host, { rows, cols })</code> call is used in every card; the line under each sheet says what it shows,
+from its <code>dt-view</code> event. Cards 4 and 6 also print a console warning with the fix. Run
+<code>scripts/check_fit.py</code> on this page to resize every card and check the counts follow.</p>
+<div class="cases">
+  <section class="case" data-block style="height:380px"><h3>1 · Flex column with a height</h3><p class="why">The plain case: the host is <code>flex: 1</code> in a block that has a height.</p><div class="grow js-c1"></div><p class="out"></p></section>
+  <section class="case" data-block style="height:380px"><h3>2 · Host with no height of its own</h3><p class="why">The host is a plain <code>div</code> (height: auto); the block around it has the height.</p><div class="js-c2"></div><p class="out"></p></section>
+  <section class="case" data-block style="height:380px"><h3>3 · Mounted while hidden</h3><p class="why">Built inside a <code>display: none</code> tab, shown 0.8 s later. It measures when it appears.</p><div class="js-tab" hidden><div class="js-c3"></div></div><p class="out"></p></section>
+  <section class="case" data-block style="height:380px"><h3>4 · A fixed height in px</h3><p class="why">The host has <code>height: 220px</code> written in. The sheet fits those 220 px and the console says to remove it.</p><div class="js-c4" style="height:220px"></div><p class="out"></p></section>
+  <section class="case" data-block style="height:380px"><h3>5 · min-height on the host</h3><p class="why"><code>min-height: 180px</code> does not cap the sheet: it still fills the block.</p><div class="js-c5" style="min-height:180px"></div><p class="out"></p></section>
+  <section class="case" data-block><h3>6 · Nothing has a height</h3><p class="why">Every box is height: auto, so there is nothing to fit. The sheet shows 10 rows and warns once.</p><div class="js-c6"></div><p class="out"></p></section>
+  <section class="case" data-block style="height:380px"><h3>7 · Built before it is on the page</h3><p class="why">Mounted on a detached element, appended afterwards. It fits once it is laid out.</p><div class="js-slot7"></div><p class="out"></p></section>
+  <section class="case" data-block style="height:300px"><h3>8 · Block resized after mount</h3><p class="why">The block grows from 300 to 440 px 1 s after load (as a board does when it restores a layout).</p><div class="js-c8"></div><p class="out"></p></section>
+  <section class="case" data-block style="height:380px;overflow:hidden"><h3>9 · overflow: hidden block</h3><p class="why">A clipping block: rows that don't fit are reachable inside the sheet, never cut off by the block.</p><div class="js-c9"></div><p class="out"></p></section>
+  <div class="pair">
+    <section class="case" data-block><h3>10 · Grid cell stretched by its row</h3><p class="why">No height on this card: the row's height comes from the tall note beside it, and the sheet fills that.</p><div class="js-c10"></div><p class="out"></p></section>
+    <section class="case" data-block style="min-height:0"><div class="note" style="height:420px">A tall neighbour in the same grid row. Grid stretches both cards to the row's height, so the card on the left gets a height without one being written; its sheet fills it with no empty band.</div></section>
+  </div>
+  <section class="case" data-block style="height:420px"><h3>11 · Big number matrix</h3><p class="why">24 × 14 cells keep their size and scroll inside the block with frozen labels.</p><div class="grow js-m1"></div><p class="out"></p></section>
+  <section class="case" data-block style="height:420px"><h3>12 · Small matrix, wide block</h3><p class="why">Nothing to put beside it, so it sits centred instead of pinned to the left.</p><div class="js-m2"></div><p class="out"></p></section>
+  <section class="case" data-block style="height:420px"><h3>13 · 25 rows per page, tall block</h3><p class="why">A page of 25 is taller than the block, so it scrolls inside; with 10 the block would be taller than the page.</p><div class="js-c13"></div><p class="out"></p></section>
+</div>
+<script src="table.js"></script>
+<script src="number-matrix.js"></script>
+<script>
+const GROUPS = ["Spreadsheets", "Web apps", "Data cleaning", "Documents"];
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const fill = (s) => { const x = 2 * s - 1, k = Math.pow(Math.abs(x), .85);
+  return k < .02 ? "var(--d-mid)" : `color-mix(in oklch, var(--fill-${x > 0 ? "pos" : "neg"}-hi) ${(k * 100).toFixed(1)}%, var(--fill-${x > 0 ? "pos" : "neg"}-lo))`; };
+const rows = (n) => Array.from({ length: n }, (_, i) => { const s = Math.round(rnd() * 100) / 100;
+  return { id: `item-${String(i + 1).padStart(3, "0")}`, group: GROUPS[i % 4], score: s, checks: Math.round(s * 6), runs: 1 + (i % 4), tokens: 1800 + ((i * 7919) % 40000), note: ["Totals match the expected file.", "Rounding differs in row 4.", "Output written to the wrong folder.", "Fine."][i % 4] }; });
+const cols = [{ k: "id", label: "Item", w: 92, mono: true }, { k: "group", label: "Group", w: 110 },
+  { k: "score", label: "Score", r: true, w: 76, cell: (v) => fill(v), fmt: (v) => v.toFixed(2), text: (v) => v.toFixed(2) },
+  { k: "checks", label: "Checks", r: true, w: 80, max: 6 }, { k: "runs", label: "Runs", r: true, w: 64 },
+  { k: "tokens", label: "Tokens", r: true, w: 84, fmt: (v) => v.toLocaleString("en-US"), text: (v) => v.toLocaleString("en-US") }, { k: "note", label: "Reviewer note", w: 200 }];
+// the line under each block: what the sheet or matrix shows, from its view event
+const readout = (host) => { const out = host.closest(".case").querySelector(".out");
+  const show = (v) => (out.innerHTML = `showing <b>${v.rows}</b> of ${v.rowsTotal} rows · <b>${v.cols}</b> of ${v.colsTotal} columns${v.pages > 1 ? ` · page ${v.page} / ${v.pages}` : ""}`);
+  host.addEventListener("dt-view", (e) => show(e.detail)); host.addEventListener("nm-view", (e) => show(e.detail)); };
+const sheet = (sel, n, extra) => { const host = typeof sel === "string" ? document.querySelector(sel) : sel; readout(host); return DataTable(host, Object.assign({ id: "case-" + (host.className || "x"), rows: rows(n), cols, storage: { get: (k, d) => d, set() {} } }, extra)); };
+
+sheet(".js-c1", 80); sheet(".js-c2", 80);
+sheet(".js-c3", 80); setTimeout(() => (document.querySelector(".js-tab").hidden = false), 800);
+sheet(".js-c4", 80); sheet(".js-c5", 80); sheet(".js-c6", 80);
+const det = document.createElement("div"); det.className = "js-c7";
+DataTable(det, { id: "case-7", rows: rows(80), cols, storage: { get: (k, d) => d, set() {} } });
+document.querySelector(".js-slot7").replaceWith(det); readout(det);
+sheet(".js-c8", 80); setTimeout(() => (document.querySelector(".js-c8").closest(".case").style.height = "440px"), 1000);
+sheet(".js-c9", 80); sheet(".js-c10", 80);
+sheet(".js-c13", 80, { per: 25 });
+// matrices
+const L = (n, p) => Array.from({ length: n }, (_, i) => ({ key: p + i, label: `${p}${i + 1}` }));
+const m1 = document.querySelector(".js-m1"); readout(m1);
+NumberMatrix(m1, { id: "case-m1", rows: L(24, "Task "), cols: L(14, "R"), value: (r, c) => Math.round(100 * Math.abs(Math.sin(r.key.length * 7 + +r.key.slice(5) * 3 + +c.key.slice(1)))) / 100,
+  fmt: (v) => v.toFixed(2), fill: (v) => fill(v), corner: ["Task ↓", "Run →"], size: "sm" });
+const m2 = document.querySelector(".js-m2"); readout(m2);
+NumberMatrix(m2, { id: "case-m2", rows: ["Accept", "Revise", "Reject"].map((k) => ({ key: k, label: k })), cols: ["Accept", "Revise", "Reject"].map((k) => ({ key: k, label: k })),
+  value: (r, c) => (r.key === c.key ? 30 + r.key.length * 3 : 4 + r.key.length), fill: (v, r, c) => (r.key === c.key ? "var(--v-accept)" : "var(--v-disagree)"), corner: ["Reviewer ↓", "Checker →"], size: "lg", totals: { row: true, col: true } });
+document.getElementById("theme").onclick = (e) => { const r = document.documentElement, d = r.dataset.theme !== "dark"; r.dataset.theme = d ? "dark" : "light"; e.target.textContent = d ? "Light" : "Dark"; };
+</script>
+<script src="../effects/effects.js"></script><script src="../effects/cards.js"></script>
+</body>
+</html>

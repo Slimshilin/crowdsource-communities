@@ -1,0 +1,28 @@
+/* Icons (templates/icons/icons.js). Every colour comes from the tokens: a tone sets the ink (glyph-sized lines),
+   the pastel (the duotone fill, and the line of a large icon) and the soft tint (tiles). */
+.sic { display: inline-block; flex: none; vertical-align: -0.16em; overflow: visible; }
+.sic[class*=" ict-"] { color: var(--ic-ink); }
+.ict-accent  { --ic-ink: var(--accent);        --ic-pastel: var(--accent-fill); --ic-soft: var(--accent-soft); }
+.ict-mint    { --ic-ink: var(--mint-deep);     --ic-pastel: var(--mint);        --ic-soft: var(--mint-soft); }
+.ict-iris    { --ic-ink: var(--iris-deep);     --ic-pastel: var(--iris);        --ic-soft: var(--iris-soft); }
+.ict-apricot { --ic-ink: var(--apricot-deep);  --ic-pastel: var(--apricot);     --ic-soft: var(--apricot-soft); }
+.ict-pink    { --ic-ink: var(--series-4-ink);  --ic-pastel: var(--series-4);    --ic-soft: color-mix(in srgb, var(--series-4) 16%, var(--paper)); }
+.ict-lagoon  { --ic-ink: var(--series-2-ink);  --ic-pastel: var(--series-5);    --ic-soft: color-mix(in srgb, var(--series-5) 20%, var(--paper)); }
+.ict-lemon   { --ic-ink: var(--series-3-ink);  --ic-pastel: var(--series-3);    --ic-soft: color-mix(in srgb, var(--series-3) 20%, var(--paper)); }
+.ict-ok      { --ic-ink: var(--ok);            --ic-pastel: var(--v-accept);    --ic-soft: var(--ok-soft); }
+.ict-warn    { --ic-ink: var(--warn);          --ic-pastel: var(--v-revise);    --ic-soft: var(--warn-soft); }
+.ict-bad     { --ic-ink: var(--bad);           --ic-pastel: var(--v-reject);    --ic-soft: var(--bad-soft); }
+
+/* deep ink is for glyph-sized icons only: a large icon draws its line in a lighter mix of ink and pastel */
+.sic.sic-lg[class*=" ict-"] { color: color-mix(in oklch, var(--ic-ink) 34%, var(--ic-pastel)); }
+:root[data-theme="dark"] .sic.sic-lg[class*=" ict-"], [data-theme="dark"] .sic.sic-lg[class*=" ict-"] { color: var(--ic-ink); }
+.sic-duo.sic-lg:not([class*=" ict-"]) { color: color-mix(in oklch, currentColor 58%, var(--paper)); }
+
+/* duotone: Phosphor's background layer takes the pastel; untoned, it is a faint wash of the text colour */
+.sic-duo .d1 { fill: var(--ic-pastel, currentColor); opacity: .2; }
+.sic-duo[class*=" ict-"] .d1 { opacity: .95; }
+:root[data-theme="dark"] .sic-duo[class*=" ict-"] .d1, [data-theme="dark"] .sic-duo[class*=" ict-"] .d1 { opacity: .55; }
+
+/* badges (Icons.badge, Icons.tile, Icons.avatar) are drawn by templates/brand-icons/brand-icons.css (.ic-badge), the same
+   tile as a logo badge; a badge that lifts on hover eases like a card */
+.ic-badge { transition: transform .32s cubic-bezier(.22,.8,.24,1), box-shadow .32s cubic-bezier(.22,.8,.24,1); }

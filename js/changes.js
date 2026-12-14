@@ -1,9 +1,10 @@
-/* What changed: every change of the 8 Dec 2026 round, grouped by area, each with a link to where it can be tried.
+/* What changed: every change since 8 Dec 2026, grouped by area, each with a link to where it can be tried.
    Numbers that can be counted from the data are counted live, so the page stays true after later edits. */
 (function () {
-  const A = window.App, { $, $$, esc, T } = A;
+  const { $, $$, esc, T, toast } = S;
 
   const AREAS = [
+    { k: "swd", t: ["15 Dec: the latest Slim Web Design", "12 月 15 日：最新的 Slim Web Design"] },
     { k: "pass9", t: ["9 Dec: easier to use", "12 月 9 日：更易用"] },
     { k: "sort", t: ["Sorted by how you take part", "按参与方式分类"] },
     { k: "opps", t: ["Opportunities page", "参与机会页"] },
@@ -16,6 +17,24 @@
   /* go: a hash to open; act: a named action instead of a link */
   function items(S) {
     return [
+      { a: "swd", t: ["One page shape for the whole site", "全站一种页面结构"], go: "#home",
+        d: ["The site now runs on the design's page starter: a rail of sections with counts, one header with the theme, colour and language switches and the Guide, and every block a panel you can resize or maximise. Layouts you change are remembered per section.",
+            "网站改用设计语言的页面骨架：带数量的分区导航、包含主题、配色、语言切换和导览的统一页头，每个区块都是可调整大小或放大的面板。你调整的布局按分区记住。"] },
+      { a: "swd", t: ["Communities: overview, answer, list", "社区页：总览、简要、列表"], go: "#directory", sel: '[data-pid="brief"]',
+        d: ["One square per community with the selected one answered beside it, opening on the most useful entry; below, every community as cards or a list (one component, two views) with search and counted filters.",
+            "每个社区一个方块，选中的社区在旁边给出简要信息，打开时已选好最值得看的条目；下方以卡片或列表显示全部社区（同一组件的两种视图），带搜索和计数筛选。"] },
+      { a: "swd", t: ["Timeline as a gantt chart", "时间线改为甘特图"], go: "#timeline", sel: '[data-pid="tl"]',
+        d: ["The next 12 weeks and each community's history now use the design's gantt chart: names inside or beside bars, never cut, hover cards, drag to zoom, open or later in their own tones.",
+            "未来 12 周和每个社区的历史改用设计语言的甘特图：名称放在条内或旁边、不被截断，有悬停卡片，可拖动放大，正在开放和稍后开放用不同色调。"] },
+      { a: "swd", t: ["Details in a side drawer", "详情在侧边抽屉中"], go: "#table",
+        d: ["A community's whole entry opens in the design's drawer beside any section; drag its edge to resize, Esc folds it, and the address keeps it so a link reopens it.",
+            "社区的完整条目在任意分区旁边的抽屉中打开；拖动边缘可调整宽度，按 Esc 收起，地址会记住它，链接可直接重新打开。"] },
+      { a: "swd", t: ["Charts and diagrams from the design", "图表和示意图来自设计语言"], go: "#about", sel: '[data-pid="flow"]',
+        d: ["What each format gives back is a sankey chart, how the list is made and how a match is scored are flow diagrams, and the counts are KPI tiles that open their lists.",
+            "每种方式的回报改为桑基图，列表如何整理和匹配如何计分改为流程图，数字改为可以打开对应列表的 KPI 卡片。"] },
+      { a: "swd", t: ["Opens from disk", "可直接从磁盘打开"], act: "none",
+        d: ["The data also ships as data/data.js, written from the JSON files by scripts/build_data_js.py, so the site works without a server.",
+            "数据同时以 data/data.js 发布（由 scripts/build_data_js.py 从 JSON 文件生成），网站无需服务器也能运行。"] },
       { a: "pass9", t: ["Home fits one screen", "首页一屏看完"], go: "#/home", sel: ".hpaths",
         d: ["The headline, search, four counts and one call worth a look, then where to start for who you are, then what closes soon. The formats-to-credit chart moved to About, the weekly deadline chart gave way to the timeline's next 12 weeks, and company hackathons are linked from the footer and listed at the end of Opportunities.",
             "标题、搜索、四个数字和一个值得一看的征集，接着是按身份出发的入口，然后是即将截止。参与方式与回报的流向图移到“关于”页，每周截止柱状图由时间线的“未来 12 周”取代，公司黑客松在页脚有链接，并列在参与机会页末尾。"] },
@@ -112,58 +131,41 @@
     ];
   }
 
-  A.pages.changes = {
-    area: "",
-    render(el) {
-      const all = Store.all, n = all.length;
-      const live = Store.opps.filter((o) => o.state === "open" || o.state === "rolling" || o.state === "anytime");
-      const S = { n, opps: Store.opps.length, live: live.length, calls: all.reduce((s, c) => s + c.calls.length, 0), rewards: all.reduce((s, c) => s + c.calls.filter((k) => k.reward).length, 0),
-        between: all.filter((c) => c.status === "between").length, today: all.filter((c) => c.checked === "2026-12-08").length,
-        checked: all.filter((c) => c.verify === "checked").length, unclear: all.filter((c) => c.status === "check").length,
-        unconf: Store.opps.filter((o) => o.state === "check").length };
-      const L = items(S), cnt = (k) => L.filter((x) => x.a === k).length;
-      const kpi = (big, l, b, go) => `<a class="panel kpi" href="${go}"><div class="big">${big}</div><div class="l">${l}</div><div class="b">${b}</div></a>`;
-      el.innerHTML = `<div class="crumbs">${T("About", "关于")} / ${T("What changed", "更新内容")}</div>
-        <h1>${T("What changed", "更新内容")}</h1>
-        <p class="lede">${T("Everything changed in the 8 and 9 Dec 2026 rounds, grouped by area, newest first. Each change links to the place where you can try it. The last group lists what is still limited. The 6 Dec round is in CHANGELOG.md.",
-          "2026 年 12 月 8 日和 9 日两轮的全部改动，按方面分组，最新的在前。每项都链接到可以试用的位置。最后一组列出仍有的局限。12 月 6 日那一轮见 CHANGELOG.md。")}</p>
-        <div class="fresh"><span><b>${L.length - cnt("limit")}</b> ${T("changes", "项改动")}</span><span><b>${cnt("limit")}</b> ${T("known limits", "项已知局限")}</span><span>${T("Full notes: CHANGELOG.md", "完整记录：CHANGELOG.md")}</span></div>
-        <div class="kpis chk">
-          ${kpi(`9 → ${Object.keys(Store.vocab.format).length}`, T("ways to take part", "种参与方式"), T("kinds replaced by formats", "用参与方式取代类型"), "#/about?s=formats")}
-          ${kpi(`${S.live}`, T("open today", "今天开放"), T(`of ${S.opps} opportunities`, `共 ${S.opps} 个机会`), "#/opps")}
-          ${kpi(`237 → ${n}`, T("communities", "个社区"), T(`${S.today} re-checked on 8 Dec`, `${S.today} 个于 12 月 8 日复核`), "#/directory")}
-          ${kpi(`74 → ${S.calls}`, T("calls", "个征集"), T(`${S.rewards} state their reward`, `${S.rewards} 个写明回报`), "#/opps")}
-          ${kpi(`${S.between}`, T("between rounds", "两轮之间"), T("new status", "新状态"), "#/directory?st=between")}
-        </div>
-        <div class="chbar"><div class="seg" id="chArea"><span class="thumb"></span><button data-r="">${T("All", "全部")} <span class="c">${L.length}</span></button>${AREAS.map((a) => `<button data-r="${a.k}">${T(...a.t)} <span class="c">${cnt(a.k)}</span></button>`).join("")}</div></div>
-        <div id="chList"></div>`;
-      const draw = () => {
-        const show = AREAS.filter((a) => !this.area || a.k === this.area);
-        $("#chList", el).innerHTML = show.map((a) => `<h2>${T(...a.t)}<span class="n">${cnt(a.k)}</span></h2>
-          <div class="chgrid">${L.filter((x) => x.a === a.k).map((x, i) => {
-            const link = x.act === "lang" ? `<button type="button" class="chgo" data-act="lang">${T("Switch to 中文 →", "切换到 English →")}</button>`
-              : x.act === "palette" ? `<button type="button" class="chgo" data-act="palette">${T("Open quick search →", "打开快速搜索 →")}</button>`
-              : x.go ? `<a class="chgo" href="${x.go}"${x.sel ? ` data-sel="${x.sel}"` : ""}${x.go.endsWith(".png") ? ' target="_blank" rel="noopener"' : ""}>${T("See it →", "去看看 →")}</a>` : "";
-            return `<div class="panel chc${a.k === "limit" ? " lim" : ""}"><b>${esc(T(...x.t))}</b><p>${esc(T(...x.d))}</p>${link}</div>`;
-          }).join("")}</div>`).join("");
-      };
-      draw();
-      requestAnimationFrame(() => A.segThumb($("#chArea", el), this.area));
-      $("#chArea", el).onclick = (e) => { const b = e.target.closest("button"); if (!b) return; this.area = b.dataset.r; A.segThumb($("#chArea", el), this.area); draw(); };
-      el.addEventListener("click", (e) => {
-        const b = e.target.closest("[data-act]");
-        if (b && b.dataset.act === "lang") $("#lang").click();
-        if (b && b.dataset.act === "palette") window.Palette && Palette.open();
-        const a = e.target.closest("a[data-sel]");
-        if (a) setTimeout(() => A.flashEl(document.querySelector(`.page.on ${a.dataset.sel}`)), 700);
-      });
-    },
+  /* old links (#/directory?st=between) and old block selectors, mapped onto this layout */
+  const goOf = (g) => { const h = g.replace(/^#\//, "#"), m = h.match(/^#directory\?(st|vf)=(.+)$/);
+    return m ? `#directory?dir.f=${m[1] === "st" ? "status" : "verify"}:${m[2].split(",").join("|")}` : h.replace(/^#directory\?bd=/, "#opps?bd=").replace(/^#account$/, "#about"); };
+  const SEL = { ".hpaths": '[data-pid="paths"]', "#tl": '[data-pid="tl"]', "#facets": '[data-pid="coll"]', "#formats": '[data-pid="formats"]', ".hstats": "#hkpi", "#flow": '[data-pid="flow"]', "#odet .js-cmp": ".js-cmp" };
+  const selOf = (s) => SEL[s] || s;
+  let area = "";
+  S.tabs.changes = (el) => {
+    const all = Store.all, n = all.length, live = Store.opps.filter(S.live);
+    const ST = { n, opps: Store.opps.length, live: live.length, calls: all.reduce((s, c) => s + c.calls.length, 0), rewards: all.reduce((s, c) => s + c.calls.filter((k) => k.reward).length, 0),
+      between: all.filter((c) => c.status === "between").length, today: all.filter((c) => c.checked === "2026-12-08").length,
+      checked: all.filter((c) => c.verify === "checked").length, unclear: all.filter((c) => c.status === "check").length, unconf: Store.opps.filter((o) => o.state === "check").length };
+    const L = items(ST), cnt = (k) => L.filter((x) => x.a === k).length, board = Page.board(el);
+    const p0 = Page.panel(board, 12, T("Before and after", "前后对比"), { id: "chk", lede: T("Everything changed since 8 Dec 2026, newest first; each change links to where you can try it. The 6 Dec round is in CHANGELOG.md.", "2026 年 12 月 8 日以来的全部改动，最新的在前；每项都链接到可以试用的位置。12 月 6 日那一轮见 CHANGELOG.md。") });
+    const kp = [{ label: ["Ways to take part", "参与方式"], value: Object.keys(Store.vocab.format).length, kind: "count", prev: { value: 9, label: ["kinds, 6 Dec", "种类型，12 月 6 日"] }, href: "about" },
+      { label: ["Communities", "社区"], value: n, kind: "count", prev: { value: 237, label: ["6 Dec", "12 月 6 日"] }, href: "directory" },
+      { label: ["Calls", "征集"], value: ST.calls, kind: "count", prev: { value: 74, label: ["6 Dec", "12 月 6 日"] }, href: "opps" },
+      { label: ["Open today", "今天开放"], value: ST.live, kind: "count", base: { n: ST.live, of: ST.opps }, href: "opps" },
+      { label: ["Between rounds", "两轮之间"], value: ST.between, kind: "count", note: ["new status", "新状态"], href: "directory?dir.f=status:between" }];
+    const kh = document.createElement("div"); p0.appendChild(kh); KPI.strip(kh, { items: kp, quiet: true, t: Page.t });
+    kh.classList.add("kp-links"); kh.onclick = (e) => { const nn = e.target.closest(".kp-si"); if (nn) location.hash = kp[+nn.dataset.i].href; };
+    const sw = document.createElement("div"); sw.className = "charea"; p0.appendChild(sw);
+    Controls.seg(sw, [{ v: "", label: T("All", "全部"), n: L.length }, ...AREAS.map((a) => ({ v: a.k, label: T(...a.t), n: cnt(a.k) }))], area, (v) => { area = v; Page.redraw(); }, { size: "sm" });
+    AREAS.filter((a) => !area || a.k === area).forEach((a) => {
+      const p = Page.panel(board, 12, T(...a.t), { id: "ch-" + a.k, n: cnt(a.k) });
+      p.innerHTML = `<div class="chgrid">${L.filter((x) => x.a === a.k).map((x) => {
+        const link = x.act === "lang" ? `<button type="button" class="btn sm quiet" data-act="lang">${T("Switch to 中文 →", "切换到 English →")}</button>`
+          : x.act === "palette" ? `<button type="button" class="btn sm quiet" data-act="palette">${T("Open quick search →", "打开快速搜索 →")}</button>`
+          : x.go ? `<a class="chgo" href="${esc(goOf(x.go))}"${x.sel ? ` data-sel="${esc(selOf(x.sel))}"` : ""}>${T("See it →", "去看看 →")}</a>` : "";
+        return `<div class="chc${a.k === "limit" ? " lim" : ""}"><b>${esc(T(...x.t))}</b><p>${esc(T(...x.d))}</p>${link}</div>`; }).join("")}</div>`;
+    });
+    el.onclick = (e) => { const b = e.target.closest("[data-act]");
+      if (b && b.dataset.act === "lang") Page.setLang(S.lang() === "zh" ? "en" : "zh");
+      if (b && b.dataset.act === "palette") window.Palette && Palette.open();
+      const a = e.target.closest("a[data-sel]"); if (a) { const sel = a.dataset.sel; setTimeout(() => { const t = document.querySelector(sel); if (t) { t.scrollIntoView({ behavior: "smooth", block: "center" }); t.classList.remove("flash"); void t.offsetWidth; t.classList.add("flash"); } }, 900); } };
   };
-
-  A.TOURS.changes = () => [
-    { sel: '[data-page="changes"] .kpis', title: T("Before and after", "前后对比"), body: T("The main numbers, counted from the data. Click a tile to see those communities.", "主要数字，直接从数据统计。点击卡片查看对应社区。") },
-    { sel: "#chArea", title: T("Pick an area", "选择方面"), body: T("Show one area at a time, or all of them.", "一次查看一个方面，或全部查看。") },
-    { sel: '[data-page="changes"] .chc', title: T("Each change", "每项改动"), body: T("What changed in one or two sentences, and a link to the place where you can try it.", "用一两句话说明改了什么，并链接到可以试用的位置。") },
-    { sel: '[data-page="changes"] .chc.lim', title: T("Still limited", "仍有局限"), body: T("What is not done yet. These are on a warm tint so they are easy to find.", "尚未完成的部分，用暖色底标出，便于查找。"), before: () => { A.pages.changes.area = ""; document.querySelector('#chArea button[data-r=""]').click(); } },
-  ];
+  S.tours.changes = () => [{ sel: '[data-pid="chk"]', title: ["Before and after", "前后对比"], body: ["The main numbers, counted from the data, and a switch to show one area at a time.", "主要数字，直接从数据统计；可以切换只看一个方面。"] },
+    { sel: ".chc", title: ["Each change", "每项改动"], body: ["What changed in one or two sentences, and a link to where you can try it.", "用一两句话说明改了什么，并链接到可以试用的位置。"] }];
 })();

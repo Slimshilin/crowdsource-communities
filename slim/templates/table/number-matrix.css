@@ -1,0 +1,107 @@
+/* Number matrix (number-matrix.js). Needs references/tokens.css. */
+.nm-host { min-width: 0; }
+/* the matrix block hugs its content; the side block takes the rest and drops below when there is no room */
+.nm-wrap { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: flex-start; min-width: 0; }
+.nm-block { position: relative; flex: 0 1 auto; max-width: 100%; min-width: 0; }
+.nm-side { flex: 1 1 240px; min-width: 220px; padding: 12px 14px; border-radius: 14px; background: var(--paper-2); line-height: 1.55; font-size: 13px; }
+/* nothing to put beside it: a small matrix sits centred in a wide block instead of pinned to the left */
+.nm-wrap.nm-place-center { justify-content: center; }
+/* the scroll area's height is set by number-matrix.js from the block; labels stay frozen while it scrolls */
+.nm-scroll { position: relative; max-width: 100%; overflow: auto; border-radius: var(--cell-field-r, 7px); }
+/* more rows or columns beyond the edge: a quiet fade ("fade"), a count chip ("chip"), or nothing; placed in a frame
+   that hugs the scroll area, so a resize moves them without any script */
+.nm-frame { position: relative; max-width: 100%; }
+.nm-fade { position: absolute; pointer-events: none; z-index: 4; opacity: 0; transition: opacity .2s; }
+.nm-fade.r { top: 0; right: 0; bottom: 0; width: 28px; border-radius: 0 var(--cell-field-r, 7px) var(--cell-field-r, 7px) 0; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ink) 7%, transparent)); }
+.nm-fade.b { left: 0; right: 0; bottom: 0; height: 24px; border-radius: 0 0 var(--cell-field-r, 7px) var(--cell-field-r, 7px); background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--ink) 6%, transparent)); }
+.nm-fade.on { opacity: 1; }
+.nm-more { position: absolute; z-index: 5; height: 22px; padding: 0 10px; border: 0; border-radius: 999px; background: linear-gradient(var(--accent-soft), var(--accent-soft)), var(--paper); color: var(--accent);   /* opaque: the tint sits on paper */
+  font: 600 11.5px var(--f-ui); font-variant-numeric: tabular-nums; white-space: nowrap; cursor: pointer; box-shadow: var(--shadow-1);
+  opacity: 0; transform: translateY(3px); pointer-events: none; transition: opacity .2s var(--ease), transform .25s var(--ease), background .2s; }
+.nm-more.on { opacity: 1; transform: none; pointer-events: auto; }
+.nm-more:hover { background: linear-gradient(var(--accent-soft), var(--accent-soft)), linear-gradient(var(--accent-soft), var(--accent-soft)), var(--paper); }
+.nm-more.b { left: 50%; bottom: 8px; translate: -50% 0; }
+.nm-more.r { right: 10px; top: 50%; translate: 0 -50%; }
+.nm { border-collapse: separate; border-spacing: 0; font-size: 12.5px; color: var(--ink); }
+.nm th, .nm td { padding: 0; }
+/* headers: one opaque band, sticky while the matrix scrolls inside its block */
+.nm thead th { top: 0; z-index: 2; background: var(--paper); }
+.nm th.nm-rh, .nm-corner { left: 0; z-index: 1; background: var(--paper); }
+/* frozen only in the direction the matrix scrolls (number-matrix.js sets sx / sy) */
+.nm-scroll.sy .nm thead th, .nm-scroll.sx .nm th.nm-rh, .nm-scroll.sx .nm-corner { position: sticky; }
+.nm-corner { z-index: 3; }
+.nm-ch { box-sizing: border-box; height: 32px; padding: 0 10px !important; font-weight: 600; color: var(--ink-2); font-size: 12px; text-align: center; white-space: nowrap; min-width: var(--nm-w); }
+.nm-rh { padding: 0 14px 0 4px !important; font-weight: 600; color: var(--ink-2); font-size: 12px; text-align: right; white-space: nowrap; }
+.nm-corner { padding: 0 14px 6px 4px !important; text-align: left; vertical-align: bottom; }
+.nm-corner span { display: block; font: 600 11px var(--f-ui); color: var(--ink-3); line-height: 1.5; white-space: nowrap; }
+.nm-ch .brand-ico, .nm-rh .brand-ico { vertical-align: -3px; margin-right: 4px; }
+/* labels: one line, cut at a limit (full label on hover) so a long or CJK label never widens its column much */
+.nm-lt { display: inline-block; max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: middle; }
+.nm-tight .nm-rh { white-space: normal; } .nm-tight .nm-rh .nm-lt { max-width: var(--nm-lmax, 220px); white-space: normal; overflow-wrap: break-word; line-height: 1.25; padding: 3px 0; }   /* a narrow block: row names wrap, the cells stay in view */
+/* column heads take two lines (a model name and its version) before any cut; the column may widen to 96 px */
+.nm-ch .nm-lt { max-width: max(calc(var(--nm-w) - 12px), 96px); white-space: normal; text-wrap: balance; line-height: 1.2; padding: 4px 0; overflow: visible; }
+.nm-ch .nm-l { display: block; white-space: nowrap; }   /* a head given as lines keeps each line whole */
+.nm-ch .nm-lt:has(.nm-l) { max-width: none; }
+/* a missing value: the soft sky tile with a white × (gaps: "x"), counted under the matrix */
+.nm-c.nm-x { --nm-fill: var(--na-bg); color: var(--na-x); font-weight: 600; cursor: default; }
+.nm-gaps { font-size: 12px; color: var(--ink-3); padding: 0 6px; }
+.nm-gaps:empty { display: none; }
+/* cells: sized from their text, never stretched */
+.nm-c, .nm-tot, .nm-nil { width: var(--nm-w); min-width: var(--nm-w); height: var(--nm-h); text-align: center; font: 650 var(--nm-f) var(--f-ui); font-variant-numeric: tabular-nums; }
+.nm-c { cursor: pointer; --nm-fill: var(--paper-2); --nm-bg: var(--nm-fill); transition: filter .2s var(--ease), background-color .25s var(--ease), color .25s var(--ease), box-shadow .2s var(--ease); }
+/* mosaic (the default): the cells sit side by side with 1 px paper seams, like a finely printed table; only the
+   field's outer corners round. Fills are opaque, and a dimmed cell mixes its fill into the paper instead of fading.
+   --nm-seam is the cell's own shadow (none here; the pillow's below), kept under the hover and selection rings */
+.nm.nm-mosaic { border-spacing: 1px; }
+.nm td.nm-c { background: var(--nm-bg); }
+.nm td.nm-c, .nm td.nm-tot, .nm td.nm-nil { --nm-seam: 0 0 transparent; box-shadow: var(--nm-seam); }
+.nm td.nm-nil { --nm-bg: var(--wash); }
+/* pillow (cell: "pillow"): small showcase grids; each cell a soft key with 4 px gaps, the house corner, a soft fall
+   of light from top to bottom, a matte rim and a small shadow of its own hue (never glassy) */
+.nm.nm-pillow { border-spacing: 4px; }
+.nm.nm-pillow td.nm-c, .nm.nm-pillow td.nm-tot, .nm.nm-pillow td.nm-nil { border-radius: var(--cell-r); }
+.nm.nm-pillow td.nm-c { background: linear-gradient(180deg, oklch(from var(--nm-bg) calc(l + .03) calc(c * .78) h), var(--nm-bg) 55%, oklch(from var(--nm-bg) calc(l - .025) calc(c * 1.12) h));
+  --nm-seam: 0 1px 1.5px rgb(29 58 80 / .07), 0 4px 8px -4px oklch(from var(--nm-bg) calc(l - .32) calc(c * 1.5) h / .4), inset 0 1px 0 rgb(255 255 255 / .38), inset 0 -1px 0 oklch(from var(--nm-bg) calc(l - .1) c h / .22); }
+:root[data-theme="dark"] .nm.nm-pillow td.nm-c { background: linear-gradient(180deg, oklch(from var(--nm-bg) calc(l + .05) c h), var(--nm-bg) 55%, oklch(from var(--nm-bg) calc(l - .03) c h));
+  --nm-seam: 0 2px 6px -2px rgb(0 0 0 / .5), inset 0 1px 0 rgb(255 255 255 / .07); }
+/* without SlimCells (templates/effects/effects.js) a hovered cell only brightens; with it one tile lifts and glides ([data-cells]) */
+.nm-scroll:not([data-cells]) .nm td.nm-c:hover { filter: saturate(1.3) brightness(1.03); box-shadow: inset 0 0 0 2px rgba(var(--hl-rgb, 64, 156, 245), .35), var(--nm-seam); }
+.nm td.nm-c.on { box-shadow: inset 0 0 0 3px rgba(var(--hl-rgb, 64, 156, 245), .55), var(--nm-seam); }
+.nm td.nm-c.dim { --nm-bg: color-mix(in srgb, var(--nm-fill) 18%, var(--paper)); color: color-mix(in srgb, currentColor 22%, var(--paper)); }
+/* while the block is resized the cells skip their hover transitions (measured: steadier frames) */
+.nm-sizing .nm-c { transition: none; }
+.nm-nil { background: var(--wash); }
+/* spacers that stand for the columns not drawn (a wide matrix draws only the columns in view) */
+.nm-pad { background: transparent; padding: 0; }
+/* a filled cell's number takes the ink of its ground (tokens.css .ink-of-fill): the fill's own hue, deep on light
+   fills, luminous on dark ones; never navy or grey on a tint */
+.nm td.nm-c.nm-f:not(.dim) { color: oklch(from var(--nm-bg) calc(.985 - (.985 - l * .34 * min(1, (l - .5) / .22)) * clamp(0, (l - .555) * 100000, 1)) calc(c * .3 + (c * .9 + .02) * clamp(0, (l - .555) * 100000, 1)) h); }
+/* totals: the same size as other cells, on a wash */
+.nm-tot { --nm-bg: var(--wash); background: var(--nm-bg); color: var(--ink-2); font-weight: 600; }
+.nm-all { color: var(--ink); }
+td.nm-tot:last-child, .nm-ch.nm-tot { min-width: var(--nm-tw, var(--nm-w)); }
+.nm-rh.nm-tot { min-width: var(--nm-w); }
+.nm-ch.nm-tot, .nm-rh.nm-tot { width: auto; height: auto; background: var(--paper); color: var(--ink-2); font: 600 12px var(--f-ui); }
+/* the mosaic's outer corners round by the shared cell corner (tokens.css --cell-field-r) */
+.nm-mosaic tbody tr:first-child td:first-of-type { border-top-left-radius: var(--cell-field-r, 7px); }
+.nm-mosaic tbody tr:first-child td:last-child { border-top-right-radius: var(--cell-field-r, 7px); }
+.nm-mosaic tbody tr:last-child td:first-of-type { border-bottom-left-radius: var(--cell-field-r, 7px); }
+.nm-mosaic tbody tr:last-child td:last-child { border-bottom-right-radius: var(--cell-field-r, 7px); }
+/* footer: legend (counts, pins) and download */
+/* the Order control above the matrix, at its right edge (charts and item views keep their order control there too) */
+.nm-bar { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+.nm-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 8px; }
+.nm-sp { flex: 1; }
+.nm-legend { display: flex; flex-wrap: wrap; gap: 2px 4px; font-size: var(--legend-fs, 12.5px); }
+.nm-le { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; padding: 3px 9px; border-radius: 999px; color: var(--ink-2); font: inherit; cursor: pointer; transition: background .2s var(--ease), opacity .2s; }
+.nm-le b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.nm-le:hover, .nm-le.on { background: var(--accent-soft); }
+.nm-legend.pinned .nm-le:not(.on) { opacity: .45; }
+.nm-sw:not(.sl-chip) { width: 13px; height: 13px; border-radius: 4px; flex: none; }
+/* the download button is the control kit's .btn.ibtn (templates/controls); :where() only applies without the kit */
+.nm-dl { width: 28px; height: 28px; }
+:where(.nm-dl) { border: 0; border-radius: 8px; background: var(--paper-2); color: var(--ink-2); display: grid; place-items: center; cursor: pointer; transition: background .2s, color .2s, transform .2s cubic-bezier(.34, 1.56, .64, 1); }
+:where(.nm-dl) svg { width: 14px; height: 14px; }
+:where(.nm-dl):hover { background: var(--accent-soft); color: var(--accent); transform: scale(1.08); }
+.nm-tip { position: fixed; z-index: 120; pointer-events: none; box-sizing: border-box; width: max-content; max-width: min(340px, calc(100vw - 24px)); padding: 7px 10px; border-radius: 10px; background: var(--paper); box-shadow: var(--shadow-2); font-size: 12.5px; line-height: 1.5; color: var(--ink); opacity: 0; transition: opacity .15s; }
+.nm-tip.on { opacity: 1; }

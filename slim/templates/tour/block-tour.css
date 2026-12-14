@@ -1,0 +1,26 @@
+/* Block walkthrough (block-tour.js): the guided tour's spotlight and card, lighter and smaller, for one block.
+   Load after tour.css. Uses the skill's tokens when present. */
+.tour-veil.bt { --veil: color-mix(in srgb, var(--ink, #1d3a50) 22%, transparent); }
+:root[data-theme="dark"] .tour-veil.bt { --veil: rgba(0, 0, 0, .42); }
+.tour-ring.bt { box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-fill, #8cbde8) 70%, transparent), 0 0 18px 2px color-mix(in srgb, var(--focus, #3a7fc1) 30%, transparent); }
+.tour-card.bt { width: 288px; padding: 12px 14px 11px; border-radius: var(--r-m, 14px); }
+.tour-card.bt h4 { font-size: 13.5px; margin-bottom: 4px; }
+.tour-card.bt p { font-size: 12.5px; line-height: 1.55; margin-bottom: 10px; }
+.tour-card.bt .tour-row { gap: 6px; }
+.tour-card.bt .tour-prog { font-size: 11.5px; gap: 5px; }
+.tour-card.bt .tour-btn { height: 26px; padding: 0 10px; font-size: 12px; }
+.tour-card.bt .tour-dots { gap: 2px; }
+.tour-card.bt .tour-dots i { width: 4px; height: 4px; }
+.tour-card.bt .tour-dots i.on { width: 10px; }
+.tour-card kbd { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: 5px; background: var(--paper-2, #f6f9fd);
+  box-shadow: inset 0 -1px 0 var(--line, #d4e2ef); font: 600 11px/18px var(--f-mono, ui-monospace, monospace); color: var(--ink, #1d3a50); text-align: center; }
+
+/* the quiet "?" BlockTour.attach() puts in a block's top-right corner */
+.bt-q { position: absolute; top: 6px; right: 6px; z-index: 3; width: 22px; height: 22px; border: 0; border-radius: 50%; padding: 0;
+  background: transparent; color: var(--ink-3, #6b92b8); font: 650 12px/22px var(--f-ui, system-ui); cursor: pointer; opacity: .7;
+  transition: opacity .2s, background .2s, color .2s, transform .18s cubic-bezier(.34, 1.56, .64, 1); }
+.bt-q:hover, .bt-q:focus-visible { opacity: 1; background: var(--accent-soft, #e3f0fb); color: var(--accent, #2f6fae); transform: scale(1.08); }
+
+/* while a block is being toured, its hover-only tools stay shown so the spotlight has something to point at */
+.bt-live .ch-dl, .bt-live .nm-dl, .bt-live .rz { opacity: 1 !important; visibility: visible !important; }
+@media (prefers-reduced-motion: reduce) { .bt-q { transition: none; } }

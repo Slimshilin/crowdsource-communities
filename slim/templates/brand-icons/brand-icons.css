@@ -1,0 +1,68 @@
+/* Brand icon prefix: sits on the text baseline, sized to the text, never framed. */
+.brand-ico { display: inline-flex; flex: none; vertical-align: -0.18em; line-height: 0; }
+.brand-ico svg { width: 100%; height: 100%; display: block; }
+/* A logo is drawn by its own fills, never outlined: a container's line-icon rule ("svg { fill: none; stroke: … }")
+   must not reach it, or every curve thickens and a mark without its own fill turns into a traced outline. */
+.brand-ico.brand-ico svg { fill: currentColor; stroke: none; stroke-width: 0; }
+/* monochrome marks follow the text colour; colour marks keep their own colours */
+.brand-ico:not(.mono) svg [fill="currentColor"], .brand-ico svg:not([fill]) { color: var(--ink, #1d3a50); }
+/* very dark monochrome logos get a light lift in dark mode so they stay visible */
+:root[data-theme="dark"] .brand-ico:not(.mono) { color: var(--ink, #e6f0f8); }
+.brand-label { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.brand-label b { font-weight: 650; }
+.brand-role { font-size: 11px; font-weight: 650; padding: 1px 7px; border-radius: 999px; background: var(--iris-soft, #eeebfb); color: var(--iris-deep, #5a49b5); }
+/* Badge ({badge: true}, and every glyph badge .ic-badge below): where a logo gets its own spot (table and list rows, legends, chips, cards, item headers,
+   detail heads, voice blocks). One house badge everywhere: a soft gradient tile of the logo's own colour, a rounded
+   square with continuous corners where supported, one low shadow in the same hue; no border, outline, ring, white
+   highlight or inner glow (the user: "too shiny", "too glassy"). The logo's size comes from brandIcon (--ib): whole
+   pixels with an even margin, scaled per logo for optical balance (OPT in brand-icons-alias.js) to about half the tile.
+   Badge sizes come from one scale, 16 · 20 · 24 · 32 · 40 px (BRAND.SIZES; brandIcon snaps to it).
+   Other treatments, for a whole page or block with data-badge on any ancestor, or per badge:
+     layered / disc      a matte round disc (data-badge="layered", or brandIcon(name, {badge: "disc"}))
+     glass               a frosted near-white disc (Design lab reference only)
+     flat                the plain 16% tint */
+/* Glyph badges (.ic-badge, Icons.badge in templates/icons/): roles, data and file types, people and empty states take
+   the same tile, with a house line glyph at about half the tile in a deep tint of the item's hue (--bi; --bi-d in dark). */
+.ic-badge { display: inline-flex; flex: none; line-height: 0; }
+:is(.brand-ico.badge, .ic-badge) { --bh: var(--brand, #6aa6e0); --bh2: var(--brand2, var(--bh)); align-items: center; justify-content: center; vertical-align: middle;
+  border-radius: 30%; corner-shape: squircle;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--bh) 30%, transparent), color-mix(in srgb, var(--bh2) 9%, transparent) 75%);
+  box-shadow: 0 3px 8px -3px color-mix(in srgb, var(--bh) 45%, transparent); }
+@supports (corner-shape: squircle) { :is(.brand-ico.badge, .ic-badge) { border-radius: 42%; } }
+.brand-ico.badge svg { width: var(--ib, 52%); height: var(--ib, 52%); shape-rendering: geometricPrecision; }
+/* in a badge, a one-colour mark takes a deep tint of the tile's hue, never the page ink, so it sits light in its tile */
+.brand-ico.badge:not(.mono) svg [fill="currentColor"], .brand-ico.badge svg:not([fill]) { color: color-mix(in srgb, var(--brand, #6aa6e0) 52%, var(--ink-2, #4b5d6e)); }
+:root[data-theme="dark"] .brand-ico.badge:not(.mono) svg [fill="currentColor"], :root[data-theme="dark"] .brand-ico.badge svg:not([fill]) { color: color-mix(in srgb, var(--brand, #6aa6e0) 45%, #fff); }
+.brand-ico.badge.mono svg { width: 100%; height: 100%; }
+.ic-badge > svg { flex: none; vertical-align: 0; color: var(--bi, var(--ink)); }
+:is(.brand-ico.badge, .ic-badge).sm { box-shadow: 0 1px 3px -1px color-mix(in srgb, var(--bh) 45%, transparent); }
+/* on navy a translucent warm hue turns brown, so dark mode lifts the colour toward white before the tint */
+:root[data-theme="dark"] :is(.brand-ico.badge, .ic-badge), [data-theme="dark"]:not(:root) .ic-badge {
+  --bh: color-mix(in srgb, var(--brand, #6aa6e0) 60%, #fff); --bh2: color-mix(in srgb, var(--brand2, var(--brand, #6aa6e0)) 60%, #fff);
+  background: linear-gradient(150deg, color-mix(in srgb, var(--bh) 36%, transparent), color-mix(in srgb, var(--bh2) 14%, transparent) 75%);
+  box-shadow: 0 3px 8px -3px rgba(6, 16, 28, .55); }
+:root[data-theme="dark"] .ic-badge > svg, [data-theme="dark"]:not(:root) .ic-badge > svg { color: var(--bi-d, var(--ink)); }
+:root[data-theme="dark"] [data-theme="light"] .ic-badge { --bh: var(--brand, #6aa6e0); --bh2: var(--brand2, var(--bh));
+  background: linear-gradient(150deg, color-mix(in srgb, var(--bh) 30%, transparent), color-mix(in srgb, var(--bh2) 9%, transparent) 75%);
+  box-shadow: 0 3px 8px -3px color-mix(in srgb, var(--bh) 45%, transparent); }
+:root[data-theme="dark"] [data-theme="light"] .ic-badge > svg { color: var(--bi, var(--ink)); }
+
+:is([data-badge="layered"], [data-badge="glass"]) .brand-ico.badge, .brand-ico.badge.disc { border-radius: 50%; }
+[data-badge="layered"] .brand-ico.badge, .brand-ico.badge.disc {
+  background: linear-gradient(172deg, color-mix(in srgb, var(--bh) 24%, transparent), color-mix(in srgb, var(--bh) 14%, transparent));
+  box-shadow: 0 2px 5px -2px color-mix(in srgb, var(--bh) 38%, transparent); }
+:root[data-theme="dark"] :is([data-badge="layered"] .brand-ico.badge, .brand-ico.badge.disc) {
+  background: linear-gradient(172deg, color-mix(in srgb, var(--bh) 30%, transparent), color-mix(in srgb, var(--bh) 20%, transparent)); }
+
+[data-badge="glass"] .brand-ico.badge {
+  background: radial-gradient(100% 70% at 50% 0%, rgba(255, 255, 255, .9), rgba(255, 255, 255, 0) 70%),
+              color-mix(in srgb, color-mix(in srgb, var(--bh) 12%, var(--paper, #fff)) 82%, transparent);
+  -webkit-backdrop-filter: blur(8px) saturate(1.5); backdrop-filter: blur(8px) saturate(1.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 4px 12px -4px color-mix(in srgb, var(--bh) 55%, transparent), 0 1px 2px color-mix(in srgb, var(--bh) 16%, transparent); }
+:root[data-theme="dark"] [data-badge="glass"] .brand-ico.badge {
+  background: radial-gradient(100% 70% at 50% 0%, rgba(255, 255, 255, .14), rgba(255, 255, 255, 0) 70%), color-mix(in srgb, var(--bh) 20%, color-mix(in srgb, var(--paper, #1a2f45) 70%, transparent));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 4px 12px -4px rgba(6, 16, 28, .6), 0 0 12px -4px color-mix(in srgb, var(--bh) 50%, transparent); }
+
+[data-badge="flat"] .brand-ico.badge { background: color-mix(in srgb, var(--brand, #6aa6e0) 16%, transparent); box-shadow: none; }
+:root[data-theme="dark"] [data-badge="flat"] .brand-ico.badge { background: color-mix(in srgb, color-mix(in srgb, var(--brand, #6aa6e0) 60%, #fff) 24%, transparent); }
+.brand-label:has(.badge) { gap: 8px; }

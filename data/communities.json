@@ -3943,7 +3943,7 @@
           "note": "Rolling; discuss parity plans with the team first.",
           "reward": "Credit; API costs covered",
           "reward_zh": "致谢；API 费用由团队承担",
-          "note_zh": "常年开放；请先与团队讨论对齐实验方案。"
+          "note_zh": "常年开放；请先与团队讨论等价性实验方案。"
         }
       ],
       "verify": "checked",
@@ -4068,7 +4068,7 @@
           "note": "Propose a public, still-challenging benchmark not yet in Harbor format, claim it on Discord (#adapter-spam), and build the adapter with parity experiments. PRs had to be ready by 1 Dec and pass the first (bot) review by 15 Dec; later PRs roll over to v3.0.",
           "reward": "Co-authorship for an adapted benchmark",
           "reward_zh": "完成一个 benchmark 的适配即可署名",
-          "note_zh": "提议一个公开、仍有难度、尚未转为 Harbor 格式的 benchmark，在 Discord（#adapter-spam）认领，并完成 adapter 和对齐实验。PR 需在 12 月 1 日前就绪、12 月 15 日前通过第一轮（机器人）审核；之后的 PR 顺延到 v3.0。"
+          "note_zh": "提议一个公开、仍有难度、尚未转为 Harbor 格式的 benchmark，在 Discord（#adapter-spam）认领，并完成 adapter 和等价性实验。PR 需在 12 月 1 日前就绪、12 月 15 日前通过第一轮（机器人）审核；之后的 PR 顺延到 v3.0。"
         }
       ],
       "verify": "checked",
@@ -4110,7 +4110,7 @@
       "contribute_zh": [
         "阅读 v2.0 贡献者征集和 adapter 教程。",
         "开始前在 Harbor Discord 的 #adapter-spam 频道提交提案，避免重复适配。",
-        "完成 adapter 和对齐实验，注册数据集并提交 PR；错过 v2.0 的 PR 会自动顺延到 v3.0。"
+        "完成 adapter 和等价性实验，注册数据集并提交 PR；错过 v2.0 的 PR 会自动顺延到 v3.0。"
       ]
     },
     {
