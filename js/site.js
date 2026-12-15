@@ -200,6 +200,53 @@
     startLink, similar, callHero, dossier, openCommunity, tabs: {}, tours: {} };
 
   /* ---------------- the shell ---------------- */
+  /* Two layouts on the same page starter. "rail" (default) follows the live demo: brand and search at the top of the
+     rail, the Guide and the switches at its foot, every section opening with its crumbs, title and lede. "top"
+     (?layout=top) is a public-site header with the sections in one bar. Blocks carry no resize or maximise
+     furniture: this is a site to read, not a board to arrange. */
+  const LAYOUT = new URLSearchParams(location.search).get("layout") === "top" ? "top" : "rail";
+  const LOGO = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="6" r="3.2" fill="var(--accent-pastel)"/><circle cx="5.5" cy="17" r="3.2" fill="var(--mint)"/><circle cx="18.5" cy="17" r="3.2" fill="var(--iris)"/><path d="M10.4 8.6 7 14.3M13.6 8.6 17 14.3M8.8 17h6.4" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>';
+  const HEADS = () => ({
+    saved: [["Start", "开始"], ["Saved", "收藏"], ["Communities you starred, kept in this browser. Share the list as a link or put its deadlines in your calendar.", "你收藏的社区，保存在本浏览器。可以分享为链接，或把截止日期加入日历。"]],
+    opps: [["Explore", "浏览"], ["Ways to take part right now", "现在就能参与的机会"], ["Every call, competition, hackathon, program and open project, one row each, grouped by when you can start. Pick one to read what it asks and what you get.", "所有征集、竞赛、黑客松、项目班和开放项目，每行一个，按什么时候可以开始分组。点击一行，查看要做什么、能得到什么。"]],
+    directory: [["Explore", "浏览"], ["Communities you can contribute to", "可以参与贡献的社区"], [`${Store.all.length} benchmarks, datasets, open-source projects and research groups that take outside contributors, each with what it asks for and what you get back.`, `${Store.all.length} 个接受外部贡献的 benchmark、数据集、开源项目和研究社区，每个都写明需要什么、你能得到什么。`]],
+    timeline: [["Explore", "浏览"], ["Timeline", "时间线"], ["What closes in the next 12 weeks, and how long each community has run.", "未来 12 周内截止的征集，以及每个社区运行了多久。"]],
+    table: [["Explore", "浏览"], ["Every community as a table", "全部社区（表格）"], ["Sort by any column (shift-click adds a second key), show or hide columns, download what you see. Click a row for its details.", "点击任意列排序（按住 Shift 可加第二排序键），显示或隐藏列，下载当前视图。点击行查看详情。"]],
+    match: [["For contributors", "贡献者"], ["Find communities that fit you", "找到适合你的社区"], ["Say what you can do and what you want back; every community gets a score you can read, and the ones that meet your wishes come first.", "说说你能做什么、希望得到什么；每个社区都会得到一个可解释的分数，满足你要求的排在最前。"]],
+    organizers: [["For organizers", "组织者"], [Page.param("fix") ? "Suggest a correction" : "List your community or call", Page.param("fix") ? "提交更正" : "提交你的社区或征集"], ["A maintainer checks every listing against its official page before it goes live. The fields are the ones the site filters and matches on.", "维护者会先对照官方页面核实，再上线。这些字段就是网站用于筛选和匹配的字段。"]],
+    about: [["About", "关于"], ["How this list is made", "这份列表如何整理"], ["Where entries come from, how much of the list is checked, and what each label means.", "条目从哪里来、核实了多少，以及各标签的含义。"]],
+    changes: [["About", "关于"], ["What changed", "更新内容"], ["Every change since 8 Dec 2026, newest first, each with a link to where you can try it.", "2026 年 12 月 8 日以来的全部改动，最新的在前，每项都链接到可以试用的位置。"]],
+  });
+  const pageHead = (tab) => { const h = HEADS()[tab]; if (!h) return "";
+    return `<header class="phead"><div class="crumbs">${esc(T(...h[0]))} › ${esc(T(...h[1]))}</div><h1>${esc(T(...h[1]))}</h1><p class="plede">${esc(T(...h[2]))}</p></header>`; };
+  const footer = () => `<footer class="sfoot"><div class="sf-about"><a class="brand" href="#home">${LOGO}<b>${esc(T("AI communities", "AI 社区"))}</b></a>
+      <p>${esc(T("A free, open list of ways to help build open AI: benchmarks, datasets, open-source projects, competitions, programs and research groups that take outside contributors.", "一份免费、开放的列表，收录参与开放 AI 的方式：接受外部贡献的 benchmark、数据集、开源项目、竞赛、项目班和研究社区。"))}</p></div>
+    <nav class="sf-links"><div><b>${esc(T("Take part", "参与"))}</b><a href="#opps">${esc(T("Opportunities", "参与机会"))}</a><a href="#directory">${esc(T("Communities", "社区"))}</a><a href="#match">${esc(T("Find a match", "匹配"))}</a><a href="#timeline">${esc(T("Timeline", "时间线"))}</a></div>
+      <div><b>${esc(T("More", "更多"))}</b><a href="#saved">${esc(T("Saved", "收藏"))}</a><a href="#table">${esc(T("Every community as a table", "全部社区（表格）"))}</a><a href="#organizers">${esc(T("List a community", "提交社区"))}</a></div>
+      <div><b>${esc(T("About", "关于"))}</b><a href="#about">${esc(T("How this list is made", "这份列表如何整理"))}</a><a href="#changes">${esc(T("What changed", "更新内容"))}</a><a href="https://github.com/Slimshilin/crowdsource-communities" target="_blank" rel="noopener">${esc(T("Source on GitHub", "GitHub 源码"))}</a></div></nav>
+    <p class="sf-note">${esc(T(`Entries checked up to ${fmtDate(Store.meta.updated)}. Dates and rewards change: open the call page before you plan around a deadline.`, `条目核实至 ${fmtDate(Store.meta.updated)}。日期和回报会变化：安排时间前请先打开征集页面确认。`))}</p></footer>`;
+
+  /* the rail's head (brand, search) and foot (Guide, language, theme, colour) as in the live demo; the page starter
+     redraws the rail when a count or the language changes, so they are put back whenever they go missing */
+  let FOOT = null;   // kept by reference: a rail redraw detaches it, and chrome() puts it back
+  function chrome() {
+    const foot = FOOT || (FOOT = document.getElementById("chrome-foot"));
+    $$(".js-q").forEach((b) => (b.innerHTML = `${ico("search", 15)}<span>${esc(T("Search", "搜索"))}</span><kbd>/</kbd>`));
+    $$(".js-brand").forEach((a) => (a.innerHTML = `${LOGO}<b>${esc(T("AI communities", "AI 社区"))}</b>`));
+    $(".js-lang", foot).textContent = lang() === "zh" ? "EN" : "中文";
+    $(".js-theme", foot).textContent = Page.theme() === "dark" ? T("Light", "浅色") : T("Dark", "深色");
+    if (LAYOUT === "rail") {
+      const rail = $(".pg-rail"); if (!rail) return;
+      if (!$(".rail-top", rail)) rail.insertAdjacentHTML("afterbegin", `<div class="rail-top"><a class="brand js-brand" href="#home"></a><button class="rail-q js-q" type="button"></button></div>`);
+      if (foot.parentElement !== rail) rail.appendChild(foot);
+      $$(".js-q", rail).forEach((b) => (b.innerHTML = `${ico("search", 15)}<span>${esc(T("Search", "搜索"))}</span><kbd>/</kbd>`));
+      $$(".js-brand", rail).forEach((a) => (a.innerHTML = `${LOGO}<b>${esc(T("AI communities", "AI 社区"))}</b>`));
+    } else {
+      const bar = $(".pg-tabs"), nav = $("#tbnav");
+      if (bar && bar.parentElement !== nav) nav.appendChild(bar);
+      if (foot.parentElement !== $("#tbtools")) $("#tbtools").appendChild(foot);
+    }
+  }
   const ITEMS = () => [
     { key: "home", label: ["Home", "首页"], group: ["Start", "开始"] },
     { key: "saved", label: ["Saved", "收藏"], group: ["Start", "开始"], n: saved.get().size || null },
@@ -212,17 +259,12 @@
     { key: "about", label: ["Sources and terms", "来源与术语"], group: ["About", "关于"] },
     { key: "changes", label: ["What changed", "更新内容"], group: ["About", "关于"] },
   ];
-  function header() {
-    $("#title").textContent = T("AI communities you can contribute to", "可以参与贡献的 AI 社区");
-    $("#facts").innerHTML = T(`<b>${Store.all.length}</b> communities · <b>${openCount()}</b> ways to take part today · entries checked to ${esc(fmtDate(Store.meta.updated))}`,
-      `<b>${Store.all.length}</b> 个社区 · 今天有 <b>${openCount()}</b> 种参与方式 · 条目核实至 ${esc(fmtDate(Store.meta.updated))}`);
-    $("#qs").innerHTML = `${ico("search", 15)}<span>${esc(T("Search", "搜索"))}</span><kbd>/</kbd>`;
-    $("#qs").setAttribute("aria-label", T("Quick search", "快速搜索"));
-  }
   function render(tab, el) {
-    header();
+    chrome();
+    el.insertAdjacentHTML("beforeend", pageHead(tab));
     const f = S.tabs[tab] || S.tabs.home;
     f(el);
+    el.insertAdjacentHTML("beforeend", footer());
     const c = Page.param("c");
     if (c && (!open || open.id !== c)) setTimeout(() => openCommunity(c), 0);
   }
@@ -234,9 +276,18 @@
     { const h = oldLink(); if (h) history.replaceState(null, "", h); }
     try { await Store.load(); } catch (err) { $("#tabs").innerHTML = `<div class="pg-panel"><p style="padding:24px">${esc(err.message)}</p></div>`; return; }
     Search.build(Store.all, (g, k) => Store.label(g, k));
-    Page.init({ key: "aic", switches: "#switches", tabs: { host: "#tabs", items: ITEMS(), render }, tour: { steps: (tab) => (S.tours[tab] ? S.tours[tab]() : null) } });
-    Page.onLang(() => { header(); if (open) openCommunity(open.id, open.focus); });
-    $("#qs").onclick = () => window.Palette && Palette.open();
+    document.body.classList.add("site-" + LAYOUT);
+    if (LAYOUT === "top") $("#topbar").hidden = false;
+    Page.init({ key: "aic", switches: "#switches", furniture: false, tabs: { host: "#tabs", items: ITEMS(), render, rail: LAYOUT === "rail" }, tour: { steps: (tab) => (S.tours[tab] ? S.tours[tab]() : null) } });
+    chrome();
+    new MutationObserver(() => { const r = $(".pg-rail"); if (LAYOUT === "rail" && r && (!$(".rail-top", r) || !r.contains(FOOT))) chrome(); }).observe($("#tabs"), { childList: true, subtree: true });
+    Page.onLang(() => { chrome(); if (open) openCommunity(open.id, open.focus); });
+    Page.onTheme(() => chrome());
+    document.addEventListener("click", (e) => {
+      if (e.target.closest(".js-q")) window.Palette && Palette.open();
+      if (e.target.closest(".js-lang")) Page.setLang(lang() === "zh" ? "en" : "zh");
+      if (e.target.closest(".js-theme")) Page.setTheme(Page.theme() === "dark" ? "light" : "dark");
+    });
     document.addEventListener("keydown", (e) => {
       if (e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return;
       if (e.key === "/" || (e.key === "k" && (e.metaKey || e.ctrlKey))) { e.preventDefault(); window.Palette && Palette.open(); }

@@ -45,12 +45,13 @@
 </head>
 <body class="pg">
 <div class="pg-page">
-  <header class="pg-head">
-    <div><h1 id="title"></h1><div class="pg-facts" id="facts"></div></div>
-    <div class="pg-tools"><button class="btn quiet qs" id="qs" type="button"></button><div id="switches"></div></div>
-  </header>
+  <!-- the top layout's header (?layout=top); the rail layout keeps brand and search at the top of the rail -->
+  <header class="topbar" id="topbar" hidden><a class="brand js-brand" href="#home"></a><nav class="tb-nav" id="tbnav" aria-label="Sections"></nav>
+    <button class="rail-q js-q" type="button"></button><div class="tb-tools" id="tbtools"></div></header>
   <main id="tabs"></main>
 </div>
+<!-- Guide and the switches: the rail's foot (bottom left, as in the live demo) or the top bar's right end -->
+<div class="chrome-foot" id="chrome-foot"><div id="switches"></div><div class="cf-pills"><button class="pill js-lang" type="button"></button><button class="pill js-theme" type="button"></button></div></div>
 <script src="slim/templates/icons/icon-data.js"></script>
 <script src="slim/templates/icons/icons.js"></script>
 <script src="slim/templates/controls/controls.js"></script>

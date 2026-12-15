@@ -1,5 +1,15 @@
 # Changes
 
+## 15 Dec 2026, a website rather than a dashboard (live demo layout)
+
+- **Rail as in the design's live demo**: brand and quick search at the top of the rail; Guide, theme colour, 中文 and Dark at its foot (bottom left), not in a header. The rail runs the full window height on wide screens; on phones it folds into brand and search, the sections as one wrapped row, then the switches.
+- **Second layout to compare**: `?layout=top` puts the brand, the main sections, search and switches in one bar across the top, like a public site header. Saved, Table, About and What changed stay in the footer and quick search.
+- **Page heads**: every section opens with where you are (Explore › …), a large title in plain words ("Ways to take part right now", "Every community as a table") and one sentence on what it is for.
+- **Home as a front page**: a large headline and search with suggestions, one call worth a look, the open counts, where to start for who you are, the next deadlines as cards, how it works in three steps, a note to organizers, collections.
+- **Site footer** on every section: what the list is, links to every section, the date entries were last checked.
+- **Panels stay still**: the design's panel resize and maximise are off (`furniture: false`); readers get a page, not a board to rearrange.
+- **Checks**: the gate passes 8 of 8 in both layouts, light/English and dark/中文, 1440 × 900 and 390 × 844.
+
 ## 15 Dec 2026, the latest Slim Web Design (page starter, version 2026-12-14 20:50)
 
 - **One page shape**: the site runs on the design's page starter (`templates/page/`): a rail of ten sections with counts, one header with the theme colour, Light / Dark and English / 中文 switches and the Guide, and every block a panel that resizes and maximises, with layouts remembered per section. The templates are copied into `slim/` by the skill's `copy_deps.py` and never edited; the old `vendor/` copies, the hand-made shell and its 1,500-line stylesheet are gone (`css/site.css` keeps only the site's own pieces, by token name).

@@ -17,9 +17,9 @@
   /* go: a hash to open; act: a named action instead of a link */
   function items(S) {
     return [
-      { a: "swd", t: ["One page shape for the whole site", "全站一种页面结构"], go: "#home",
-        d: ["The site now runs on the design's page starter: a rail of sections with counts, one header with the theme, colour and language switches and the Guide, and every block a panel you can resize or maximise. Layouts you change are remembered per section.",
-            "网站改用设计语言的页面骨架：带数量的分区导航、包含主题、配色、语言切换和导览的统一页头，每个区块都是可调整大小或放大的面板。你调整的布局按分区记住。"] },
+      { a: "swd", t: ["A website, laid out like the design's live demo", "按设计语言的在线示例改成网站布局"], go: "#home",
+        d: ["The rail now carries the brand and search at the top and the Guide, colour, language and theme switches at its foot. Every section opens with a title and one sentence on what it is for, and ends with a site footer. Home is a front page: a headline and search, one call worth a look, where to start, the next deadlines and how it works. Blocks no longer resize or maximise. Add ?layout=top to the address to see the same site under one top bar.",
+            "左侧导航顶部是站名和搜索，底部是导览、配色、语言和主题切换。每个分区开头有标题和一句说明，结尾有网站页脚。首页改为门户：大标题和搜索、一条值得一看的征集、从哪里开始、最近的截止日期和使用方法。区块不再可调整大小或放大。在地址后加 ?layout=top 可看到顶部导航栏版本。"] },
       { a: "swd", t: ["Communities: overview, answer, list", "社区页：总览、简要、列表"], go: "#directory", sel: '[data-pid="brief"]',
         d: ["One square per community with the selected one answered beside it, opening on the most useful entry; below, every community as cards or a list (one component, two views) with search and counted filters.",
             "每个社区一个方块，选中的社区在旁边给出简要信息，打开时已选好最值得看的条目；下方以卡片或列表显示全部社区（同一组件的两种视图），带搜索和计数筛选。"] },
@@ -143,7 +143,7 @@
       between: all.filter((c) => c.status === "between").length, today: all.filter((c) => c.checked === "2026-12-08").length,
       checked: all.filter((c) => c.verify === "checked").length, unclear: all.filter((c) => c.status === "check").length, unconf: Store.opps.filter((o) => o.state === "check").length };
     const L = items(ST), cnt = (k) => L.filter((x) => x.a === k).length, board = Page.board(el);
-    const p0 = Page.panel(board, 12, T("Before and after", "前后对比"), { id: "chk", lede: T("Everything changed since 8 Dec 2026, newest first; each change links to where you can try it. The 6 Dec round is in CHANGELOG.md.", "2026 年 12 月 8 日以来的全部改动，最新的在前；每项都链接到可以试用的位置。12 月 6 日那一轮见 CHANGELOG.md。") });
+    const p0 = Page.panel(board, 12, T("Before and after", "前后对比"), { id: "chk", lede: T("The 6 Dec round is in CHANGELOG.md.", "12 月 6 日那一轮见 CHANGELOG.md。") });
     const kp = [{ label: ["Ways to take part", "参与方式"], value: Object.keys(Store.vocab.format).length, kind: "count", prev: { value: 9, label: ["kinds, 6 Dec", "种类型，12 月 6 日"] }, href: "about" },
       { label: ["Communities", "社区"], value: n, kind: "count", prev: { value: 237, label: ["6 Dec", "12 月 6 日"] }, href: "directory" },
       { label: ["Calls", "征集"], value: ST.calls, kind: "count", prev: { value: 74, label: ["6 Dec", "12 月 6 日"] }, href: "opps" },

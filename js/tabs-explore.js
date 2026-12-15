@@ -12,63 +12,25 @@
   /* ================= Home ================= */
   const home = { spot: 0 };
   S.tabs.home = (el) => {
-    const board = Page.board(el), O = Store.opps, openC = O.filter(live).filter((o) => !isCo(o));
+    const O = Store.opps, openC = O.filter(live).filter((o) => !isCo(o));
     const soonL = O.filter((o) => o.state === "open" && o.closes && dayDiff(o.closes) <= 14 && !isCo(o)).sort(byDue);
+    const nextL = O.filter((o) => o.state === "open" && o.closes && !isCo(o)).sort(byDue);
     const has = (o, ks) => o.c.credit.some((k) => ks.includes(k)), n = (f) => openC.filter(f).length;
-    const p1 = Page.panel(board, 8, T("Find a way to help build open AI", "找到参与开放 AI 的方式"), { id: "find",
-      lede: T("Benchmarks that want your hardest questions, open-source projects that take pull requests, competitions, fellowships and grants. Each one says what you do, what you get and when it closes.",
-        "需要你出难题的 benchmark、接受 pull request 的开源项目、竞赛、fellowship 和资助。每一项都写明你要做什么、能得到什么、何时截止。") });
     const SUGG = ["Last Exam", "hackathon", "co-author", "paid", "RL environments", "SGLang", "中文"];
-    p1.innerHTML = `<form class="bigsearch" id="hsearch" role="search">${ico("search", 18)}<input id="hq" type="search" autocomplete="off" placeholder="${esc(T("Try “last exam” or “paid”", "试试 last exam 或 带薪"))}" aria-label="${esc(T("Search", "搜索"))}">
-        <button class="btn primary" type="submit">${T("Search", "搜索")}</button></form>
-      <div class="sugg">${SUGG.map((s) => `<button type="button" class="chip" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div><div id="hkpi"></div>`;
-    const kp = [
-      { label: ["Open today", "今天开放"], value: openC.length, kind: "count", href: `opps?${OPEN_Q}`, note: ["calls and open projects", "征集和开放项目"] },
-      { label: ["Close within 14 days", "14 天内截止"], value: soonL.length, kind: "count", href: "opps?w=soon&h=community", note: ["dated calls", "限期征集"] },
-      { label: ["Give co-authorship", "给论文署名"], value: n((o) => has(o, ["coauthor"])), kind: "count", href: `opps?cr=coauthor&${OPEN_Q}`, note: ["open today", "今天开放"] },
-      { label: ["Pay or give prizes", "有报酬或奖金"], value: n((o) => has(o, ["paid", "prize"])), kind: "count", href: `opps?cr=paid,prize&${OPEN_Q}`, note: ["open today", "今天开放"] }];
-    KPI.strip($("#hkpi", p1), { items: kp, quiet: true, t: Page.t }); linkKpis($("#hkpi", p1), kp);
-    const q = (s) => go("opps", "q=" + encodeURIComponent(s));
-    $("#hsearch", p1).onsubmit = (e) => { e.preventDefault(); const v = $("#hq", p1).value.trim(); v ? q(v) : go("opps"); };
-    $$(".sugg .chip", p1).forEach((b) => (b.onclick = () => q(b.dataset.s)));
-
     /* one call worth a look: dated, open, with a stated reward that pays, prizes or gives co-authorship */
     const seen = new Set();
     home.spots = O.filter((o) => o.state === "open" && o.k && o.k.reward && !isCo(o) && has(o, ["paid", "prize", "coauthor"]) && dayDiff(o.closes) <= 60)
       .sort(byDue).filter((o) => !seen.has(o.c.id) && seen.add(o.c.id)).slice(0, 8);
     if (home.spot >= home.spots.length) home.spot = 0;
-    const p2 = Page.panel(board, 4, T("Worth a look", "值得一看"), { id: "spot", n: home.spots.length });
-    const drawSpot = () => { const o = home.spots[home.spot];
-      if (!o) { p2.innerHTML = `<p class="muted">${T("No dated call with a stated reward is open right now.", "目前没有写明回报的限期征集。")}</p>`; return; }
-      const d = dayDiff(o.closes);
-      p2.innerHTML = `<div class="spot"><div class="sph">${formatTag(o.format, true)}<span class="sp-n tnum">${home.spot + 1} / ${home.spots.length}</span>
-          <button class="btn ibtn quiet" data-mv="-1" aria-label="${esc(T("Previous", "上一个"))}">${ico("chevl", 14)}</button><button class="btn ibtn quiet" data-mv="1" aria-label="${esc(T("Next", "下一个"))}">${ico("chev", 14)}</button></div>
-        <div class="sptop"><div><h3>${esc(o.k.title)}</h3><div class="muted">${esc(o.c.name)}</div></div>
-          <div class="cd ${d <= 7 ? "hot" : ""}"><b class="tnum">${d <= 0 ? T("Today", "今天") : d}</b>${d > 0 ? `<small>${T(d === 1 ? "day left" : "days left", "天")}</small>` : ""}</div></div>
-        <div class="sprw">${esc(rw(o.k))}</div><p class="spn">${esc(S.nt(o.k))}</p>
-        <div class="btns"><a class="btn primary" href="#opps?o=${encodeURIComponent(o.id)}">${T("Details", "详情")}</a><a class="btn" href="${esc(o.k.url)}" target="_blank" rel="noopener">${T("Open the call page", "打开征集页面")} ${ico("ext", 13)}</a></div></div>`;
-      $$("[data-mv]", p2).forEach((b) => (b.onclick = () => { home.spot = (home.spot + +b.dataset.mv + home.spots.length) % home.spots.length; drawSpot(); })); };
-    drawSpot();
-
     const sv = (d) => `<svg viewBox="0 0 16 16" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
     const PI = { sprout: sv('<path d="M8 14V8M8 8C8 5 6 3.5 3 3.5 3 6.5 5 8 8 8zM8 9.5c0-2.5 1.6-4 4.5-4 0 2.8-1.7 4-4.5 4z"/>'), cap: sv('<path d="M1.5 6 8 3l6.5 3L8 9zM4 7.3v3.4c1 1 2.4 1.5 4 1.5s3-.5 4-1.5V7.3M14.5 6v4"/>'),
       code: sv('<path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5M9 3 7 13"/>'), flask: sv('<path d="M6 2h4M6.7 2v4L3 12.6a1 1 0 0 0 .9 1.4h8.2a1 1 0 0 0 .9-1.4L9.3 6V2M4.6 10h6.8"/>') };
+    const cnt = (k, f) => T(`${n(f)} open now`, `${n(f)} 个正在开放`);
     const PATHS = [
-      { k: "new", ico: PI.sprout, t: T("Student or new to AI", "学生或 AI 新手"), b: T("Crowd tasks, first issues, courses, hackathons and mentored programs.", "轻量众包、入门 issue、课程、黑客松和有导师的项目。"), href: `opps?lv=beginner&${OPEN_Q}`, c: T(`${n((o) => o.c.level === "beginner")} open now`, `${n((o) => o.c.level === "beginner")} 个正在开放`) },
-      { k: "expert", ico: PI.cap, t: T("Domain expert", "领域专家"), b: T("Hard tasks for “Last Exam” benchmarks and paid expert work.", "为 “Last Exam” 类 benchmark 出难题，或接有偿专家任务。"), href: `opps?f=task_call,bounty&lv=expert&${OPEN_Q}`, c: T(`${n((o) => ["task_call", "bounty"].includes(o.format) && o.c.level === "expert")} open now`, `${n((o) => ["task_call", "bounty"].includes(o.format) && o.c.level === "expert")} 个正在开放`) },
-      { k: "eng", ico: PI.code, t: T("I write code", "我写代码"), b: T("Open-source engines and tools, competitions and hackathons.", "开源引擎和工具、竞赛和黑客松。"), href: `opps?f=open_source,competition,hackathon&${OPEN_Q}`, c: T(`${n((o) => ["open_source", "competition", "hackathon"].includes(o.format))} open now`, `${n((o) => ["open_source", "competition", "hackathon"].includes(o.format))} 个正在开放`) },
-      { k: "res", ico: PI.flask, t: T("Research experience", "积累研究经验"), b: T("Fellowships, cohort programs and open research groups.", "Fellowship、项目班和开放研究社区。"), href: `opps?f=program,research_group&${OPEN_Q}`, c: T(`${n((o) => ["program", "research_group"].includes(o.format))} open now`, `${n((o) => ["program", "research_group"].includes(o.format))} 个正在开放`) },
-      { k: "match", ico: ico("match", 18), t: T("Rank them for me", "帮我排序"), b: T("Describe your skills and time; every community gets a score you can read.", "描述你的技能和时间，每个社区都会得到一个可解释的分数。"), href: "match", c: T("Find a match", "去匹配") },
-      { k: "org", ico: ico("plus", 18), t: T("I run a community", "我在组织社区"), b: T("List your benchmark, competition or program so contributors can find it.", "提交你的 benchmark、竞赛或项目，让贡献者找到你。"), href: "organizers", c: T("List a community", "提交社区") }];
-    const p3 = Page.panel(board, 12, T("Start from who you are", "从你的身份出发"), { id: "paths" });
-    p3.innerHTML = `<div class="paths">${PATHS.map((p) => `<a class="path pi-${p.k}" href="#${encodeURI(p.href)}"><span class="pi">${p.ico}</span><span class="ptx"><b>${p.t}</b><span>${p.b}</span></span><span class="pc">${p.c} →</span></a>`).join("")}</div>`;
-
-    const p4 = Page.panel(board, 7, T("Closing soon", "即将截止"), { id: "soon", n: soonL.length });
-    p4.innerHTML = soonL.length ? `<div class="rows">${soonL.slice(0, 8).map((o) => { const d = dayDiff(o.closes);
-      return `<a class="srow" href="#opps?o=${encodeURIComponent(o.id)}"><span class="oi"${termTip("format", o.format)}>${ico("f_" + o.format, 15)}</span><span class="sn"><b>${esc(o.k.title)}</b><small>${esc(o.c.name)}${o.k.reward ? ` · ${esc(rw(o.k))}` : ""}</small></span><span class="sd ${d <= 7 ? "hot" : ""}"><b class="tnum">${d <= 0 ? T("today", "今天") : d}</b><small>${d > 0 ? T(d === 1 ? "day" : "days", "天") + " · " : ""}${esc(shortDate(o.closes))}</small></span></a>`; }).join("")}</div>
-      <div class="more"><a href="#opps?w=soon&h=community">${T("All of them on Opportunities", "在参与机会页查看全部")} →</a> · <a href="#timeline">${T("The next 12 weeks on the Timeline", "时间线上的未来 12 周")} →</a></div>`
-      : `<p class="muted">${T("Nothing closes in the next 14 days.", "未来 14 天没有截止的征集。")}</p>`;
-
+      { k: "new", ico: PI.sprout, t: T("Student or new to AI", "学生或 AI 新手"), b: T("Crowd tasks, first issues, courses, hackathons and mentored programs.", "轻量众包、入门 issue、课程、黑客松和有导师的项目。"), href: `opps?lv=beginner&${OPEN_Q}`, c: cnt("new", (o) => o.c.level === "beginner") },
+      { k: "expert", ico: PI.cap, t: T("Domain expert", "领域专家"), b: T("Hard tasks for “Last Exam” benchmarks and paid expert work.", "为 “Last Exam” 类 benchmark 出难题，或接有偿专家任务。"), href: `opps?f=task_call,bounty&lv=expert&${OPEN_Q}`, c: cnt("expert", (o) => ["task_call", "bounty"].includes(o.format) && o.c.level === "expert") },
+      { k: "eng", ico: PI.code, t: T("I write code", "我写代码"), b: T("Open-source engines and tools, competitions and hackathons.", "开源引擎和工具、竞赛和黑客松。"), href: `opps?f=open_source,competition,hackathon&${OPEN_Q}`, c: cnt("eng", (o) => ["open_source", "competition", "hackathon"].includes(o.format)) },
+      { k: "res", ico: PI.flask, t: T("Research experience", "积累研究经验"), b: T("Fellowships, cohort programs and open research groups.", "Fellowship、项目班和开放研究社区。"), href: `opps?f=program,research_group&${OPEN_Q}`, c: cnt("res", (o) => ["program", "research_group"].includes(o.format)) }];
     const qn = (s) => Search.query(s).results.length, all = Store.all;
     const COLL = [
       { href: `opps?q=${encodeURIComponent('"last exam"')}`, n: qn('"last exam"'), t: T("The “Last Exam” family", "“Last Exam” 系列") },
@@ -79,16 +41,66 @@
       { href: "opps?f=program&dm=Safety", n: all.filter((c) => c.formats.includes("program") && c.domains.includes("Safety")).length, t: T("AI safety programs", "AI 安全项目") },
       { href: "opps?rg=China", n: all.filter((c) => (c.regions || []).includes("China")).length, t: T("Communities in China", "国内社区") },
       { href: "opps?dm=Science", n: all.filter((c) => c.domains.includes("Science")).length, t: T("Science and medicine", "科学与医学") }];
-    const p5 = Page.panel(board, 5, T("Collections", "专题"), { id: "colls" });
-    p5.innerHTML = `<div class="colls">${COLL.filter((k) => k.n).map((k) => `<a class="coll" href="#${k.href}"><b>${k.t}</b><span>${T(`${k.n} communities`, `${k.n} 个社区`)} →</span></a>`).join("")}</div>
-      <p class="muted foot">${T(`${Store.opps.filter((o) => isCo(o) && (o.state === "open" || o.state === "upcoming")).length} company hackathons are listed apart, at the end of Opportunities.`, `${Store.opps.filter((o) => isCo(o) && (o.state === "open" || o.state === "upcoming")).length} 个公司黑客松单独列在参与机会页末尾。`)} <a href="#opps?h=company">${T("See them", "查看")} →</a></p>`;
+    const card = (o) => { const d = dayDiff(o.closes);
+      return `<a class="ccall" href="#opps?o=${encodeURIComponent(o.id)}"><div class="cc-top">${formatTag(o.format)}<span class="cd sm ${d <= 7 ? "hot" : ""}"><b class="tnum">${d <= 0 ? T("Today", "今天") : d}</b>${d > 0 ? `<small>${T(d === 1 ? "day" : "days", "天")}</small>` : ""}</span></div>
+        <b class="cc-t">${esc(o.k.title)}</b><span class="cc-w">${esc(o.c.name)}</span>${o.k.reward ? `<span class="cc-r">${esc(rw(o.k))}</span>` : ""}<span class="cc-d">${T("Closes", "截止")} ${esc(shortDate(o.closes))}</span></a>`; };
+    const show = soonL.length >= 4 ? soonL : nextL;
+
+    el.insertAdjacentHTML("beforeend", `<section class="hero">
+        <div class="hero-l"><div class="eyebrow"><i class="dot"></i>${T(`${openC.length} ways to take part today · checked to ${esc(S.fmtDate(Store.meta.updated))}`, `今天有 ${openC.length} 种参与方式 · 核实至 ${esc(S.fmtDate(Store.meta.updated))}`)}</div>
+          <h1>${T("Help build <em>open AI</em>", "参与建设<em>开放 AI</em>")}</h1>
+          <p class="lede">${T("Benchmarks that want your hardest questions, open-source projects that take pull requests, competitions, fellowships and grants. Each one says what you do, what you get and when it closes.",
+            "需要你出难题的 benchmark、接受 pull request 的开源项目、竞赛、fellowship 和资助。每一项都写明你要做什么、能得到什么、何时截止。")}</p>
+          <form class="bigsearch" id="hsearch" role="search">${ico("search", 18)}<input id="hq" type="search" autocomplete="off" placeholder="${esc(T("Try “last exam” or “paid”", "试试 last exam 或 带薪"))}" aria-label="${esc(T("Search", "搜索"))}">
+            <button class="btn primary" type="submit">${T("Search", "搜索")}</button></form>
+          <div class="sugg">${SUGG.map((s) => `<button type="button" class="chip" data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+          <div class="hero-acts"><a class="btn primary lg" href="#opps">${T("Browse opportunities", "浏览参与机会")}</a><a class="btn lg" href="#match">${ico("match", 15)} ${T("Find a match for me", "帮我匹配")}</a></div></div>
+        <div class="hero-r"><div class="hero-card" id="spot"></div></div></section>
+      <section class="hsec"><div id="hkpi"></div></section>
+      <section class="hsec" id="paths"><div class="hs-h"><h2>${T("Start from who you are", "从你的身份出发")}</h2><a href="#about">${T("How the eleven formats differ", "十一种参与方式的区别")} →</a></div>
+        <div class="paths">${PATHS.map((p) => `<a class="path pi-${p.k}" href="#${encodeURI(p.href)}"><span class="pi">${p.ico}</span><span class="ptx"><b>${p.t}</b><span>${p.b}</span></span><span class="pc">${p.c} →</span></a>`).join("")}</div></section>
+      <section class="hsec" id="soon"><div class="hs-h"><h2>${soonL.length >= 4 ? T("Closing in the next two weeks", "未来两周截止") : T("Next deadlines", "最近的截止日期")}<span class="n">${show.length}</span></h2><a href="#timeline">${T("The next 12 weeks", "未来 12 周")} →</a></div>
+        <div class="ccalls">${show.slice(0, 8).map(card).join("")}</div></section>
+      <section class="hsec" id="how"><div class="hs-h"><h2>${T("How it works", "怎么参与")}</h2></div>
+        <div class="steps3"><div class="st3"><i>1</i><b>${T("Find", "找到")}</b><span>${T("Search, or browse by how you want to take part. Every filter says how many it leaves; Find a match ranks them for your skills.", "搜索，或按参与方式浏览。每个筛选都显示剩下多少；“匹配”会按你的技能排序。")}</span></div>
+          <div class="st3"><i>2</i><b>${T("Check", "核对")}</b><span>${T("Every entry says what you do, what you get, and when and how it was checked. Open the call page before you plan around a date.", "每个条目都写明你要做什么、能得到什么，以及何时、如何核实。安排时间前请先打开征集页面。")}</span></div>
+          <div class="st3"><i>3</i><b>${T("Take part", "参与")}</b><span>${T("Follow the steps in the entry. Star it to keep it, or add its deadline to your calendar.", "按条目里的步骤参与。点星标收藏，或把截止日期加入日历。")}</span></div></div></section>
+      <section class="hsec cta"><div><h2>${T("Run a benchmark, dataset or program that takes outside contributors?", "你在组织接受外部贡献的 benchmark、数据集或项目吗？")}</h2>
+          <p>${T("List it with what contributors do, what they get and when it closes. A maintainer checks it against your official page.", "写明贡献者做什么、得到什么、何时截止，提交即可。维护者会对照官方页面核实。")}</p></div>
+        <div class="btns"><a class="btn primary lg" href="#organizers">${T("List your community", "提交你的社区")}</a><a class="btn lg" href="#about">${T("How entries are checked", "条目如何核实")}</a></div></section>
+      <section class="hsec" id="colls"><div class="hs-h"><h2>${T("Collections", "专题")}</h2><a href="#opps?h=company">${T(`Company hackathons (${O.filter((o) => isCo(o) && (o.state === "open" || o.state === "upcoming")).length})`, `公司黑客松（${O.filter((o) => isCo(o) && (o.state === "open" || o.state === "upcoming")).length}）`)} →</a></div>
+        <div class="colls">${COLL.filter((k) => k.n).map((k) => `<a class="coll" href="#${k.href}"><b>${k.t}</b><span>${T(`${k.n} communities`, `${k.n} 个社区`)} →</span></a>`).join("")}</div></section>`);
+
+    const kp = [
+      { label: ["Open today", "今天开放"], value: openC.length, kind: "count", href: `opps?${OPEN_Q}`, note: ["calls and open projects", "征集和开放项目"] },
+      { label: ["Close within 14 days", "14 天内截止"], value: soonL.length, kind: "count", href: "opps?w=soon&h=community", note: ["dated calls", "限期征集"] },
+      { label: ["Give co-authorship", "给论文署名"], value: n((o) => has(o, ["coauthor"])), kind: "count", href: `opps?cr=coauthor&${OPEN_Q}`, note: ["open today", "今天开放"] },
+      { label: ["Pay or give prizes", "有报酬或奖金"], value: n((o) => has(o, ["paid", "prize"])), kind: "count", href: `opps?cr=paid,prize&${OPEN_Q}`, note: ["open today", "今天开放"] },
+      { label: ["Communities listed", "收录的社区"], value: all.length, kind: "count", href: "directory", note: [`${all.filter((c) => c.verify === "checked").length} checked on an official page`, `${all.filter((c) => c.verify === "checked").length} 个在官方页面核实`] }];
+    KPI.strip($("#hkpi", el), { items: kp, quiet: true, t: Page.t }); linkKpis($("#hkpi", el), kp);
+    const q = (s) => go("opps", "q=" + encodeURIComponent(s));
+    $("#hsearch", el).onsubmit = (e) => { e.preventDefault(); const v = $("#hq", el).value.trim(); v ? q(v) : go("opps"); };
+    $$(".sugg .chip", el).forEach((b) => (b.onclick = () => q(b.dataset.s)));
+    const p2 = $("#spot", el);
+    const drawSpot = () => { const o = home.spots[home.spot];
+      if (!o) { p2.innerHTML = `<p class="muted">${T("No dated call with a stated reward is open right now.", "目前没有写明回报的限期征集。")}</p>`; return; }
+      const d = dayDiff(o.closes);
+      p2.innerHTML = `<div class="spot"><div class="sph"><span class="spl">${T("Worth a look", "值得一看")}</span><span class="sp-n tnum">${home.spot + 1} / ${home.spots.length}</span>
+          <button class="btn ibtn quiet" data-mv="-1" aria-label="${esc(T("Previous", "上一个"))}">${ico("chevl", 14)}</button><button class="btn ibtn quiet" data-mv="1" aria-label="${esc(T("Next", "下一个"))}">${ico("chev", 14)}</button></div>
+        <div class="spt">${formatTag(o.format, true)}</div>
+        <div class="sptop"><div><h3>${esc(o.k.title)}</h3><div class="muted">${esc(o.c.name)}</div></div>
+          <div class="cd ${d <= 7 ? "hot" : ""}"><b class="tnum">${d <= 0 ? T("Today", "今天") : d}</b>${d > 0 ? `<small>${T(d === 1 ? "day left" : "days left", "天")}</small>` : ""}</div></div>
+        <div class="sprw">${esc(rw(o.k))}</div><p class="spn">${esc(S.nt(o.k))}</p>
+        <div class="btns"><a class="btn primary" href="#opps?o=${encodeURIComponent(o.id)}">${T("Details", "详情")}</a><a class="btn" href="${esc(o.k.url)}" target="_blank" rel="noopener">${T("Open the call page", "打开征集页面")} ${ico("ext", 13)}</a></div></div>`;
+      $$("[data-mv]", p2).forEach((b) => (b.onclick = () => { home.spot = (home.spot + +b.dataset.mv + home.spots.length) % home.spots.length; drawSpot(); })); };
+    drawSpot();
   };
   S.tours.home = () => [
     { sel: "#hsearch", title: ["Search", "搜索"], body: ["Search names, topics, skills and credit at once. Typos and short forms like “HLE” work. Press / anywhere for quick search.", "可同时搜索名称、领域、技能和回报，拼写错误和 “HLE” 这样的缩写也能识别。在任何页面按 / 即可快速搜索。"] },
-    { sel: "#hkpi", title: ["Counts that open lists", "可以点开的数字"], body: ["Each number opens Opportunities with that filter on. Company events and calls that are not confirmed are not counted.", "每个数字都会打开已筛选好的参与机会页。公司活动和未确认的征集不计入。"] },
-    { sel: ".spot", title: ["Worth a look", "值得一看"], body: ["Open calls with a stated reward, closing soonest first. The arrows page through them.", "写明回报、最快截止的开放征集。用箭头翻看。"] },
-    { sel: ".paths", title: ["Start from who you are", "从你的身份出发"], body: ["Each card opens Opportunities filtered for that kind of contributor, with today's open count.", "每张卡片都会打开为这类贡献者筛选好的参与机会页，并显示今天开放的数量。"] },
-    { sel: ".colls", title: ["Collections", "专题"], body: ["Ready-made searches for common interests.", "常见兴趣的现成搜索。"] }];
+    { sel: "#spot", title: ["Worth a look", "值得一看"], body: ["Open calls with a stated reward, closing soonest first. The arrows page through them.", "写明回报、最快截止的开放征集。用箭头翻看。"] },
+    { sel: "#hkpi", title: ["Counts that open lists", "可以点开的数字"], body: ["Each number opens the list it counts. Company events and calls that are not confirmed are not counted.", "每个数字都会打开它统计的列表。公司活动和未确认的征集不计入。"] },
+    { sel: ".paths", title: ["Start from who you are", "从你的身份出发"], body: ["Each card opens Opportunities filtered for that kind of contributor.", "每张卡片都会打开为这类贡献者筛选好的参与机会页。"] },
+    { sel: ".ccalls", title: ["Closing soon", "即将截止"], body: ["Dated calls by deadline. The timeline shows the next 12 weeks.", "按截止日期排列的限期征集。时间线显示未来 12 周。"] }];
 
   /* ================= Opportunities ================= */
   /* when an opportunity can be taken up; closed ones older than 120 days are left out of this page */
@@ -127,8 +139,7 @@
     OP.F = Object.fromEntries(FAC.map((f) => [f.g, new Set((Page.param(f.p) || "").split(",").filter(Boolean))]));
     OP.F.q = Page.param("q") || ""; OP.group = Page.param("g") || "when"; OP.sel = Page.param("o") || null;
     const board = Page.board(el);
-    const lp = Page.panel(board, 7, T("Ways to take part right now", "现在就能参与的机会"), { id: "olist", keepWidth: true,
-      lede: T("Every call, competition, hackathon, program and open project, one row each, grouped by when you can start. Pick a row to read it on the right.", "所有征集、竞赛、黑客松、项目班和开放项目，每行一个，按什么时候可以开始分组。点击一行，在右侧查看详情。") });
+    const lp = Page.panel(board, 7, T("All opportunities", "全部参与机会"), { id: "olist", keepWidth: true });
     const dp = Page.panel(board, 5, T("Selected", "选中的机会"), { id: "odet", keepWidth: true });
     lp.innerHTML = `<div class="obar"><div class="obr"><div class="osearch"></div><div class="opills"></div></div><div class="olens"></div></div>
       <div class="ohead"><span class="ofresh"></span><span class="otools"><span class="ogrp"></span><button class="btn ibtn quiet" data-a="csv" data-tip="${esc(T("Download shown rows as CSV", "下载当前列表为 CSV"))}" aria-label="CSV">${ico("dl", 15)}</button><button class="btn ibtn quiet" data-a="ics" data-tip="${esc(T("Add every listed deadline to your calendar", "把列表中的截止日期全部加入日历"))}" aria-label="ics">${ico("cal", 15)}</button></span></div>
@@ -359,8 +370,7 @@
 
   /* ================= Table ================= */
   S.tabs.table = (el) => {
-    const board = Page.board(el), p = Page.panel(board, 12, T("Every community as a sheet", "全部社区（表格）"), { id: "sheet", n: Store.all.length, stretch: true, height: Math.max(420, innerHeight - 240),
-      lede: T("Sort by any column (shift-click adds a second key), show or hide columns, download what you see as CSV. Click a row for its details.", "点击任意列排序（按住 Shift 可加第二排序键），可显示或隐藏列，下载当前视图为 CSV。点击行查看详情。") });
+    const board = Page.board(el), p = Page.panel(board, 12, T("Communities", "社区"), { id: "sheet", n: Store.all.length, stretch: true, height: Math.max(420, innerHeight - 190) });
     const rows = Store.all.map((c) => { const k = nextCall(c);
       return { id: c.id, name: c.name, status: c.status, format: c.formats.map((f) => L("format", f)).join(", "), builds: c.builds.map((b) => L("builds", b)).join(", "), credit: c.credit.map((x) => L("credit", x)).join(", "),
         level: L("level", c.level), commitment: L("commitment", c.commitment), started: c.started || "", skills: c.skills.map((s) => L("skills", s)).join(", "), domains: c.domains.map((d) => L("domains", d)).join(", "), org: c.org,

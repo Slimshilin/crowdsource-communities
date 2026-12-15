@@ -20,8 +20,11 @@ The site is a page on the Slim Web Design page starter (version 2026-12-14 20:50
 - `slim/`: the design's templates, copied with the skill's `scripts/copy_deps.py page collection item-matrix
   table controls kpi charts flows tour --to slim --prefix slim`. They are never edited here; to update them,
   copy them again from a newer skill.
-- `index.html`: the page shell (header, switches, rail) and the load order `copy_deps.py` printed.
-- `js/site.js`: shared helpers, the community details drawer and `Page.init`.
+- `index.html`: the page shell and the load order `copy_deps.py` printed. The default layout follows the
+  design's live demo: a full-height rail with brand and search on top and Guide and switches at its foot.
+  `?layout=top` shows the same sections under one top bar instead. Panel resize and maximise are off.
+- `js/site.js`: shared helpers, the shell (rail head and foot, page heads, site footer), the community
+  details drawer and `Page.init`.
   `js/tabs-explore.js` (Home, Opportunities, Communities, Timeline, Table) and `js/tabs-more.js`
   (Find a match, List a community, Saved, About) build each tab's panels; `js/changes.js` is What changed.
 - `js/store.js` (data access), `js/search.js` (ranked search), `js/match.js` (matching rules): no DOM.
@@ -34,7 +37,7 @@ The site is a page on the Slim Web Design page starter (version 2026-12-14 20:50
 
 | Section | What it does |
 | --- | --- |
-| Home | Search, open counts (KPI tiles that open their lists), one call worth a look, where to start for who you are, closing soon, collections |
+| Home | A front page: headline and search, one call worth a look, open counts (tiles that open their lists), where to start for who you are, the next deadlines, how it works, a note to organizers, collections |
 | Opportunities | Every call and open project with counted filters and quick picks, grouped by when you can start; the selected one beside the list; not-confirmed calls in their own group; Compare up to four |
 | Communities | One square per community (item matrix) with the selected one answered beside it, then every community as cards or a list (collection) with search and counted filters |
 | Timeline | Gantt chart: the next 12 weeks of dated calls by default, each community's history since 2023 or all years |
@@ -58,7 +61,7 @@ PLAYWRIGHT_BROWSERS_PATH=$HOME/Library/Caches/ms-playwright ~/.cache/pwv/bin/pyt
 
 On 15 Dec 2026 (branch `swd-2050`): 8 of 8 checks pass (screenshots and console errors, truncation, layout,
 deep fills, wording, bands, text contrast, text fit) on all 10 sections, light/English and dark/中文, at
-1440 × 900 and 390 × 844. `scripts/validate.py`: 248 communities, 0 problems. Tablet widths were not
+1440 × 900 and 390 × 844, in both layouts (default and `?layout=top`). `scripts/validate.py`: 248 communities, 0 problems. Tablet widths were not
 re-checked after the move to the page starter.
 
 ## Status (honest)
