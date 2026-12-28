@@ -1,6 +1,12 @@
 {
   "runs": [
     {
+      "at": "2026-12-28T17:17:20Z",
+      "job": "watch",
+      "changes": 239,
+      "not_checked": 30
+    },
+    {
       "at": "2026-12-07T17:42:33Z",
       "job": "watch",
       "changes": 119,
@@ -24,32 +30,32 @@
     "https://arxiv.org/abs/2206.04615": {
       "hash": "420a34d6ecf829ea",
       "dates": [],
-      "seen": "2026-12-07T17:01:12Z"
+      "seen": "2026-12-28T16:54:11Z"
     },
     "https://agi.safe.ai/": {
       "hash": "5ea4693634cef5da",
       "dates": [],
-      "seen": "2026-12-07T17:01:15Z"
+      "seen": "2026-12-28T16:54:12Z"
     },
     "https://agi.safe.ai/submit": {
       "hash": "f0b22060220f933b",
       "dates": [],
-      "seen": "2026-12-07T17:01:17Z"
+      "seen": "2026-12-28T16:54:12Z"
     },
     "https://huggingface.co/datasets/cais/hle": {
-      "hash": "562966944abb7a48",
+      "hash": "0d4b42792d0e71cf",
       "dates": [],
-      "seen": "2026-12-07T17:01:29Z"
+      "seen": "2026-12-28T16:54:16Z"
     },
     "https://huggingface.co/datasets/cais/hle-diamond": {
-      "hash": "043e569e6c2ac7ab",
+      "hash": "0a0aae9a476a1aa9",
       "dates": [],
-      "seen": "2026-12-07T17:01:31Z"
+      "seen": "2026-12-28T16:54:17Z"
     },
     "https://arxiv.org/abs/2501.14249": {
-      "hash": "6423faef22b7e2c6",
+      "hash": "2fc52cc02ef11981",
       "dates": [],
-      "seen": "2026-12-07T17:01:33Z"
+      "seen": "2026-12-28T16:54:17Z"
     },
     "https://www.nature.com/articles/s41586-025-09962-4": {
       "hash": "3e9bdc668e9dbec7",
@@ -57,14 +63,14 @@
       "seen": "2026-12-07T17:01:41Z"
     },
     "https://www.tbench.ai": {
-      "hash": "a0785bb3222833e5",
+      "hash": "bee130f002a88556",
       "dates": [],
-      "seen": "2026-12-07T17:01:45Z"
+      "seen": "2026-12-28T16:54:49Z"
     },
     "https://arxiv.org/abs/2601.11868": {
       "hash": "8359121cb7770a72",
       "dates": [],
-      "seen": "2026-12-07T17:02:09Z"
+      "seen": "2026-12-28T16:54:56Z"
     },
     "https://www.terminal-bench-science.ai/contribute": {
       "hash": "0aceb395da1d3e2f",
@@ -73,179 +79,179 @@
         "Deadline Dec 1, 2026",
         "closed Oct 13, 2026"
       ],
-      "seen": "2026-12-07T17:02:12Z"
+      "seen": "2026-12-28T16:54:57Z"
     },
     "https://airtable.com/appzZC5gEHrXSfNNw/pagjgS95lAQ5FVJxt/form": {
       "hash": "77d679cc846f1126",
       "dates": [],
-      "seen": "2026-12-07T17:02:25Z"
+      "seen": "2026-12-28T16:55:01Z"
     },
     "https://discord.com/invite/2Pe5uWGcV3": {
       "hash": "89a27ce74891b954",
       "dates": [],
-      "seen": "2026-12-07T17:02:28Z"
+      "seen": "2026-12-28T16:55:02Z"
     },
     "https://www.tbench.ai/news/tbsci-contribution-call": {
-      "hash": "19df3d098d6906d4",
+      "hash": "40604a06e299f42c",
       "dates": [],
-      "seen": "2026-12-07T17:02:30Z"
+      "seen": "2026-12-28T16:55:02Z"
     },
     "https://tbench.ai/news/tb-science-announcement": {
-      "hash": "19df3d098d6906d4",
+      "hash": "40604a06e299f42c",
       "dates": [],
-      "seen": "2026-12-07T17:02:35Z"
+      "seen": "2026-12-28T16:55:03Z"
     },
     "https://blog.kilo.ai/p/pinchbench-v2-call-for-contributors": {
       "hash": "026d1e682e293b74",
       "dates": [],
-      "seen": "2026-12-07T17:02:37Z"
+      "seen": "2026-12-28T16:55:04Z"
     },
     "https://blog.kilo.ai/p/pinchbench-20-is-here": {
-      "hash": "f1c26733cc002a4f",
+      "hash": "95a94b0b9ebdaf39",
       "dates": [],
-      "seen": "2026-12-07T17:02:49Z"
+      "seen": "2026-12-28T16:55:08Z"
     },
     "https://primeintellect.ai/blog/scaling-environments-program": {
-      "hash": "5111467eb591e3ce",
+      "hash": "d7fda10bcc3b0627",
       "dates": [],
-      "seen": "2026-12-07T17:02:53Z"
+      "seen": "2026-12-28T16:55:09Z"
     },
     "https://primeintellect.ai/blog/environments": {
-      "hash": "299fbb697bc29f27",
+      "hash": "97bf61358664b95f",
       "dates": [],
-      "seen": "2026-12-07T17:02:57Z"
+      "seen": "2026-12-28T16:55:10Z"
     },
     "https://docs.primeintellect.ai/tutorials-environments/environments": {
-      "hash": "236b10caa7f84cd1",
+      "hash": "3002837a3deaa470",
       "dates": [],
-      "seen": "2026-12-07T17:03:10Z"
+      "seen": "2026-12-28T16:55:13Z"
     },
     "https://docs.google.com/spreadsheets/d/13UDfRDjgIZXsMI2s9-Lmn8KSMMsgk2_zsfju6cx_pNU/edit?usp=sharing": {
       "hash": "95b9fc699a7358a3",
       "dates": [],
-      "seen": "2026-12-07T17:03:13Z"
+      "seen": "2026-12-28T16:55:14Z"
     },
     "https://form.typeform.com/to/jLfT7v7o": {
       "hash": "5137f19fdefd7a36",
       "dates": [],
-      "seen": "2026-12-07T17:03:16Z"
+      "seen": "2026-12-28T16:55:15Z"
     },
     "https://arcprize.org": {
-      "hash": "c33c0fa03f8ff5d6",
+      "hash": "c1c4c99f1b16c93c",
       "dates": [],
-      "seen": "2026-12-07T17:03:19Z"
+      "seen": "2026-12-28T16:55:15Z"
     },
     "https://www.aisi.gov.uk/blog/inspect-evals": {
-      "hash": "f8c988785f670761",
+      "hash": "e298cc4a753c1cf0",
       "dates": [],
-      "seen": "2026-12-07T17:03:41Z"
+      "seen": "2026-12-28T16:55:23Z"
     },
     "https://the-ai-alliance.github.io/trust-safety-evals/contributing": {
       "hash": "fa26513c1ddefc76",
       "dates": [],
-      "seen": "2026-12-07T17:03:45Z"
+      "seen": "2026-12-28T16:55:23Z"
     },
     "https://the-ai-alliance.github.io/trust-safety-evals": {
       "hash": "ac1ef8117da080c9",
       "dates": [],
-      "seen": "2026-12-07T17:03:48Z"
+      "seen": "2026-12-28T16:55:24Z"
     },
     "https://thealliance.ai/core-projects/trusted-evals": {
       "hash": "414ec2852a13d46b",
       "dates": [],
-      "seen": "2026-12-07T17:04:00Z"
+      "seen": "2026-12-28T16:55:28Z"
     },
     "https://arena.ai/blog/new-lmarena": {
-      "hash": "acd6d9ab7f14f5c7",
+      "hash": "ad67245b880dcf76",
       "dates": [],
-      "seen": "2026-12-07T17:04:04Z"
+      "seen": "2026-12-28T16:55:31Z"
     },
     "https://huggingface.co/spaces/lmarena-ai": {
-      "hash": "1473ef1dbfafd88f",
+      "hash": "d337d330937554b3",
       "dates": [],
-      "seen": "2026-12-07T17:04:42Z"
+      "seen": "2026-12-28T16:55:38Z"
     },
     "https://epoch.ai/frontiermath": {
-      "hash": "9a67c0a98a8ef3cc",
+      "hash": "21d6489ec674a43e",
       "dates": [],
-      "seen": "2026-12-07T17:04:43Z"
+      "seen": "2026-12-28T16:55:38Z"
     },
     "https://mlcommons.org": {
-      "hash": "15d61c0f892f4c59",
+      "hash": "8f77f61003649c9d",
       "dates": [],
-      "seen": "2026-12-07T17:05:01Z"
+      "seen": "2026-12-28T16:55:39Z"
     },
     "https://mlcommons.org/?p=1081": {
-      "hash": "3705293ff0d569a7",
+      "hash": "dbc83ba6963dc835",
       "dates": [],
-      "seen": "2026-12-07T17:05:44Z"
+      "seen": "2026-12-28T16:55:40Z"
     },
     "https://arxiv.org/html/2503.05731v1": {
       "hash": "aeda8918ed70398d",
       "dates": [],
-      "seen": "2026-12-07T17:05:56Z"
+      "seen": "2026-12-28T16:55:44Z"
     },
     "https://cohere.com/research/aya": {
-      "hash": "1a4753ce00056d30",
+      "hash": "4bd3ef3ef8b489a4",
       "dates": [],
-      "seen": "2026-12-07T17:06:03Z"
+      "seen": "2026-12-28T16:55:46Z"
     },
     "https://arxiv.org/abs/2402.06619": {
-      "hash": "5591cfa8407c46e0",
+      "hash": "9c5a104072e28dd0",
       "dates": [],
-      "seen": "2026-12-07T17:06:20Z"
+      "seen": "2026-12-28T16:55:47Z"
     },
     "https://arxiv.org/abs/2412.03304": {
       "hash": "4f6731800d7912b6",
       "dates": [],
-      "seen": "2026-12-07T17:06:22Z"
+      "seen": "2026-12-28T16:55:47Z"
     },
     "https://huggingface.co/papers/2412.03304": {
-      "hash": "481784ff6926f225",
+      "hash": "a066c125ce430f17",
       "dates": [
         "Submitted by Daniel Vila on Dec 6, 2024"
       ],
-      "seen": "2026-12-07T17:06:24Z"
+      "seen": "2026-12-28T16:55:48Z"
     },
     "https://commonvoice.mozilla.org": {
       "hash": "9ec3f188f3c32e70",
       "dates": [],
-      "seen": "2026-12-07T17:06:27Z"
+      "seen": "2026-12-28T16:55:48Z"
     },
     "https://discourse.mozilla.org/c/voice/239": {
-      "hash": "a7b6ae9bad9d76bd",
+      "hash": "8a9b7d232a2c4094",
       "dates": [],
-      "seen": "2026-12-07T17:06:29Z"
+      "seen": "2026-12-28T16:55:49Z"
     },
     "https://pontoon.mozilla.org/zoc/common-voice/web/locales/spontaneous-speech/en/pages/home.ftl": {
       "hash": "c16c7fed0321198b",
       "dates": [],
-      "seen": "2026-12-07T17:06:33Z"
+      "seen": "2026-12-28T16:55:50Z"
     },
     "https://www.bigcode-project.org": {
       "hash": "7734a9e5ec764405",
       "dates": [],
-      "seen": "2026-12-07T17:06:39Z"
+      "seen": "2026-12-28T16:55:52Z"
     },
     "https://bigcode-project.org/docs/about/join": {
       "hash": "955386effc0e5ff7",
       "dates": [],
-      "seen": "2026-12-07T17:06:45Z"
+      "seen": "2026-12-28T16:55:53Z"
     },
     "https://laion.ai": {
       "hash": "a4798ae1dfd06457",
       "dates": [],
-      "seen": "2026-12-07T17:06:57Z"
+      "seen": "2026-12-28T16:55:57Z"
     },
     "https://sites.google.com/view/masakhane/home": {
-      "hash": "2ec13dfe97e3cf54",
+      "hash": "a0e5d525aba87763",
       "dates": [],
-      "seen": "2026-12-07T17:06:59Z"
+      "seen": "2026-12-28T16:55:57Z"
     },
     "https://www.masakhane.io": {
-      "hash": "2ec13dfe97e3cf54",
+      "hash": "a0e5d525aba87763",
       "dates": [],
-      "seen": "2026-12-07T17:07:02Z"
+      "seen": "2026-12-28T16:55:58Z"
     },
     "https://www.Github.com/masakhane-io/masakhane-community": {
       "hash": "7912101f14644152",
@@ -255,7 +261,7 @@
     "https://docs.google.com/forms/d/e/1FAIpQLSckT2FbNccoqSnRUjlBXEMtmuxWjZbr7bW_GRq-D7UjkjzyAg/viewform": {
       "hash": "67c136e4823bb9c6",
       "dates": [],
-      "seen": "2026-12-07T17:07:14Z"
+      "seen": "2026-12-28T16:56:02Z"
     },
     "https://seacrowd.github.io": {
       "hash": "6de8803bb3feccef",
@@ -263,9 +269,9 @@
       "seen": "2026-12-05T17:52:23Z"
     },
     "https://github.com/SEACrowd": {
-      "hash": "fdc2bf350c11dd29",
+      "hash": "85a0358ca502157c",
       "dates": [],
-      "seen": "2026-12-07T17:07:22Z"
+      "seen": "2026-12-28T16:56:05Z"
     },
     "https://seacrowd.github.io/projects/2024-seacrowd": {
       "hash": "5c5849a664c53c06",
@@ -275,122 +281,122 @@
     "https://form.jotform.com/232952536530052": {
       "hash": "a0994b39207ddd9d",
       "dates": [],
-      "seen": "2026-12-07T17:07:24Z"
+      "seen": "2026-12-28T16:56:06Z"
     },
     "https://arxiv.org/abs/2406.10118v5": {
       "hash": "17f974a34d52e27a",
       "dates": [],
-      "seen": "2026-12-07T17:07:26Z"
+      "seen": "2026-12-28T16:56:07Z"
     },
     "https://huggingface.co/blog/open-r1/update-2": {
-      "hash": "1d22fae872087635",
+      "hash": "2572be59ceee7849",
       "dates": [],
-      "seen": "2026-12-07T17:07:53Z"
+      "seen": "2026-12-28T16:56:10Z"
     },
     "https://www.dataprovenance.org": {
       "hash": "0bce9be43c4815cb",
       "dates": [],
-      "seen": "2026-12-07T17:07:55Z"
+      "seen": "2026-12-28T16:56:11Z"
     },
     "https://www.media.mit.edu/projects/data-provenance-for-ai/overview/": {
       "hash": "aac1aa7b7bbe50d2",
       "dates": [],
-      "seen": "2026-12-07T17:07:57Z"
+      "seen": "2026-12-28T16:56:12Z"
     },
     "https://arxiv.org/abs/2310.16787": {
       "hash": "167057cb6e49802f",
       "dates": [],
-      "seen": "2026-12-07T17:07:59Z"
+      "seen": "2026-12-28T16:56:12Z"
     },
     "https://huggingface.co/papers/2412.17847.md": {
       "hash": "2145120880d18a11",
       "dates": [],
-      "seen": "2026-12-07T17:08:02Z"
+      "seen": "2026-12-28T16:56:13Z"
     },
     "https://www.eleuther.ai/community": {
       "hash": "92c04b920eee1302",
       "dates": [],
-      "seen": "2026-12-07T17:08:08Z"
+      "seen": "2026-12-28T16:56:14Z"
     },
     "https://discord.gg/eleutherai": {
       "hash": "f84796b58d8930f6",
       "dates": [],
-      "seen": "2026-12-07T17:14:36Z"
+      "seen": "2026-12-28T16:58:54Z"
     },
     "https://eleuther.ai/soar": {
-      "hash": "cc25f2b5c0ee2731",
+      "hash": "17cd218b7e7bcb57",
       "dates": [],
-      "seen": "2026-12-07T17:08:15Z"
+      "seen": "2026-12-28T16:56:17Z"
     },
     "https://labscommunity.cohere.com/community-programs": {
       "hash": "19f41d1626d3f3d6",
       "dates": [],
-      "seen": "2026-12-07T17:08:18Z"
+      "seen": "2026-12-28T16:56:18Z"
     },
     "https://cohere.com/research/open-science/application": {
-      "hash": "8974b59b76b32784",
+      "hash": "2d06111fcdeef84e",
       "dates": [],
-      "seen": "2026-12-07T17:08:31Z"
+      "seen": "2026-12-28T16:56:19Z"
     },
     "https://labscommunity.cohere.com/get-started/discord-guide-and-roles": {
       "hash": "886eedd557eaf356",
       "dates": [],
-      "seen": "2026-12-07T17:08:35Z"
+      "seen": "2026-12-28T16:56:20Z"
     },
     "https://labscommunity.cohere.com/get-started/community-research": {
       "hash": "c817dad9356acd48",
       "dates": [],
-      "seen": "2026-12-07T17:08:37Z"
+      "seen": "2026-12-28T16:56:21Z"
     },
     "https://huggingface.co/CohereLabsCommunity": {
-      "hash": "97a71df776d84d13",
+      "hash": "70be33a6b0e0bb26",
       "dates": [],
-      "seen": "2026-12-07T17:08:40Z"
+      "seen": "2026-12-28T16:56:21Z"
     },
     "https://cohere.com/research/grants": {
-      "hash": "c1d651b4a44e73eb",
+      "hash": "a828516ff640ff96",
       "dates": [],
-      "seen": "2026-12-07T17:08:42Z"
+      "seen": "2026-12-28T16:56:22Z"
     },
     "https://mlcollective.org": {
       "hash": "1ca5333d1ec9e364",
       "dates": [],
-      "seen": "2026-12-07T17:08:44Z"
+      "seen": "2026-12-28T16:56:23Z"
     },
     "https://nousresearch.com": {
-      "hash": "eaed8cf74e43293c",
+      "hash": "6af034710e13c416",
       "dates": [],
-      "seen": "2026-12-07T17:08:47Z"
+      "seen": "2026-12-28T16:56:24Z"
     },
     "https://nousresearch.com/the-next-phase-of-psyche": {
-      "hash": "d757187c9662babe",
+      "hash": "c292cf17440b62bd",
       "dates": [],
-      "seen": "2026-12-07T17:09:22Z"
+      "seen": "2026-12-28T16:56:55Z"
     },
     "https://huggingface.co": {
-      "hash": "409ee0aa8ffb311a",
+      "hash": "e246646f270033c9",
       "dates": [],
-      "seen": "2026-12-07T17:09:23Z"
+      "seen": "2026-12-28T16:56:55Z"
     },
     "https://github.com/huggingface": {
-      "hash": "5547a3334f588bdc",
+      "hash": "2b8a833817b3bfe5",
       "dates": [],
-      "seen": "2026-12-07T17:09:26Z"
+      "seen": "2026-12-28T16:56:56Z"
     },
     "https://huggingface.co/learn": {
-      "hash": "2e3a90bce071283c",
+      "hash": "fa9c8d1c29438fd2",
       "dates": [],
-      "seen": "2026-12-07T17:09:28Z"
+      "seen": "2026-12-28T16:56:57Z"
     },
     "https://www.datakind.org": {
-      "hash": "d570010c7164c32f",
+      "hash": "e4a2c61e07ef398f",
       "dates": [],
-      "seen": "2026-12-07T17:09:32Z"
+      "seen": "2026-12-28T16:56:58Z"
     },
     "https://www.omdena.com": {
-      "hash": "e0a74970e3cc1d41",
+      "hash": "4ff2af15e0e7b031",
       "dates": [],
-      "seen": "2026-12-07T17:09:34Z"
+      "seen": "2026-12-28T16:56:59Z"
     },
     "https://zindi.africa": {
       "hash": "c3aef84e860a7db8",
@@ -398,174 +404,174 @@
       "seen": "2026-12-05T17:54:22Z"
     },
     "https://www.harborframework.com/docs": {
-      "hash": "ce314fc41f9c26f6",
+      "hash": "e69456546540136d",
       "dates": [],
-      "seen": "2026-12-07T17:10:43Z"
+      "seen": "2026-12-28T16:57:05Z"
     },
     "https://discord.gg/QVvyhRw5UQ": {
       "hash": "89a27ce74891b954",
       "dates": [],
-      "seen": "2026-12-07T17:11:33Z"
+      "seen": "2026-12-28T16:57:15Z"
     },
     "https://huggingface.co/papers/2609.04298": {
-      "hash": "6f56236f9a212cec",
+      "hash": "047352f47df5892c",
       "dates": [],
-      "seen": "2026-12-07T17:12:01Z"
+      "seen": "2026-12-28T16:57:23Z"
     },
     "https://www.tbench.ai/news/harbor-index": {
-      "hash": "6aac93a3d7bc1524",
+      "hash": "8acb26cef8a1475a",
       "dates": [],
-      "seen": "2026-12-07T17:11:38Z"
+      "seen": "2026-12-28T16:57:17Z"
     },
     "https://hub.harborframework.com/datasets/harbor-index/harbor-index-1.0": {
-      "hash": "6a5f5bf1bda254ea",
+      "hash": "ce13f1b2e27b8c83",
       "dates": [],
-      "seen": "2026-12-07T17:11:46Z"
+      "seen": "2026-12-28T16:57:19Z"
     },
     "https://harbor-index.org": {
       "hash": "eaa131306935978d",
       "dates": [],
-      "seen": "2026-12-07T17:11:59Z"
+      "seen": "2026-12-28T16:57:22Z"
     },
     "https://www.tbench.ai/news/terminal-bench-3-0": {
-      "hash": "4735307e34ab1bb3",
+      "hash": "6951d9fa37809bac",
       "dates": [],
-      "seen": "2026-12-07T17:12:04Z"
+      "seen": "2026-12-28T16:57:24Z"
     },
     "https://tbench.ai/news/tb3-contribution-call": {
-      "hash": "b5eceef7e622ffd1",
+      "hash": "c7dce475a7d58398",
       "dates": [],
-      "seen": "2026-12-07T17:12:08Z"
+      "seen": "2026-12-28T16:57:25Z"
     },
     "https://discord.gg/ZvcWupVXjz": {
       "hash": "89a27ce74891b954",
       "dates": [],
-      "seen": "2026-12-07T17:12:14Z"
+      "seen": "2026-12-28T16:57:32Z"
     },
     "https://www.open-thoughts.ai/blog/agent": {
       "hash": "84cde7a49e69c813",
       "dates": [],
-      "seen": "2026-12-07T17:12:19Z"
+      "seen": "2026-12-28T16:57:39Z"
     },
     "https://discord.com/invite/6xWPKhGDbA": {
       "hash": "89a27ce74891b954",
       "dates": [],
-      "seen": "2026-12-07T17:12:21Z"
+      "seen": "2026-12-28T16:57:40Z"
     },
     "https://arxiv.org/abs/2606.24855": {
       "hash": "7b19121f7b965f1c",
       "dates": [],
-      "seen": "2026-12-07T17:12:23Z"
+      "seen": "2026-12-28T16:57:40Z"
     },
     "https://laude.org/": {
       "hash": "0173b467339a321e",
       "dates": [],
-      "seen": "2026-12-07T17:12:27Z"
+      "seen": "2026-12-28T16:57:42Z"
     },
     "https://slingshots.laude.org": {
       "hash": "e94e437b72542159",
       "dates": [],
-      "seen": "2026-12-07T17:12:32Z"
+      "seen": "2026-12-28T16:57:43Z"
     },
     "https://www.laude.org/updates/slingshots-four": {
       "hash": "ab966b8ad872ee78",
       "dates": [],
-      "seen": "2026-12-07T17:12:34Z"
+      "seen": "2026-12-28T16:57:43Z"
     },
     "https://agents-last-exam.org/submit": {
       "hash": "f79f2160d597d7b8",
       "dates": [],
-      "seen": "2026-12-07T17:12:38Z"
+      "seen": "2026-12-28T16:57:47Z"
     },
     "https://agents-last-exam.org/faq": {
       "hash": "baf1343cad27627a",
       "dates": [],
-      "seen": "2026-12-07T17:12:40Z"
+      "seen": "2026-12-28T16:57:48Z"
     },
     "https://agents-last-exam.org/teams": {
       "hash": "62c2c17f03db939b",
       "dates": [],
-      "seen": "2026-12-07T17:12:42Z"
+      "seen": "2026-12-28T16:57:49Z"
     },
     "https://discord.gg/NWVpQ9rBvd": {
       "hash": "b7f0aa1c52008d14",
       "dates": [],
-      "seen": "2026-12-07T17:12:47Z"
+      "seen": "2026-12-28T16:57:52Z"
     },
     "https://arxiv.org/abs/2606.05405": {
       "hash": "b9dfd84f385a0ed0",
       "dates": [],
-      "seen": "2026-12-07T17:12:49Z"
+      "seen": "2026-12-28T16:57:53Z"
     },
     "https://personalagenteval.com/PALE": {
       "hash": "cc35528c2e7d9405",
       "dates": [],
-      "seen": "2026-12-07T17:12:52Z"
+      "seen": "2026-12-28T16:57:56Z"
     },
     "https://discord.com/invite/knVyQQnRFa": {
       "hash": "7462e1592bd0a3e4",
       "dates": [],
-      "seen": "2026-12-07T17:12:54Z"
+      "seen": "2026-12-28T16:57:57Z"
     },
     "https://matraix.ai/": {
-      "hash": "7edbe0a6cee01aa3",
+      "hash": "84819a13a41d232f",
       "dates": [],
-      "seen": "2026-12-07T17:12:58Z"
+      "seen": "2026-12-28T16:57:58Z"
     },
     "https://robots-last-exam.com/": {
       "hash": "315cfc2225c9359c",
       "dates": [],
-      "seen": "2026-12-07T17:13:00Z"
+      "seen": "2026-12-28T16:57:59Z"
     },
     "https://robots-last-exam.com/contribute/": {
       "hash": "482c87b0605f642f",
       "dates": [],
-      "seen": "2026-12-07T17:13:03Z"
+      "seen": "2026-12-28T16:58:00Z"
     },
     "https://robots-last-exam.com/next/apply": {
       "hash": "482c87b0605f642f",
       "dates": [],
-      "seen": "2026-12-07T17:13:07Z"
+      "seen": "2026-12-28T16:58:00Z"
     },
     "https://arxiv.org/abs/2612.04318": {
       "hash": "088a6c575fdde826",
       "dates": [],
-      "seen": "2026-12-07T17:13:09Z"
+      "seen": "2026-12-28T16:58:01Z"
     },
     "https://arxiv.org/abs/2610.30537": {
       "hash": "0f9eba3758d37cdb",
       "dates": [],
-      "seen": "2026-12-07T17:13:11Z"
+      "seen": "2026-12-28T16:58:01Z"
     },
     "https://cloud.google.com/blog/products/ai-machine-learning/introducing-physical-engineerings-last-exam-for-agents/": {
-      "hash": "cd4c48a2c299c136",
+      "hash": "8cfdf58f096a862c",
       "dates": [],
-      "seen": "2026-12-07T17:13:19Z"
+      "seen": "2026-12-28T16:58:03Z"
     },
     "https://rsi-benchmark.com/guidelines": {
       "hash": "fa2179f99a1ca17d",
       "dates": [],
-      "seen": "2026-12-07T17:13:27Z"
+      "seen": "2026-12-28T16:58:05Z"
     },
     "https://rsi-benchmark.com/contribute/interest": {
       "hash": "7bacffada47c1162",
       "dates": [],
-      "seen": "2026-12-07T17:13:29Z"
+      "seen": "2026-12-28T16:58:06Z"
     },
     "https://labs.scale.com/blog/rsi-bench": {
-      "hash": "ae41ce3a5cb5a9e8",
+      "hash": "c7ebb3cf581e8963",
       "dates": [],
-      "seen": "2026-12-07T17:13:31Z"
+      "seen": "2026-12-28T16:58:07Z"
     },
     "https://epoch.ai/frontiermath/open-problems/about/faq": {
-      "hash": "c2a727ba1d4c5587",
+      "hash": "8d1d72914941219d",
       "dates": [],
-      "seen": "2026-12-07T17:13:32Z"
+      "seen": "2026-12-28T16:58:07Z"
     },
     "https://epoch.ai/frontiermath/open-problems/submissions": {
-      "hash": "2d051b98f4e2a751",
+      "hash": "8e024639d0f9a84a",
       "dates": [],
-      "seen": "2026-12-07T17:13:36Z"
+      "seen": "2026-12-28T16:58:08Z"
     },
     "https://epochai.substack.com/p/introducing-frontiermath-open-problems": {
       "hash": "2786d2040a6ad057",
@@ -575,104 +581,104 @@
     "https://www.kaggle.com/benchmarks?type=community": {
       "hash": "b3d12fb45c2cb2d4",
       "dates": [],
-      "seen": "2026-12-07T17:13:40Z"
+      "seen": "2026-12-28T16:58:09Z"
     },
     "https://www.kaggle.com/docs/benchmarks#How%20to%20create%20a%20benchmark": {
       "hash": "f17d43031df15b09",
       "dates": [],
-      "seen": "2026-12-07T17:13:43Z"
+      "seen": "2026-12-28T16:58:12Z"
     },
     "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-community-benchmarks/": {
-      "hash": "b861c456a7d6f6bf",
+      "hash": "2425b43d417067b0",
       "dates": [],
-      "seen": "2026-12-07T17:13:45Z"
+      "seen": "2026-12-28T16:58:13Z"
     },
     "https://benchmarks.snorkel.ai/": {
       "hash": "379b7e97353e1b55",
       "dates": [],
-      "seen": "2026-12-07T17:13:48Z"
+      "seen": "2026-12-28T16:58:14Z"
     },
     "https://benchmarks.snorkel.ai/apply/": {
       "hash": "80063ee66bd82d13",
       "dates": [],
-      "seen": "2026-12-07T17:13:50Z"
+      "seen": "2026-12-28T16:58:15Z"
     },
     "https://benchmarks.snorkel.ai/funded-benchmarks/": {
-      "hash": "52fe433e5f5fbf91",
+      "hash": "fd74633228c190f9",
       "dates": [],
-      "seen": "2026-12-07T17:13:53Z"
+      "seen": "2026-12-28T16:58:16Z"
     },
     "https://huggingface.co/openenv": {
-      "hash": "f86766f767ad19da",
+      "hash": "8623643e75c39929",
       "dates": [],
-      "seen": "2026-12-07T17:13:57Z"
+      "seen": "2026-12-28T16:58:23Z"
     },
     "https://huggingface.co/docs/openenv/main/getting_started/contributing-envs": {
-      "hash": "cd1a4c24eb9f1482",
+      "hash": "4011b30277866abf",
       "dates": [],
-      "seen": "2026-12-07T17:13:59Z"
+      "seen": "2026-12-28T16:58:24Z"
     },
     "https://openenv.github.io/OpenEnv/": {
       "hash": "550ac6cba8d3cd16",
       "dates": [],
-      "seen": "2026-12-07T17:14:01Z"
+      "seen": "2026-12-28T16:58:24Z"
     },
     "https://discord.gg/YsTYBh6PD9": {
       "hash": "d62f39b0ad272b0a",
       "dates": [],
-      "seen": "2026-12-07T17:14:05Z"
+      "seen": "2026-12-28T16:58:25Z"
     },
     "https://docs.nvidia.com/nemo/gym/main/contribute": {
-      "hash": "0315007613a59500",
+      "hash": "d4e846ff0dd64518",
       "dates": [],
-      "seen": "2026-12-07T17:14:09Z"
+      "seen": "2026-12-28T16:58:29Z"
     },
     "https://docs.nvidia.com/nemo/gym/latest/contribute/environments/index.html": {
-      "hash": "7e2c2f722eb8d6f6",
+      "hash": "a8d3cb5b65370ec3",
       "dates": [],
-      "seen": "2026-12-07T17:14:14Z"
+      "seen": "2026-12-28T16:58:30Z"
     },
     "https://arxiv.org/abs/2505.24760": {
       "hash": "4188a8de9be7e4af",
       "dates": [],
-      "seen": "2026-12-07T17:14:18Z"
+      "seen": "2026-12-28T16:58:34Z"
     },
     "https://ycombinator.com/companies/hud": {
-      "hash": "ddba9be1e3d11859",
+      "hash": "c54f682a30c31b07",
       "dates": [],
-      "seen": "2026-12-07T17:14:24Z"
+      "seen": "2026-12-28T16:58:38Z"
     },
     "https://www.aisi.gov.uk/blog/evals-bounty": {
-      "hash": "05adcd55e2d69680",
+      "hash": "f1a8063134962183",
       "dates": [
         "submitted by November 30, 2024"
       ],
-      "seen": "2026-12-07T17:14:31Z"
+      "seen": "2026-12-28T16:58:50Z"
     },
     "https://blog.google/technology/ai/kaggle-game-arena/": {
-      "hash": "2e5dfe1b41f1e4d5",
+      "hash": "981947dcc8a21022",
       "dates": [],
-      "seen": "2026-12-07T17:14:49Z"
+      "seen": "2026-12-28T16:59:10Z"
     },
     "https://anthropic.com/news/a-new-initiative-for-developing-third-party-model-evaluations": {
       "hash": "0f6c735cae6552c5",
       "dates": [],
-      "seen": "2026-12-07T17:15:30Z"
+      "seen": "2026-12-28T16:59:53Z"
     },
     "https://sglang.io": {
-      "hash": "1b4d346f02f7f0b7",
+      "hash": "6f7dba3cfdaaf38e",
       "dates": [],
-      "seen": "2026-12-07T17:15:36Z"
+      "seen": "2026-12-28T16:59:57Z"
     },
     "https://docs.sglang.io/docs/developer_guide/contribution_guide": {
-      "hash": "e8804d12d7debc8f",
+      "hash": "da5d6a3061d54ec5",
       "dates": [],
-      "seen": "2026-12-07T17:15:45Z"
+      "seen": "2026-12-28T16:59:59Z"
     },
     "https://www.sglang.io/events": {
-      "hash": "12f53a4226f6ff82",
+      "hash": "d62acf8a754fceb4",
       "dates": [],
-      "seen": "2026-12-07T17:15:47Z"
+      "seen": "2026-12-28T16:59:59Z"
     },
     "https://x.com/lmsysorg": {
       "hash": "941599c75f95592f",
@@ -680,44 +686,44 @@
       "seen": "2026-12-07T17:15:49Z"
     },
     "https://vllm.ai": {
-      "hash": "08424e263cae1242",
+      "hash": "c97c4ae15e9197e9",
       "dates": [],
-      "seen": "2026-12-07T17:15:53Z"
+      "seen": "2026-12-28T17:00:03Z"
     },
     "https://slack.vllm.ai": {
       "hash": "f6d4e86e1351e4c8",
       "dates": [],
-      "seen": "2026-12-07T17:15:57Z"
+      "seen": "2026-12-28T17:00:04Z"
     },
     "https://discuss.vllm.ai": {
-      "hash": "f8b6c7876cb7989d",
+      "hash": "d5520627a6fea86a",
       "dates": [],
-      "seen": "2026-12-07T17:15:59Z"
+      "seen": "2026-12-28T17:00:05Z"
     },
     "https://docs.vllm.ai/en/latest/contributing/index.html": {
-      "hash": "ab4c30872826e4ae",
+      "hash": "83692daa681d9a18",
       "dates": [],
-      "seen": "2026-12-07T17:16:01Z"
+      "seen": "2026-12-28T17:00:06Z"
     },
     "https://vllm.ai/office-hours": {
-      "hash": "fb525605b3d076c6",
+      "hash": "5ecaf16cf10416c0",
       "dates": [],
-      "seen": "2026-12-07T17:16:04Z"
+      "seen": "2026-12-28T17:00:06Z"
     },
     "https://llama.app": {
-      "hash": "57d062d4f028be45",
+      "hash": "733d6869fc89da1c",
       "dates": [],
-      "seen": "2026-12-07T17:16:09Z"
+      "seen": "2026-12-28T17:00:13Z"
     },
     "https://ollama.com": {
-      "hash": "1de80012ae1f85c1",
+      "hash": "9ac1f026d89124c0",
       "dates": [],
-      "seen": "2026-12-07T17:16:23Z"
+      "seen": "2026-12-28T17:00:17Z"
     },
     "https://discord.gg/ollama": {
       "hash": "eb82ef8976938246",
       "dates": [],
-      "seen": "2026-12-07T17:16:26Z"
+      "seen": "2026-12-28T17:00:18Z"
     },
     "https://x.com/ollama": {
       "hash": "bd06e8fabfe45439",
@@ -727,67 +733,67 @@
     "https://ml-explore.github.io/mlx/": {
       "hash": "e3b0c44298fc1c14",
       "dates": [],
-      "seen": "2026-12-07T17:16:42Z"
+      "seen": "2026-12-28T17:00:22Z"
     },
     "https://nvidia.github.io/TensorRT-LLM": {
-      "hash": "77927944d42e407f",
+      "hash": "4ff4a4bbb5f33cef",
       "dates": [],
-      "seen": "2026-12-07T17:16:47Z"
+      "seen": "2026-12-28T17:00:25Z"
     },
     "https://docs.nvidia.com/dynamo/latest": {
-      "hash": "737fab0fc3aed624",
+      "hash": "788c35d80013a5ab",
       "dates": [],
-      "seen": "2026-12-07T17:16:51Z"
+      "seen": "2026-12-28T17:00:29Z"
     },
     "https://ai-dynamo.org/slack": {
       "hash": "fdccbd1adcdd24e9",
       "dates": [],
-      "seen": "2026-12-07T17:16:54Z"
+      "seen": "2026-12-28T17:00:30Z"
     },
     "https://www.youtube.com/@ai-dynamo-community": {
-      "hash": "28cb02711e9d9619",
+      "hash": "35ef05d756d136a6",
       "dates": [],
-      "seen": "2026-12-07T17:16:57Z"
+      "seen": "2026-12-28T17:00:31Z"
     },
     "https://lmcache.ai": {
       "hash": "d496c95eafd202f8",
       "dates": [],
-      "seen": "2026-12-07T17:17:02Z"
+      "seen": "2026-12-28T17:00:35Z"
     },
     "https://docs.lmcache.ai/community/meetings.html": {
-      "hash": "ea64ea85166210e3",
+      "hash": "c5457c18cdd6b8ce",
       "dates": [],
-      "seen": "2026-12-07T17:17:04Z"
+      "seen": "2026-12-28T17:00:35Z"
     },
     "https://www.deepspeed.ai/": {
-      "hash": "28965b8bc417f9e2",
+      "hash": "e2d8ea6a8dea9ff0",
       "dates": [],
-      "seen": "2026-12-07T17:17:08Z"
+      "seen": "2026-12-28T17:00:39Z"
     },
     "https://docs.nvidia.com/megatron-core/developer-guide/latest/get-started/quickstart.html": {
-      "hash": "2006b3577e7a1f97",
+      "hash": "f7d395bc8e901a2e",
       "dates": [],
-      "seen": "2026-12-07T17:17:15Z"
+      "seen": "2026-12-28T17:00:43Z"
     },
     "https://pytorch.org/torchtune/main/": {
       "hash": "918a8471c98abdb1",
       "dates": [],
-      "seen": "2026-12-07T17:17:25Z"
+      "seen": "2026-12-28T17:00:48Z"
     },
     "https://discord.gg/4Xsdn8Rr9Q": {
       "hash": "2dc777143a0dd4db",
       "dates": [],
-      "seen": "2026-12-07T17:17:29Z"
+      "seen": "2026-12-28T17:00:49Z"
     },
     "https://llamafactory.readthedocs.io": {
       "hash": "7e020cfee9ae0ddf",
       "dates": [],
-      "seen": "2026-12-07T17:17:35Z"
+      "seen": "2026-12-28T17:00:55Z"
     },
     "https://discord.gg/rKfvV9r9FK": {
       "hash": "19ae9d485d08bca3",
       "dates": [],
-      "seen": "2026-12-07T17:17:38Z"
+      "seen": "2026-12-28T17:00:56Z"
     },
     "https://twitter.com/llamafactory_ai": {
       "hash": "37170d16fe858074",
@@ -795,14 +801,14 @@
       "seen": "2026-12-07T17:17:43Z"
     },
     "https://unsloth.ai/docs": {
-      "hash": "d18d86e3a60f748e",
+      "hash": "c6ef66717f6d7479",
       "dates": [],
-      "seen": "2026-12-07T17:17:46Z"
+      "seen": "2026-12-28T17:01:06Z"
     },
     "https://discord.gg/unsloth": {
       "hash": "2885d98e65887508",
       "dates": [],
-      "seen": "2026-12-07T17:17:49Z"
+      "seen": "2026-12-28T17:01:06Z"
     },
     "https://x.com/UnslothAI": {
       "hash": "eb2ef0ee4a7857cd",
@@ -812,12 +818,12 @@
     "https://docs.axolotl.ai": {
       "hash": "9256b5f051d2759b",
       "dates": [],
-      "seen": "2026-12-07T17:17:55Z"
+      "seen": "2026-12-28T17:01:14Z"
     },
     "https://discord.gg/HhrNrHJPRb": {
       "hash": "d2850d538631f396",
       "dates": [],
-      "seen": "2026-12-07T17:17:58Z"
+      "seen": "2026-12-28T17:01:15Z"
     },
     "https://twitter.com/axolotl_ai": {
       "hash": "8e41164b335b2213",
@@ -827,37 +833,37 @@
     "https://discord.gg/VptPCZkGNa": {
       "hash": "49ac8909c8cd0a34",
       "dates": [],
-      "seen": "2026-12-07T17:18:06Z"
+      "seen": "2026-12-28T17:01:19Z"
     },
     "https://lightning.ai/pages/community/tutorial/how-to-contribute-to-litgpt/": {
       "hash": "5aba1fab6a8e5a57",
       "dates": [],
-      "seen": "2026-12-07T17:18:11Z"
+      "seen": "2026-12-28T17:01:20Z"
     },
     "https://discord.com/channels/1020383067459821711/1427295580895314031": {
       "hash": "053bc65874ad6098",
       "dates": [],
-      "seen": "2026-12-07T17:18:15Z"
+      "seen": "2026-12-28T17:01:27Z"
     },
     "https://verl-project.github.io": {
-      "hash": "5cd25712873984f0",
+      "hash": "ebd12aba67465332",
       "dates": [],
-      "seen": "2026-12-07T17:18:31Z"
+      "seen": "2026-12-28T17:01:34Z"
     },
     "https://openrlhf.readthedocs.io/": {
       "hash": "6213babba1baca2b",
       "dates": [],
-      "seen": "2026-12-07T17:18:43Z"
+      "seen": "2026-12-28T17:01:46Z"
     },
     "https://thudm.github.io/slime": {
       "hash": "83ccfaf519ca4563",
       "dates": [],
-      "seen": "2026-12-07T17:19:00Z"
+      "seen": "2026-12-28T17:01:49Z"
     },
     "https://areal-ai.io": {
-      "hash": "a677a4a70b39de62",
+      "hash": "78df9dc1cf639f8c",
       "dates": [],
-      "seen": "2026-12-07T17:19:04Z"
+      "seen": "2026-12-28T17:01:53Z"
     },
     "https://alibaba.github.io/ROLL/": {
       "hash": "ff6c8ece4d71ed14",
@@ -867,7 +873,7 @@
     "https://docs.skyrl.ai/docs": {
       "hash": "b4f7d68804bc3007",
       "dates": [],
-      "seen": "2026-12-07T17:19:13Z"
+      "seen": "2026-12-28T17:02:03Z"
     },
     "https://x.com/NovaSkyAI": {
       "hash": "1487f9dc37bc9d01",
@@ -875,9 +881,9 @@
       "seen": "2026-12-07T17:19:20Z"
     },
     "https://docs.rllm-project.com": {
-      "hash": "8cdd0737f410e9de",
+      "hash": "a20645622584e07e",
       "dates": [],
-      "seen": "2026-12-07T17:19:26Z"
+      "seen": "2026-12-28T17:02:08Z"
     },
     "https://x.com/rllm_project": {
       "hash": "e6e7a1bc576bccbd",
@@ -885,39 +891,39 @@
       "seen": "2026-12-07T17:19:32Z"
     },
     "https://openhands.dev": {
-      "hash": "1a42d3a0ec153736",
+      "hash": "19d18a22dbb5de63",
       "dates": [],
-      "seen": "2026-12-07T17:19:39Z"
+      "seen": "2026-12-28T17:02:12Z"
     },
     "https://www.openhands.dev/blog/openhands-cloud-oss-credit-program-supporting-open-source-maintainers": {
-      "hash": "de9e9e584e6078d9",
+      "hash": "d4f4ba58dcb8b782",
       "dates": [],
-      "seen": "2026-12-07T17:19:50Z"
+      "seen": "2026-12-28T17:02:14Z"
     },
     "https://swe-agent.com": {
       "hash": "bcf21be7427446d8",
       "dates": [],
-      "seen": "2026-12-07T17:19:54Z"
+      "seen": "2026-12-28T17:02:18Z"
     },
     "https://huggingface.co/docs/smolagents": {
-      "hash": "8c505db5e7e11ea0",
+      "hash": "ce6c082adf3723a9",
       "dates": [],
-      "seen": "2026-12-07T17:20:02Z"
+      "seen": "2026-12-28T17:02:22Z"
     },
     "https://docs.langchain.com": {
-      "hash": "c6fdbe229cb11777",
+      "hash": "24202de24899212d",
       "dates": [],
-      "seen": "2026-12-07T17:20:05Z"
+      "seen": "2026-12-28T17:02:26Z"
     },
     "https://forum.langchain.com": {
-      "hash": "54bce14d8d0e23db",
+      "hash": "23dd60e4032ce709",
       "dates": [],
-      "seen": "2026-12-07T17:20:08Z"
+      "seen": "2026-12-28T17:02:27Z"
     },
     "https://langchain.com/community": {
-      "hash": "760490ec68c21053",
+      "hash": "dd41188cc69e641a",
       "dates": [],
-      "seen": "2026-12-07T17:20:12Z"
+      "seen": "2026-12-28T17:02:27Z"
     },
     "https://x.com/langchain_oss": {
       "hash": "49e1b771706e89eb",
@@ -925,19 +931,19 @@
       "seen": "2026-12-07T17:20:14Z"
     },
     "https://developers.llamaindex.ai": {
-      "hash": "140e6547a4d8728d",
+      "hash": "e8b06a7a29e99ffe",
       "dates": [],
-      "seen": "2026-12-07T17:20:20Z"
+      "seen": "2026-12-28T17:02:31Z"
     },
     "https://discord.gg/dGcwcsnxhU": {
       "hash": "20bed7d440cf44b8",
       "dates": [],
-      "seen": "2026-12-07T17:20:23Z"
+      "seen": "2026-12-28T17:02:32Z"
     },
     "https://developers.llamaindex.ai/python/framework/community/integrations": {
       "hash": "d80366d1f2344a98",
       "dates": [],
-      "seen": "2026-12-07T17:20:26Z"
+      "seen": "2026-12-28T17:02:33Z"
     },
     "https://x.com/llama_index": {
       "hash": "b7921a7943a2da8c",
@@ -945,14 +951,14 @@
       "seen": "2026-12-07T17:20:29Z"
     },
     "https://dspy.ai": {
-      "hash": "c70b760992bda7db",
+      "hash": "1aa6c337c1fb6037",
       "dates": [],
-      "seen": "2026-12-07T17:20:34Z"
+      "seen": "2026-12-28T17:02:37Z"
     },
     "https://discord.gg/XCGy2WDCQB": {
       "hash": "f04de67b7d56a024",
       "dates": [],
-      "seen": "2026-12-07T17:20:37Z"
+      "seen": "2026-12-28T17:02:38Z"
     },
     "https://twitter.com/DSPyOSS": {
       "hash": "9f10cca5720f7bb6",
@@ -960,253 +966,255 @@
       "seen": "2026-12-07T17:20:41Z"
     },
     "https://aaif.io/?p=1363": {
-      "hash": "82dcf40abe4cebb5",
+      "hash": "d9c0d254dae3d10a",
       "dates": [],
-      "seen": "2026-12-07T17:20:44Z"
+      "seen": "2026-12-28T17:02:39Z"
     },
     "https://huggingface.co/blog/winning-aimo-progress-prize": {
-      "hash": "5ad1466d94f419b6",
+      "hash": "5ce42b27fc23e916",
       "dates": [],
-      "seen": "2026-12-07T17:20:46Z"
+      "seen": "2026-12-28T17:02:40Z"
     },
     "https://raw.githubusercontent.com/project-numina/aimo-progress-prize/main/README.md": {
       "hash": "240176fc0b765aaf",
       "dates": [],
-      "seen": "2026-12-07T17:20:48Z"
+      "seen": "2026-12-28T17:02:41Z"
     },
     "https://leanprover-community.github.io/archive/stream/113488-general/topic/Numina.203mil.20XTX.20grant.20to.20make.201.20million.20formal.20problems.html": {
       "hash": "6547aace7577c7a4",
       "dates": [],
-      "seen": "2026-12-07T17:20:50Z"
+      "seen": "2026-12-28T17:02:41Z"
     },
     "https://gr.inc": {
-      "hash": "c130e090ba8f1ef7",
+      "hash": "092e55304071c3e8",
       "dates": [],
-      "seen": "2026-12-07T17:20:54Z"
+      "seen": "2026-12-28T17:02:42Z"
     },
     "https://huggingface.co/GeneralReasoning": {
-      "hash": "dea8d7c8068ccd8b",
+      "hash": "3d6bba394b2cf7c9",
       "dates": [],
-      "seen": "2026-12-07T17:20:56Z"
+      "seen": "2026-12-28T17:02:43Z"
     },
     "https://huggingface.co/datasets/trace-commons/agent-traces": {
-      "hash": "03f7b520ccc0126f",
+      "hash": "40bc6b6c8d7ad7ec",
       "dates": [],
-      "seen": "2026-12-07T17:20:58Z"
+      "seen": "2026-12-28T17:02:44Z"
     },
     "https://sharelm.github.io": {
       "hash": "3cad3a57e7967cf7",
       "dates": [],
-      "seen": "2026-12-07T17:21:07Z"
+      "seen": "2026-12-28T17:02:49Z"
     },
     "https://chromewebstore.google.com/detail/sharelm-share-your-chat-c/nldoebkdaiidhceaphmipeclmlcbljmh": {
-      "hash": "bb1a253c2d1dc6be",
+      "hash": "b3f52f727f93cbeb",
       "dates": [],
-      "seen": "2026-12-07T17:21:09Z"
+      "seen": "2026-12-28T17:02:49Z"
     },
     "https://huggingface.co/datasets/shachardon/ShareLM": {
-      "hash": "cdf8d2d92d728ea1",
+      "hash": "44431e221d76524e",
       "dates": [],
-      "seen": "2026-12-07T17:21:12Z"
+      "seen": "2026-12-28T17:02:50Z"
     },
     "https://arxiv.org/abs/2408.08291v2": {
       "hash": "1e6a9c53d54578bc",
       "dates": [],
-      "seen": "2026-12-07T17:21:14Z"
+      "seen": "2026-12-28T17:02:51Z"
     },
     "https://arxiv.org/pdf/2501.18511v2": {
       "hash": "101cd465356709b9",
       "dates": [],
-      "seen": "2026-12-07T17:21:17Z"
+      "seen": "2026-12-28T17:02:52Z"
     },
     "https://labscommunity.cohere.com/blog/2026/from-reviewing-words-to-building-africas-ai/": {
       "hash": "b635d7b877b5cddb",
       "dates": [],
-      "seen": "2026-12-07T17:21:21Z"
+      "seen": "2026-12-28T17:02:53Z"
     },
     "https://sites.google.com/cohere.com/expedition-aya/faq": {
       "hash": "64a643da7ae020e9",
       "dates": [],
-      "seen": "2026-12-07T17:21:23Z"
+      "seen": "2026-12-28T17:02:54Z"
     },
     "https://arxiv.org/pdf/2503.07920": {
       "hash": "91396c38e5eb4460",
       "dates": [],
-      "seen": "2026-12-07T17:21:27Z"
+      "seen": "2026-12-28T17:02:56Z"
     },
     "https://techafricanews.com/2026/01/14/masakhane-hub-launches-rfp-to-build-ai-datasets-for-50-african-languages/": {
-      "hash": "55a0037ccb24fbb7",
+      "hash": "aaa5b77e0c6206ed",
       "dates": [],
-      "seen": "2026-12-07T17:21:31Z"
+      "seen": "2026-12-28T17:03:01Z"
     },
     "https://hapakenya.com/2026/01/12/masakhane-hub-launches-landmark-funding-initiative-to-scale-ai-for-50-african-languages/": {
-      "hash": "9789935d508e2fec",
+      "hash": "e573d37d4ad751bd",
       "dates": [
         "Deadline: January 25, 2026"
       ],
-      "seen": "2026-12-07T17:21:34Z"
+      "seen": "2026-12-28T17:03:32Z"
     },
     "https://arxiv.org/pdf/2603.13793": {
       "hash": "5d5a6f982f6aa4a6",
       "dates": [],
-      "seen": "2026-12-07T17:21:43Z"
+      "seen": "2026-12-28T17:03:35Z"
     },
     "https://raw.githubusercontent.com/AI4Bharat/IndicVoices/master/README.md": {
       "hash": "8cb6ed1dc3ef3ad7",
       "dates": [],
-      "seen": "2026-12-07T17:22:14Z"
+      "seen": "2026-12-28T17:03:39Z"
     },
     "https://arxiv.org/html/2403.01926v1": {
       "hash": "0f760bf3f596a25d",
       "dates": [],
-      "seen": "2026-12-07T17:22:16Z"
+      "seen": "2026-12-28T17:03:40Z"
     },
     "https://huggingface.co/data-is-better-together": {
-      "hash": "6993d85017902a28",
+      "hash": "1100e17ae42975b2",
       "dates": [],
-      "seen": "2026-12-07T17:22:19Z"
+      "seen": "2026-12-28T17:03:41Z"
     },
     "https://huggingface.co/blog/community-datasets": {
-      "hash": "5df640070708cd51",
+      "hash": "ad2eba84ecf76e82",
       "dates": [],
-      "seen": "2026-12-07T17:22:22Z"
+      "seen": "2026-12-28T17:03:44Z"
     },
     "https://discourse.mozilla.org/t/navbar-changes-and-spontanous-speech-teaser/137034": {
-      "hash": "2fc863023d60d5b2",
+      "hash": "22bd4a449e76fb4e",
       "dates": [],
-      "seen": "2026-12-07T17:22:26Z"
+      "seen": "2026-12-28T17:03:47Z"
     },
     "https://linguistlist.org/issues/36/3037/": {
       "hash": "c35e1640beaac77c",
       "dates": [],
-      "seen": "2026-12-07T17:22:28Z"
+      "seen": "2026-12-28T17:03:47Z"
     },
     "https://mlcommons.org/working-groups/data/datasets/": {
-      "hash": "f40f14ef3c129f67",
+      "hash": "a6e708b2def14cfa",
       "dates": [],
-      "seen": "2026-12-07T17:22:30Z"
+      "seen": "2026-12-28T17:03:48Z"
     },
     "https://mlcommons.org/datasets/peoples-speech/": {
-      "hash": "c2a915e6df001de2",
+      "hash": "f7d7011d8ba6f0d3",
       "dates": [],
-      "seen": "2026-12-07T17:22:32Z"
+      "seen": "2026-12-28T17:03:49Z"
     },
     "https://arxiv.org/abs/2111.09344": {
       "hash": "7ba3ba7410ef6ff0",
       "dates": [],
-      "seen": "2026-12-07T17:22:34Z"
+      "seen": "2026-12-28T17:03:50Z"
     },
     "https://www.itu.int/hub/2022/08/ai-indigenous-languages-maori-te-reo/": {
       "hash": "5ff935cda7f47c43",
       "dates": [],
-      "seen": "2026-12-07T17:22:38Z"
+      "seen": "2026-12-28T17:03:55Z"
     },
     "https://blogs.nvidia.com/blog/te-hiku-media-maori-speech-ai/": {
-      "hash": "9e04b9bf510a0a11",
+      "hash": "0980c1914ac5eb8c",
       "dates": [],
-      "seen": "2026-12-07T17:22:40Z"
+      "seen": "2026-12-28T17:03:56Z"
     },
     "https://www.ntu.edu.sg/cas/news-events/news/detail/african-languages-for-ai--the-project-that-s-gathering-a-huge-new-dataset": {
       "hash": "d89f0203107542b8",
       "dates": [],
-      "seen": "2026-12-07T17:22:42Z"
+      "seen": "2026-12-28T17:03:57Z"
     },
     "https://crowdsource.google.com/about/open-source": {
       "hash": "1277e668e8ada42e",
       "dates": [],
-      "seen": "2026-12-07T17:22:46Z"
+      "seen": "2026-12-28T17:03:58Z"
     },
     "https://research.google/blog/adding-diversity-to-images-with-open-images-extended/": {
-      "hash": "ae7dfc85cbda7db9",
+      "hash": "b3bd9fe7bfb83c30",
       "dates": [],
-      "seen": "2026-12-07T17:22:48Z"
+      "seen": "2026-12-28T17:03:59Z"
     },
     "https://arxiv.org/html/2406.09948v2": {
       "hash": "05a2dda68cbff2f5",
       "dates": [],
-      "seen": "2026-12-07T17:22:51Z"
+      "seen": "2026-12-28T17:04:00Z"
     },
     "https://arxiv.org/pdf/2605.02601": {
       "hash": "0b8760830d971222",
       "dates": [],
-      "seen": "2026-12-07T17:22:53Z"
+      "seen": "2026-12-28T17:04:01Z"
     },
     "https://blog.zooniverse.org/tag/ai/": {
-      "hash": "44cf6f370ec54d00",
+      "hash": "da9ec2d4f038b9c6",
       "dates": [],
-      "seen": "2026-12-07T17:22:55Z"
+      "seen": "2026-12-28T17:04:01Z"
     },
     "https://twin-cities.umn.edu/news-events/milestone-zooniverse": {
-      "hash": "008ac4111652b269",
+      "hash": "ab9b01781cad919c",
       "dates": [],
-      "seen": "2026-12-07T17:22:58Z"
+      "seen": "2026-12-28T17:04:02Z"
     },
     "https://cohere.com/research/scholars-program": {
-      "hash": "b9d5f4624facc06b",
+      "hash": "b17ed4e44c69b189",
       "dates": [],
-      "seen": "2026-12-07T17:23:02Z"
+      "seen": "2026-12-28T17:04:03Z"
     },
     "https://cohere.com/blog/cohere-for-ai-scholars-program-2025": {
-      "hash": "16c5157fedc4ce81",
+      "hash": "51f04bf27095f044",
       "dates": [],
-      "seen": "2026-12-07T17:23:06Z"
+      "seen": "2026-12-28T17:04:05Z"
     },
     "https://huggingface.co/blog/fellowship": {
-      "hash": "60e2791b1f6a7bc7",
+      "hash": "0c21d2ea357e37e3",
       "dates": [
         "deadline is June 13, 2022"
       ],
-      "seen": "2026-12-07T17:23:09Z"
+      "seen": "2026-12-28T17:04:05Z"
     },
     "https://huggingface.co/spaces/hugging-fellows/README/blob/main/README.md": {
-      "hash": "57747c9fa5de5240",
+      "hash": "7e140e7ceaa70887",
       "dates": [],
-      "seen": "2026-12-07T17:23:11Z"
+      "seen": "2026-12-28T17:04:06Z"
     },
     "https://allenai.org/predoctoral-young-investigators": {
-      "hash": "536844c83e6021a4",
+      "hash": "98fb5fb7c6867d07",
       "dates": [],
-      "seen": "2026-12-07T17:23:14Z"
+      "seen": "2026-12-28T17:04:07Z"
     },
     "https://job-boards.greenhouse.io/thealleninstitute/jobs/7514779": {
-      "hash": "68b4e266289de0d0",
+      "hash": "edcd474673569926",
       "dates": [],
-      "seen": "2026-12-07T17:23:17Z"
+      "seen": "2026-12-28T17:04:07Z"
     },
     "https://matsprogram.org/apply": {
-      "hash": "f6764b6bdc98f5bf",
+      "hash": "ce87aa955f495f04",
       "dates": [],
-      "seen": "2026-12-07T17:23:21Z"
+      "seen": "2026-12-28T17:04:08Z"
     },
     "https://matsprogram.org/program/winter-2027": {
-      "hash": "9296d4c96aa7a678",
+      "hash": "696d57a0679bdb9a",
       "dates": [],
-      "seen": "2026-12-07T17:23:25Z"
+      "seen": "2026-12-28T17:04:09Z"
     },
     "https://www.matsprogram.org/residency/apply": {
-      "hash": "f499ce65106e70cd",
-      "dates": [],
-      "seen": "2026-12-07T17:23:28Z"
+      "hash": "b7558ac80ea61485",
+      "dates": [
+        "Closed (Aug 25 to Oct 31, 2026"
+      ],
+      "seen": "2026-12-28T17:04:10Z"
     },
     "https://sparai.org/": {
-      "hash": "65969f10b74992fe",
+      "hash": "d9af526c9f243d42",
       "dates": [],
-      "seen": "2026-12-07T17:23:30Z"
+      "seen": "2026-12-28T17:04:10Z"
     },
     "https://sparai.org/senior-fellows/": {
-      "hash": "633370925cfc4066",
+      "hash": "cdf92e26556069e6",
       "dates": [],
-      "seen": "2026-12-07T17:23:32Z"
+      "seen": "2026-12-28T17:04:11Z"
     },
     "https://www.lesswrong.com/posts/PvnACayHxr9FEmTfF/project-lead-applications-for-ai-safety-camp-2027-are-open": {
       "hash": "e752fa7285a0d123",
       "dates": [],
-      "seen": "2026-12-07T17:23:52Z"
+      "seen": "2026-12-28T17:04:12Z"
     },
     "https://www.lesswrong.com/posts/k57RZxRTvuqTo65G5/ai-safety-camp-11": {
       "hash": "7f8e5ee18050e547",
       "dates": [],
-      "seen": "2026-12-07T17:23:54Z"
+      "seen": "2026-12-28T17:04:13Z"
     },
     "https://www.apartresearch.com/": {
       "hash": "d58f0a29073da940",
@@ -1216,132 +1224,132 @@
     "https://luma.com/ai-control-hackathon-2026-san-francisco-mox": {
       "hash": "6d6ef2056bdb7896",
       "dates": [],
-      "seen": "2026-12-07T17:24:05Z"
+      "seen": "2026-12-28T17:04:16Z"
     },
     "https://pivotal-research.org/fellowship": {
-      "hash": "bffea2ae6175fa5b",
+      "hash": "3f1680fff6174738",
       "dates": [],
-      "seen": "2026-12-07T17:24:11Z"
+      "seen": "2026-12-28T17:04:17Z"
     },
     "https://erafellowship.org/fellowship": {
       "hash": "c13d5585ce872985",
       "dates": [],
-      "seen": "2026-12-07T17:24:48Z"
+      "seen": "2026-12-28T17:04:48Z"
     },
     "https://www.lesswrong.com/posts/vNrJhmYhkGWScqvjT/lasr-labs-winter-2027-applications-are-open": {
-      "hash": "57d98f7f835b45fe",
+      "hash": "5b54abc4a7fd40b7",
       "dates": [],
-      "seen": "2026-12-07T17:25:24Z"
+      "seen": "2026-12-28T17:05:20Z"
     },
     "https://www.lesswrong.com/posts/dzSAsL4fPuBvCCarT/lasr-labs-summer-2026-applications-are-open": {
       "hash": "e469b92886a83068",
       "dates": [],
-      "seen": "2026-12-07T17:25:27Z"
+      "seen": "2026-12-28T17:05:21Z"
     },
     "https://alignment.anthropic.com/2025/anthropic-fellows-program-2026": {
-      "hash": "db4a69fbf9f58850",
+      "hash": "ee0241d73c1e07dd",
       "dates": [],
-      "seen": "2026-12-07T17:25:30Z"
+      "seen": "2026-12-28T17:05:22Z"
     },
     "https://job-boards.greenhouse.io/anthropic/jobs/5183044008": {
-      "hash": "ea069f0d71eb096b",
+      "hash": "92fc90ed3e4c45b7",
       "dates": [],
-      "seen": "2026-12-07T17:25:32Z"
+      "seen": "2026-12-28T17:05:23Z"
     },
     "https://job-boards.greenhouse.io/anthropic/jobs/5023394008": {
-      "hash": "55433a910fa1722e",
+      "hash": "5722931ca141e759",
       "dates": [],
-      "seen": "2026-12-07T17:25:35Z"
+      "seen": "2026-12-28T17:05:23Z"
     },
     "https://openai.com/residency": {
-      "hash": "08dddc46b2584f4b",
+      "hash": "dc04d278713d1a74",
       "dates": [],
-      "seen": "2026-12-07T17:25:40Z"
+      "seen": "2026-12-28T17:05:24Z"
     },
     "https://deepmind.google/student-researcher-program/": {
-      "hash": "74a07906ce59e530",
+      "hash": "a29d96cec8cbc299",
       "dates": [],
-      "seen": "2026-12-07T17:25:42Z"
+      "seen": "2026-12-28T17:05:25Z"
     },
     "https://deepmind.google/scholarships": {
-      "hash": "f39e4ab900b4a32d",
+      "hash": "a84b22adcbd91c10",
       "dates": [],
-      "seen": "2026-12-07T17:25:46Z"
+      "seen": "2026-12-28T17:05:26Z"
     },
     "https://developers.google.com/open-source/gsoc/timeline": {
-      "hash": "5a80ed2db14e7ce9",
+      "hash": "2014743297e1d355",
       "dates": [],
-      "seen": "2026-12-07T17:25:48Z"
+      "seen": "2026-12-28T17:05:27Z"
     },
     "https://developers.google.com/open-source/gsoc/help/student-stipends": {
-      "hash": "f640f64ce353e65e",
+      "hash": "44a115f343c2088d",
       "dates": [],
-      "seen": "2026-12-07T17:25:51Z"
+      "seen": "2026-12-28T17:05:28Z"
     },
     "https://summerofcode.withgoogle.com/programs/2026/organizations": {
       "hash": "20d212df06995c63",
       "dates": [],
-      "seen": "2026-12-07T17:25:53Z"
+      "seen": "2026-12-28T17:05:29Z"
     },
     "https://contribute.cncf.io/blog/2026/01/07/cncf-lfx-2026-term-1-announcement": {
-      "hash": "e81c0a956086865b",
+      "hash": "20ce1d308a7a5ec9",
       "dates": [],
-      "seen": "2026-12-07T17:25:58Z"
+      "seen": "2026-12-28T17:05:30Z"
     },
     "https://riscv.org/community/mentorship/": {
       "hash": "5cc44ebaa20454f8",
       "dates": [],
-      "seen": "2026-12-07T17:26:01Z"
+      "seen": "2026-12-28T17:05:33Z"
     },
     "https://www.kubeflow.org/events/upcoming-events/lfx-2026-term-3/": {
       "hash": "2f974eb8c8fc8b98",
       "dates": [],
-      "seen": "2026-12-07T17:26:05Z"
+      "seen": "2026-12-28T17:05:33Z"
     },
     "https://blog-en.summer-ospp.ac.cn/": {
-      "hash": "d0b551555ee40711",
+      "hash": "b528716e6f25dcb4",
       "dates": [],
-      "seen": "2026-12-07T17:26:06Z"
+      "seen": "2026-12-28T17:05:35Z"
     },
     "https://blog-en.summer-ospp.ac.cn/archives/student-guide": {
-      "hash": "acdf74de6219a93c",
+      "hash": "15d579906ae749ca",
       "dates": [],
-      "seen": "2026-12-07T17:26:08Z"
+      "seen": "2026-12-28T17:05:37Z"
     },
     "https://blog-en.summer-ospp.ac.cn/archives/FAQ": {
-      "hash": "b262691c367186a3",
+      "hash": "b778b2080414cd85",
       "dates": [],
-      "seen": "2026-12-07T17:26:08Z"
+      "seen": "2026-12-28T17:05:39Z"
     },
     "https://github.com/DatawhaleChina": {
-      "hash": "3a51967b30cf2d43",
+      "hash": "69bdb3ad65403faf",
       "dates": [],
-      "seen": "2026-12-07T17:26:14Z"
+      "seen": "2026-12-28T17:05:48Z"
     },
     "https://news.qq.com/rain/a/20260622A07D8700": {
       "hash": "5f80ad6b20f6e6ab",
       "dates": [],
-      "seen": "2026-12-07T17:26:15Z"
+      "seen": "2026-12-28T17:05:50Z"
     },
     "https://developer.aliyun.com/article/1711835": {
-      "hash": "1d968cad14a0fdad",
+      "hash": "ede2f47a60683d16",
       "dates": [],
-      "seen": "2026-12-07T17:26:17Z"
+      "seen": "2026-12-28T17:05:55Z"
     },
     "https://developer.aliyun.com/article/1667447": {
-      "hash": "19ca49619a9ce961",
+      "hash": "e3b0c44298fc1c14",
       "dates": [],
-      "seen": "2026-12-07T17:26:18Z"
+      "seen": "2026-12-28T17:05:58Z"
     },
     "https://github.com/FlagOpen": {
-      "hash": "0e6b7961d8d25f80",
+      "hash": "eb61a2f61927a5dd",
       "dates": [],
-      "seen": "2026-12-07T17:26:21Z"
+      "seen": "2026-12-28T17:05:59Z"
     },
     "https://vir.com.vn/flagos-open-computing-global-challenge-season-1-draws-over-1000-developers-at-baai-conference-154932.html": {
-      "hash": "4181de17cc11f22f",
+      "hash": "31c861e2b1f9ffb0",
       "dates": [],
-      "seen": "2026-12-07T17:26:29Z"
+      "seen": "2026-12-28T17:06:02Z"
     },
     "https://lablab.ai/ai-hackathons": {
       "hash": "1aa88bc87ce149e5",
@@ -1349,14 +1357,14 @@
       "seen": "2026-12-05T18:10:37Z"
     },
     "https://forums.fast.ai/": {
-      "hash": "b21a14cc3b1bbe64",
+      "hash": "853525547a6325bb",
       "dates": [],
-      "seen": "2026-12-07T17:26:34Z"
+      "seen": "2026-12-28T17:06:04Z"
     },
     "https://course.fast.ai/Resources/forums.html": {
       "hash": "6eb5cc65093613b9",
       "dates": [],
-      "seen": "2026-12-07T17:26:37Z"
+      "seen": "2026-12-28T17:06:04Z"
     },
     "https://www.llama.com/llama-ai-innovation/": {
       "hash": "631bb6723e701547",
@@ -1364,162 +1372,162 @@
       "seen": "2026-12-05T18:10:55Z"
     },
     "https://about.fb.com/news/2025/04/llama-impact-grant-recipients/": {
-      "hash": "ecad8682c00f88ff",
+      "hash": "2bcfc657be8df4a6",
       "dates": [],
-      "seen": "2026-12-07T17:26:55Z"
+      "seen": "2026-12-28T17:06:15Z"
     },
     "https://about.fb.com/news/2025/06/accelerating-open-source-innovation-across-sub-saharan-africa-introducing-the-llama-impact-accelerator-program/": {
-      "hash": "15287bd8087ddef2",
+      "hash": "b18ee13a3960d99d",
       "dates": [],
-      "seen": "2026-12-07T17:27:03Z"
+      "seen": "2026-12-28T17:06:19Z"
     },
     "https://dev.events/hackathons/ai": {
-      "hash": "c39315011fc8ae69",
+      "hash": "3ebd66b592bd71b3",
       "dates": [],
-      "seen": "2026-12-07T17:27:13Z"
+      "seen": "2026-12-28T17:06:21Z"
     },
     "https://arcprize.org/competitions/2026": {
-      "hash": "1d5cb1645bdef0a2",
+      "hash": "b7a520643ebb7c0a",
       "dates": [],
-      "seen": "2026-12-07T17:03:20Z"
+      "seen": "2026-12-28T16:55:16Z"
     },
     "https://mlcommons.org/?p=727": {
-      "hash": "9f1ed67bbbec52e3",
+      "hash": "274a49b80345bad6",
       "dates": [],
-      "seen": "2026-12-07T17:06:00Z"
+      "seen": "2026-12-28T16:55:45Z"
     },
     "https://huggingface.co/bigscience": {
-      "hash": "8baa681f179376a8",
+      "hash": "bc19524cf922d899",
       "dates": [],
-      "seen": "2026-12-07T17:06:36Z"
+      "seen": "2026-12-28T16:55:51Z"
     },
     "https://blog.csdn.net/OpenCompass": {
-      "hash": "1c5041fdcfd4785b",
+      "hash": "c2347db10a9a71d8",
       "dates": [],
-      "seen": "2026-12-07T17:14:43Z"
+      "seen": "2026-12-28T16:59:03Z"
     },
     "https://www.aisafety.camp/": {
-      "hash": "e19860e2ebd4cdee",
+      "hash": "ff341aa955107b0e",
       "dates": [],
-      "seen": "2026-12-07T17:23:58Z"
+      "seen": "2026-12-28T17:04:14Z"
     },
     "https://summer.ospp.ac.cn/": {
       "hash": "f5ab3b9aca3137c0",
       "dates": [],
-      "seen": "2026-12-07T17:26:09Z"
+      "seen": "2026-12-28T17:05:41Z"
     },
     "https://docs2026.summer.ospp.ac.cn/help/student%20guide": {
-      "hash": "d82a8a4169470e52",
+      "hash": "00162b589c92485b",
       "dates": [],
-      "seen": "2026-12-07T17:26:10Z"
+      "seen": "2026-12-28T17:05:43Z"
     },
     "https://docs2026.summer.ospp.ac.cn/help/CommunityGuide": {
-      "hash": "7d01eaf64b04bae8",
+      "hash": "f18558aef5b9e99d",
       "dates": [],
-      "seen": "2026-12-07T17:26:11Z"
+      "seen": "2026-12-28T17:05:47Z"
     },
     "https://www.datawhale.cn/learn": {
       "hash": "80d490b8712ff7c2",
       "dates": [],
-      "seen": "2026-12-07T17:26:16Z"
+      "seen": "2026-12-28T17:05:52Z"
     },
     "https://www.fast.ai": {
-      "hash": "5643ff3837440f31",
+      "hash": "4894741be3697c4e",
       "dates": [
         "closing today, we’ve heard from USF that they… Oct 12, 2016",
         "deadline has been extended to 10/17 Oct 8, 2016"
       ],
-      "seen": "2026-12-07T17:26:40Z"
+      "seen": "2026-12-28T17:06:05Z"
     },
     "https://1stproof.org": {
       "hash": "9273cbe941525f71",
       "dates": [],
-      "seen": "2026-12-07T17:27:17Z"
+      "seen": "2026-12-28T17:06:22Z"
     },
     "https://arxiv.org/abs/2602.05192": {
-      "hash": "5b7ac327e989be91",
+      "hash": "809693ab2d1d623e",
       "dates": [],
-      "seen": "2026-12-07T17:27:19Z"
+      "seen": "2026-12-28T17:06:23Z"
     },
     "https://neelguha.github.io/legalbench2.html": {
       "hash": "55035fba8dbc5b95",
       "dates": [],
-      "seen": "2026-12-07T17:27:21Z"
+      "seen": "2026-12-28T17:06:23Z"
     },
     "https://docs.google.com/forms/d/e/1FAIpQLSekltQav_5YoMYAWR3jGmiU1xDN3Y33JDHbYyDQVhAoHkF3Mw/viewform?usp=dialog": {
       "hash": "bd60686807b7dee6",
       "dates": [],
-      "seen": "2026-12-07T17:27:23Z"
+      "seen": "2026-12-28T17:06:24Z"
     },
     "https://hazyresearch.stanford.edu/legalbench": {
       "hash": "07928d44883286ff",
       "dates": [],
-      "seen": "2026-12-07T17:27:29Z"
+      "seen": "2026-12-28T17:06:25Z"
     },
     "https://hazyresearch.stanford.edu/legalbench/contribute": {
       "hash": "a1ec11935061d7c8",
       "dates": [],
-      "seen": "2026-12-07T17:27:32Z"
+      "seen": "2026-12-28T17:06:26Z"
     },
     "https://www.scbench.ai/contributing": {
       "hash": "61073fe7bdd937de",
       "dates": [],
-      "seen": "2026-12-07T17:27:36Z"
+      "seen": "2026-12-28T17:06:26Z"
     },
     "https://discord.gg/BrC4BA9sVj": {
       "hash": "0c3e235363c9c73b",
       "dates": [],
-      "seen": "2026-12-07T17:27:41Z"
+      "seen": "2026-12-28T17:06:30Z"
     },
     "https://google-deepmind.github.io/formal-conjectures/contribute": {
       "hash": "e42df05ea4c494c3",
       "dates": [],
-      "seen": "2026-12-07T17:27:47Z"
+      "seen": "2026-12-28T17:06:34Z"
     },
     "https://arxiv.org/html/2605.13171v1": {
       "hash": "9f70b180e74bcb96",
       "dates": [],
-      "seen": "2026-12-07T17:27:49Z"
+      "seen": "2026-12-28T17:06:35Z"
     },
     "https://erdosproblems.com": {
-      "hash": "5fc2bd7947cc5045",
+      "hash": "85bebac1c23d2ca2",
       "dates": [],
-      "seen": "2026-12-07T17:27:52Z"
+      "seen": "2026-12-28T17:06:40Z"
     },
     "https://mrlbenchmarks.github.io/": {
       "hash": "408b4669f6d6bc27",
       "dates": [],
-      "seen": "2026-12-07T17:28:09Z"
+      "seen": "2026-12-28T17:06:45Z"
     },
     "https://docs.google.com/forms/d/e/1FAIpQLSeFeJihiU8UHmb51zuBtLGfa1xq5Lf3tWfZ9EJz2Ud0UiC3Yw/viewform": {
       "hash": "b1fadc3dc16a97f0",
       "dates": [],
-      "seen": "2026-12-07T17:27:57Z"
+      "seen": "2026-12-28T17:06:41Z"
     },
     "https://discord.gg/35tgtC36eT": {
       "hash": "0bad49a382a8244b",
       "dates": [],
-      "seen": "2026-12-07T17:28:01Z"
+      "seen": "2026-12-28T17:06:42Z"
     },
     "https://github.com/mrlbenchmarks": {
-      "hash": "715aee3d5b481855",
+      "hash": "08b525dd96fe5f28",
       "dates": [],
-      "seen": "2026-12-07T17:28:03Z"
+      "seen": "2026-12-28T17:06:43Z"
     },
     "https://huggingface.co/mrlbenchmarks": {
-      "hash": "f0cc9ae0dfa33238",
+      "hash": "df10f431884a647c",
       "dates": [],
-      "seen": "2026-12-07T17:28:06Z"
+      "seen": "2026-12-28T17:06:44Z"
     },
     "https://arxiv.org/abs/2510.24081v1": {
       "hash": "3463386b005100ec",
       "dates": [],
-      "seen": "2026-12-07T17:28:07Z"
+      "seen": "2026-12-28T17:06:44Z"
     },
     "https://connect.informs.org/discussion/call-for-contributions-a-community-benchmark-for-llms-on-optimization-modeling": {
       "hash": "8b7e7d2824c48be1",
       "dates": [],
-      "seen": "2026-12-07T17:28:14Z"
+      "seen": "2026-12-28T17:06:46Z"
     },
     "https://rdi.berkeley.edu/agentx-agentbeats": {
       "hash": "cb504592728026d5",
@@ -1527,37 +1535,37 @@
         "Deadline: April 21, 2026",
         "Deadline: March 30, 2026"
       ],
-      "seen": "2026-12-07T17:28:17Z"
+      "seen": "2026-12-28T17:06:47Z"
     },
     "https://agentbeats.dev": {
-      "hash": "035dd6562c124674",
+      "hash": "ab495ba3d83790a9",
       "dates": [],
-      "seen": "2026-12-07T17:28:20Z"
+      "seen": "2026-12-28T17:06:48Z"
     },
     "https://discord.gg/uqZUta3MYa": {
       "hash": "b7f0aa1c52008d14",
       "dates": [],
-      "seen": "2026-12-07T17:28:23Z"
+      "seen": "2026-12-28T17:06:49Z"
     },
     "https://taskdev.metr.org/introduction/": {
       "hash": "be99671525a794bf",
       "dates": [],
-      "seen": "2026-12-07T17:28:25Z"
+      "seen": "2026-12-28T17:06:50Z"
     },
     "https://taskdev.metr.org/ideas": {
       "hash": "6b0ef1552a9489da",
       "dates": [],
-      "seen": "2026-12-07T17:28:29Z"
+      "seen": "2026-12-28T17:06:50Z"
     },
     "https://metr.org/blog/2023-12-16-bounty-diverse-hard-tasks-for-llm-agents/": {
       "hash": "588b82293809b778",
       "dates": [],
-      "seen": "2026-12-07T17:28:31Z"
+      "seen": "2026-12-28T17:06:51Z"
     },
     "https://arxiv.org/html/2512.07087v2": {
       "hash": "e899c39b0778c3c1",
       "dates": [],
-      "seen": "2026-12-07T17:28:36Z"
+      "seen": "2026-12-28T17:06:52Z"
     },
     "https://leanprover-community.github.io/archive/stream/458659-Equational/topic/Writing.20the.20paper.html": {
       "hash": "0f5102b09a197fff",
@@ -1567,67 +1575,67 @@
         "until June 30th 2025 @ 💬 Shreyas Srinivas (Dec 09 2025",
         "until that point to update the citation? Shreyas Srinivas (Dec 09 2025"
       ],
-      "seen": "2026-12-07T17:28:41Z"
+      "seen": "2026-12-28T17:06:52Z"
     },
     "https://arxiv.org/pdf/2610.02202": {
       "hash": "82def88527dae2f0",
       "dates": [],
-      "seen": "2026-12-07T17:28:45Z"
+      "seen": "2026-12-28T17:06:54Z"
     },
     "https://frontier-cs.org": {
-      "hash": "49eb059675ec3f82",
+      "hash": "f621a16c8695f43b",
       "dates": [],
-      "seen": "2026-12-07T17:28:49Z"
+      "seen": "2026-12-28T17:06:58Z"
     },
     "https://discord.gg/k4hd2nU4UE": {
       "hash": "a4bfc9b2dfdbe6ba",
       "dates": [],
-      "seen": "2026-12-07T17:28:52Z"
+      "seen": "2026-12-28T17:06:58Z"
     },
     "https://scale.com/blog/rli": {
-      "hash": "8766454152b56ac0",
+      "hash": "ccca607c84a87b61",
       "dates": [],
-      "seen": "2026-12-07T17:28:56Z"
+      "seen": "2026-12-28T17:07:00Z"
     },
     "https://www.mindspore.cn/activities/zh/mindspore-internship-2025-09/_payload.json": {
-      "hash": "5160c2221e9086e7",
+      "hash": "32494f2e92e03c9f",
       "dates": [],
-      "seen": "2026-12-07T17:28:58Z"
+      "seen": "2026-12-28T17:07:05Z"
     },
     "https://github.com/OpenBMB": {
-      "hash": "4311dd5e08ae413b",
+      "hash": "ee6f618bc7d8acd9",
       "dates": [],
-      "seen": "2026-12-07T17:29:00Z"
+      "seen": "2026-12-28T17:07:06Z"
     },
     "https://bbs.csdn.net/topics/620572840": {
-      "hash": "99511b0d5b4c4e97",
+      "hash": "e53b1ff055719e31",
       "dates": [],
-      "seen": "2026-12-07T17:29:03Z"
+      "seen": "2026-12-28T17:07:11Z"
     },
     "https://llmc.nii.ac.jp/en/llm-jp/join/": {
-      "hash": "f1fc49b65fa7b8dd",
+      "hash": "ae762eb28c1a9ae6",
       "dates": [],
-      "seen": "2026-12-07T17:29:06Z"
+      "seen": "2026-12-28T17:07:13Z"
     },
     "https://llm-jp.nii.ac.jp/en/news/the-31th-llm-jp-meeting/": {
-      "hash": "ef758f18b7bc2337",
+      "hash": "9a28356072e0b608",
       "dates": [],
-      "seen": "2026-12-07T17:29:11Z"
+      "seen": "2026-12-28T17:07:15Z"
     },
     "https://huggingface.co/blog/leaderboard-upstage": {
-      "hash": "78410d081c7fa3b6",
+      "hash": "cd5b91e7c7b78489",
       "dates": [],
-      "seen": "2026-12-07T17:29:13Z"
+      "seen": "2026-12-28T17:07:16Z"
     },
     "https://aisingapore.org/aiproducts/sea-lion/": {
       "hash": "b5e05749df1431a7",
       "dates": [],
-      "seen": "2026-12-07T17:30:23Z"
+      "seen": "2026-12-28T17:08:48Z"
     },
     "https://raw.githubusercontent.com/aisingapore/sealion/main/README.md": {
       "hash": "5ad37fdd547b7610",
       "dates": [],
-      "seen": "2026-12-07T17:30:26Z"
+      "seen": "2026-12-28T17:08:48Z"
     },
     "https://www.imda.gov.sg/how-we-can-help/national-multimodal-llm-programme": {
       "hash": "a85fec061610379c",
@@ -1635,74 +1643,74 @@
       "seen": "2026-12-07T17:30:30Z"
     },
     "https://github.com/OpenThaiGPT": {
-      "hash": "1dacb41187e0f854",
+      "hash": "159841f2d4cdaa1f",
       "dates": [],
-      "seen": "2026-12-07T17:30:35Z"
+      "seen": "2026-12-28T17:08:50Z"
     },
     "https://huggingface.co/openthaigpt": {
-      "hash": "8bad94bb9cafcbfc",
+      "hash": "aa8861403842a46f",
       "dates": [],
-      "seen": "2026-12-07T17:30:37Z"
+      "seen": "2026-12-28T17:08:50Z"
     },
     "https://discord.gg/rUTp6dfVUF": {
       "hash": "c1f59489c65c88f1",
       "dates": [],
-      "seen": "2026-12-07T17:30:40Z"
+      "seen": "2026-12-28T17:08:52Z"
     },
     "https://bhashini.gov.in/bhashadaan/hi/home": {
       "hash": "c91e1d1666446a03",
       "dates": [],
-      "seen": "2026-12-07T17:30:56Z"
+      "seen": "2026-12-28T17:08:53Z"
     },
     "https://tally.so/r/w8bMyA": {
       "hash": "6cf64825ccaf5b2c",
       "dates": [],
-      "seen": "2026-12-07T17:30:58Z"
+      "seen": "2026-12-28T17:08:54Z"
     },
     "https://huggingface.co/datasets/silma-ai/arabic-broad-benchmark": {
-      "hash": "0972550c6919b8f9",
+      "hash": "a60ecc1d9c716062",
       "dates": [],
-      "seen": "2026-12-07T17:31:00Z"
+      "seen": "2026-12-28T17:08:55Z"
     },
     "https://huggingface.co/spaces/silma-ai/Arabic-LLM-Broad-Leaderboard": {
-      "hash": "151baa1152a363ba",
+      "hash": "117790424f220f09",
       "dates": [],
-      "seen": "2026-12-07T17:31:03Z"
+      "seen": "2026-12-28T17:08:55Z"
     },
     "https://lacunafund.org/": {
       "hash": "7f956363f1edb3c8",
       "dates": [],
-      "seen": "2026-12-07T17:31:06Z"
+      "seen": "2026-12-28T17:08:56Z"
     },
     "https://deeplearningindaba.com/2026/": {
       "hash": "64c1991f73b0e26d",
       "dates": [],
-      "seen": "2026-12-07T17:31:09Z"
+      "seen": "2026-12-28T17:08:58Z"
     },
     "https://deeplearningindaba.com/2026/?p=410": {
       "hash": "9c2d3bcb749982bb",
       "dates": [],
-      "seen": "2026-12-07T17:31:14Z"
+      "seen": "2026-12-28T17:09:00Z"
     },
     "https://deeplearningindaba.com/2026/indabax/": {
       "hash": "2be53ddf55d29cf0",
       "dates": [],
-      "seen": "2026-12-07T17:31:17Z"
+      "seen": "2026-12-28T17:09:01Z"
     },
     "https://sessionize.com/indabax-nigeria-2026/": {
-      "hash": "bd858eee377fa2ad",
+      "hash": "b9942e6c541dc316",
       "dates": [],
-      "seen": "2026-12-07T17:31:20Z"
+      "seen": "2026-12-28T17:09:03Z"
     },
     "https://datascienceafrica.org/dsa-summer-schools/summer-school-2026": {
-      "hash": "6c453a984de705c6",
+      "hash": "3af164e61f68d457",
       "dates": [],
-      "seen": "2026-12-07T17:31:26Z"
+      "seen": "2026-12-28T17:09:05Z"
     },
     "https://neurips.cc/virtual/2026/affinity-event/137775": {
-      "hash": "bb133048218fefbc",
+      "hash": "acd59a5d0e030bbf",
       "dates": [],
-      "seen": "2026-12-07T17:31:35Z"
+      "seen": "2026-12-28T17:09:08Z"
     },
     "https://icml.cc/virtual/2026/affinity-event/54097": {
       "hash": "522c2b0800bfd9a5",
@@ -1712,164 +1720,166 @@
     "https://pypi.org/project/EuroEval/16.16.1/": {
       "hash": "8ec7caf9e2bde63e",
       "dates": [],
-      "seen": "2026-12-07T17:31:38Z"
+      "seen": "2026-12-28T17:09:11Z"
     },
     "https://huggingface.co/HackApertus": {
-      "hash": "646663b855ba3c42",
+      "hash": "b2ffa7bb84385131",
       "dates": [],
-      "seen": "2026-12-07T17:31:40Z"
+      "seen": "2026-12-28T17:09:12Z"
     },
     "https://hackapertus.ch": {
       "hash": "894535d5fb9b6d94",
       "dates": [],
-      "seen": "2026-12-07T17:31:43Z"
+      "seen": "2026-12-28T17:09:13Z"
     },
     "https://github.com/swiss-ai": {
-      "hash": "e32cefce091c4d04",
+      "hash": "f72b96ad3ade3ef3",
       "dates": [],
-      "seen": "2026-12-07T17:31:46Z"
+      "seen": "2026-12-28T17:09:14Z"
     },
     "https://www.swiss-ai.org/apertus": {
-      "hash": "0a68cda107ecaaf1",
+      "hash": "f35a96d793a448f8",
       "dates": [],
-      "seen": "2026-12-07T17:31:53Z"
+      "seen": "2026-12-28T17:09:16Z"
     },
     "https://cohere.com/blog/tiny-aya-in-the-wild": {
-      "hash": "6bb4bb23cf273745",
+      "hash": "9962e8e0bdf4b652",
       "dates": [],
-      "seen": "2026-12-07T17:31:55Z"
+      "seen": "2026-12-28T17:09:17Z"
     },
     "https://huggingface.co/docs/lerobot": {
-      "hash": "95dc094fba2a720a",
+      "hash": "0d114db419feef26",
       "dates": [],
-      "seen": "2026-12-07T17:31:59Z"
+      "seen": "2026-12-28T17:09:18Z"
     },
     "https://discord.gg/s3KuuzsPFb": {
       "hash": "6f41ce09db2f3f68",
       "dates": [],
-      "seen": "2026-12-07T17:32:02Z"
+      "seen": "2026-12-28T17:09:19Z"
     },
     "https://huggingface.co/lerobot": {
-      "hash": "99e9d434be7c39ba",
+      "hash": "00194c134598c050",
       "dates": [],
-      "seen": "2026-12-07T17:32:04Z"
+      "seen": "2026-12-28T17:09:20Z"
     },
     "https://huggingface.co/LeRobot-worldwide-hackathon": {
-      "hash": "fb4940be050c7fff",
+      "hash": "b6e0a848abc65382",
       "dates": [],
-      "seen": "2026-12-07T17:32:07Z"
+      "seen": "2026-12-28T17:09:20Z"
     },
     "https://huggingface.co/datasets/lerobot/community_dataset_v3": {
-      "hash": "185896374fdd659c",
+      "hash": "a7d5b266c8130d22",
       "dates": [],
-      "seen": "2026-12-07T17:32:09Z"
+      "seen": "2026-12-28T17:09:21Z"
     },
     "https://huggingface.co/blog/lerobot-datasets": {
-      "hash": "a50e077be0cb5ad4",
+      "hash": "1c4b615eca3e1581",
       "dates": [],
-      "seen": "2026-12-07T17:32:11Z"
+      "seen": "2026-12-28T17:09:22Z"
     },
     "https://docs.google.com/forms/d/e/1FAIpQLSeYinS_Y5Bf1ufTnlROULVquD4gw6xY_wUBssfVYkHNaPp4LQ/viewform": {
       "hash": "bdf7fcf2363de3c0",
       "dates": [],
-      "seen": "2026-12-07T17:32:16Z"
+      "seen": "2026-12-28T17:09:26Z"
     },
     "https://pollen-robotics.com/reachy-mini/apps/": {
-      "hash": "68b74438103b9aec",
+      "hash": "6b32df91018d332c",
       "dates": [],
-      "seen": "2026-12-07T17:32:20Z"
+      "seen": "2026-12-28T17:09:26Z"
     },
     "https://pollen-robotics.com/reachy-mini/community/": {
-      "hash": "b40d5d413f9dfe16",
-      "dates": [],
-      "seen": "2026-12-07T17:32:22Z"
+      "hash": "5c6f547caf2a3285",
+      "dates": [
+        "Close enough, welcome back WALL-E Dec 17, 2026"
+      ],
+      "seen": "2026-12-28T17:09:27Z"
     },
     "https://huggingface.co/docs/reachy_mini/index.md": {
-      "hash": "1064ac90a17b68fb",
+      "hash": "ae84479aa4263ac6",
       "dates": [],
-      "seen": "2026-12-07T17:32:25Z"
+      "seen": "2026-12-28T17:09:28Z"
     },
     "https://github.com/kscalelabs": {
-      "hash": "eaf606350da895c4",
+      "hash": "489b31673ec62c4f",
       "dates": [],
-      "seen": "2026-12-07T17:32:28Z"
+      "seen": "2026-12-28T17:09:29Z"
     },
     "https://behavior.stanford.edu/challenge": {
-      "hash": "350fda38ada8f0d9",
+      "hash": "78792582a64d823a",
       "dates": [],
-      "seen": "2026-12-07T17:33:24Z"
+      "seen": "2026-12-28T17:10:30Z"
     },
     "https://discord.gg/bccR5vGFEx": {
       "hash": "e006ef5959f7fb83",
       "dates": [],
-      "seen": "2026-12-07T17:33:27Z"
+      "seen": "2026-12-28T17:10:31Z"
     },
     "https://neuronpedia.org": {
-      "hash": "4ba386aef6fee1cb",
+      "hash": "6bf722d0c19c0c99",
       "dates": [],
-      "seen": "2026-12-07T17:33:33Z"
+      "seen": "2026-12-28T17:10:33Z"
     },
     "https://www.neuronpedia.org/blog": {
-      "hash": "09b545abccc4b8a1",
+      "hash": "9edd0a586b521a06",
       "dates": [],
-      "seen": "2026-12-07T17:33:37Z"
+      "seen": "2026-12-28T17:10:36Z"
     },
     "https://docs.neuronpedia.org": {
       "hash": "99cb38e933d33973",
       "dates": [],
-      "seen": "2026-12-07T17:33:40Z"
+      "seen": "2026-12-28T17:10:39Z"
     },
     "https://discord.gg/cMr5YqbU4y": {
       "hash": "4cacc1650620286a",
       "dates": [],
-      "seen": "2026-12-07T17:33:51Z"
+      "seen": "2026-12-28T17:10:46Z"
     },
     "https://bluedot.org/courses": {
-      "hash": "0d7b330042ebc5a9",
+      "hash": "1061e8cb5bc567c3",
       "dates": [],
-      "seen": "2026-12-07T17:33:53Z"
+      "seen": "2026-12-28T17:10:47Z"
     },
     "https://bluedot.org/courses/technical-ai-safety": {
-      "hash": "777fbac51f3c0662",
+      "hash": "9b24ff048337127b",
       "dates": [],
-      "seen": "2026-12-07T17:33:56Z"
+      "seen": "2026-12-28T17:10:48Z"
     },
     "https://airtable.com/appZIMMH3ywSxS0A9/pagGncV9Sxl2xhrBU/form": {
       "hash": "77d679cc846f1126",
       "dates": [],
-      "seen": "2026-12-07T17:33:58Z"
+      "seen": "2026-12-28T17:10:48Z"
     },
     "https://lesswrong.com/posts/AqeCfBTi42vu4j3CW/arena-10-0-call-for-applicants": {
       "hash": "edaf66087a93426b",
       "dates": [],
-      "seen": "2026-12-07T17:34:02Z"
+      "seen": "2026-12-28T17:10:50Z"
     },
     "https://alignmentforum.org/s/EYjH8M5KLmjuNtJEj": {
       "hash": "4e3db237e032ccf4",
       "dates": [],
-      "seen": "2026-12-07T17:34:07Z"
+      "seen": "2026-12-28T17:10:51Z"
     },
     "https://www.constellation.org/programs/astra-fellowship": {
       "hash": "0ae0176625783737",
       "dates": [],
-      "seen": "2026-12-07T17:34:47Z"
+      "seen": "2026-12-28T17:11:22Z"
     },
     "https://constellation.org/programs/astra": {
       "hash": "0ae0176625783737",
       "dates": [],
-      "seen": "2026-12-07T17:34:49Z"
+      "seen": "2026-12-28T17:11:23Z"
     },
     "https://www.lesswrong.com/posts/udzRTeQFa5dG2RxvJ/apply-for-arbox4-deadline-may-8th": {
       "hash": "ee8994d0bb31a090",
       "dates": [],
-      "seen": "2026-12-07T17:36:01Z"
+      "seen": "2026-12-28T17:12:26Z"
     },
     "https://www.outreachy.org/": {
-      "hash": "139a741283202b26",
+      "hash": "dca150f7911561e7",
       "dates": [
         "deadline March 7, 2026"
       ],
-      "seen": "2026-12-07T17:36:03Z"
+      "seen": "2026-12-28T17:12:27Z"
     },
     "https://www.outreachy.org/outreachy-dec-2026-internship-cohort/": {
       "hash": "997f4be6d93881f4",
@@ -1882,12 +1892,12 @@
         "due March 2, 2027",
         "due March 8, 2027"
       ],
-      "seen": "2026-12-07T17:36:06Z"
+      "seen": "2026-12-28T17:12:28Z"
     },
     "https://www.outreachy.org/apply/eligibility/": {
       "hash": "524c55c9887279b2",
       "dates": [],
-      "seen": "2026-12-07T17:36:08Z"
+      "seen": "2026-12-28T17:12:29Z"
     },
     "https://fellowship.mlh.io": {
       "hash": "369ca4857607f81a",
@@ -1897,103 +1907,103 @@
     "https://developers.google.com/community/gdg": {
       "hash": "d0406db03484a7eb",
       "dates": [],
-      "seen": "2026-12-07T17:36:14Z"
+      "seen": "2026-12-28T17:12:30Z"
     },
     "https://gdg.community.dev": {
-      "hash": "df526a6d4fb92f85",
+      "hash": "91c2932a9b9e5564",
       "dates": [],
-      "seen": "2026-12-07T17:36:17Z"
+      "seen": "2026-12-28T17:12:32Z"
     },
     "https://pytorch.org/programs/ambassadors/application-process/": {
-      "hash": "de4c4ea5244482a3",
+      "hash": "71038560435ab2d1",
       "dates": [
         "Close Thursday, June 18, 2026",
         "closed on June 18, 2026"
       ],
-      "seen": "2026-12-07T17:36:21Z"
+      "seen": "2026-12-28T17:12:34Z"
     },
     "https://pytorch.org/blog/pytorch-docathon-2026-results/": {
-      "hash": "4a6ca64609163f23",
+      "hash": "c9a68cebe693bf3d",
       "dates": [],
-      "seen": "2026-12-07T17:36:25Z"
+      "seen": "2026-12-28T17:12:35Z"
     },
     "https://community.linuxfoundation.org/events/details/lfhq-pytorch-foundation-presents-pytorch-docathon-may-5-19th-2026/": {
       "hash": "33f3ef17cc0c801d",
       "dates": [],
-      "seen": "2026-12-07T17:36:43Z"
+      "seen": "2026-12-28T17:12:37Z"
     },
     "https://huggingface.co/learn/agents-course": {
-      "hash": "69cb5220c56940cb",
+      "hash": "c8296f58690fb275",
       "dates": [],
-      "seen": "2026-12-07T17:36:48Z"
+      "seen": "2026-12-28T17:12:37Z"
     },
     "https://huggingface.co/learn/agents-course/en/unit4/get-your-certificate": {
-      "hash": "1b824e77f7cc3df1",
+      "hash": "1a2d91c3ff0323dc",
       "dates": [],
-      "seen": "2026-12-07T17:36:50Z"
+      "seen": "2026-12-28T17:12:38Z"
     },
     "https://blog.google/innovation-and-ai/technology/developers-tools/ai-agents-intensive-recap-2026/": {
-      "hash": "f31e4d852e150ae7",
+      "hash": "d83a9429a9063344",
       "dates": [],
-      "seen": "2026-12-07T17:36:52Z"
+      "seen": "2026-12-28T17:12:39Z"
     },
     "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-genai-intensive-course-vibe-coding-june-2026": {
-      "hash": "b24439deb353f1da",
+      "hash": "c46d84afbcfc9d1b",
       "dates": [],
-      "seen": "2026-12-07T17:37:12Z"
+      "seen": "2026-12-28T17:12:40Z"
     },
     "https://datatalks.club/courses/llm-zoomcamp/": {
-      "hash": "99170e72e2f495a2",
+      "hash": "dd5ddc29a4bc417a",
       "dates": [],
-      "seen": "2026-12-07T17:37:31Z"
+      "seen": "2026-12-28T17:12:41Z"
     },
     "https://github.com/DataTalksClub": {
-      "hash": "feaf48bf570292b6",
+      "hash": "63080ce64491687a",
       "dates": [],
-      "seen": "2026-12-07T17:37:34Z"
+      "seen": "2026-12-28T17:12:42Z"
     },
     "https://fullstackdeeplearning.com/course/": {
       "hash": "4a17e0bd56c15cfb",
       "dates": [],
-      "seen": "2026-12-07T17:37:36Z"
+      "seen": "2026-12-28T17:12:43Z"
     },
     "https://fullstackdeeplearning.com/course/2022/": {
       "hash": "647e44375cc1ae56",
       "dates": [],
-      "seen": "2026-12-07T17:37:38Z"
+      "seen": "2026-12-28T17:12:43Z"
     },
     "https://aitinkerers.org": {
-      "hash": "720dada03356d11c",
+      "hash": "414f61c360dd6704",
       "dates": [],
-      "seen": "2026-12-07T17:37:43Z"
+      "seen": "2026-12-28T17:12:46Z"
     },
     "https://site.wandb.ai/courses": {
-      "hash": "5199adeed5a29209",
+      "hash": "727e6e1bb3d00239",
       "dates": [],
-      "seen": "2026-12-07T17:37:50Z"
+      "seen": "2026-12-28T17:12:47Z"
     },
     "https://wandb.ai/site/academic": {
-      "hash": "4aed8550893b4cde",
+      "hash": "09fda9731fedc090",
       "dates": [],
-      "seen": "2026-12-07T17:37:54Z"
+      "seen": "2026-12-28T17:12:48Z"
     },
     "https://studentambassadors.microsoft.com": {
       "hash": "041083cb15182cf4",
       "dates": [],
-      "seen": "2026-12-07T17:37:59Z"
+      "seen": "2026-12-28T17:12:49Z"
     },
     "https://techcommunity.microsoft.com/t5/the-skills-hub-blog/a-new-chapter-for-the-microsoft-student-ambassadors-program/ba-p/4508104": {
       "hash": "d2596a700d0fdfc1",
       "dates": [],
-      "seen": "2026-12-07T17:38:08Z"
+      "seen": "2026-12-28T17:12:53Z"
     },
     "https://aws.amazon.com/ai/learn/scholarship/": {
-      "hash": "ae30d8c1b2a1b704",
+      "hash": "dbef1ddaf2b66a34",
       "dates": [
         "close on Udacity (earlier if all 100,000 seats are filled) August 4, 2026",
         "deadline: July 13, 2026"
       ],
-      "seen": "2026-12-07T17:38:12Z"
+      "seen": "2026-12-28T17:12:54Z"
     },
     "https://udacity.com/scholarships/aws-ai-ml-scholars": {
       "hash": "7dd25957519a9358",
@@ -2001,37 +2011,37 @@
         "Deadline July 27, 2026",
         "close on June 24, 2026"
       ],
-      "seen": "2026-12-07T17:38:16Z"
+      "seen": "2026-12-28T17:12:54Z"
     },
     "https://www.nvidia.com/en-gb/training/educator-programs/university-ambassador-program": {
       "hash": "8ebfd7fa8429ea19",
       "dates": [],
-      "seen": "2026-12-07T17:38:37Z"
+      "seen": "2026-12-28T17:12:55Z"
     },
     "https://cs336.stanford.edu": {
       "hash": "9bb08b1b4e7983be",
       "dates": [],
-      "seen": "2026-12-07T17:38:39Z"
+      "seen": "2026-12-28T17:12:57Z"
     },
     "https://www.inaturalist.org": {
-      "hash": "b7fa5a9d661014a8",
+      "hash": "2b2e155bf23a7576",
       "dates": [],
-      "seen": "2026-12-07T17:38:41Z"
+      "seen": "2026-12-28T17:12:57Z"
     },
     "https://arxiv.org/html/2509.22311v2": {
       "hash": "32be95b6f217043d",
       "dates": [],
-      "seen": "2026-12-07T17:38:46Z"
+      "seen": "2026-12-28T17:12:58Z"
     },
     "https://www.manchester.ac.uk/discover/news/cyborg-collaboration-finds-40000-ring-galaxies/": {
-      "hash": "63f605211cc6706c",
+      "hash": "a52259f2824275f6",
       "dates": [],
-      "seen": "2026-12-07T17:38:51Z"
+      "seen": "2026-12-28T17:13:00Z"
     },
     "https://www.ipd.uw.edu/2019/06/foldit-protein-design": {
-      "hash": "7dd7e3ce56909a09",
+      "hash": "654dd7a8f9d3f56e",
       "dates": [],
-      "seen": "2026-12-07T17:38:55Z"
+      "seen": "2026-12-28T17:13:04Z"
     },
     "https://www.nature.com/articles/s41586-019-1274-4": {
       "hash": "6c99fe8bbf77dcc9",
@@ -2046,134 +2056,134 @@
     "https://goodfirstissue.dev": {
       "hash": "1405819a01273d7f",
       "dates": [],
-      "seen": "2026-12-07T17:39:10Z"
+      "seen": "2026-12-28T17:13:35Z"
     },
     "https://up-for-grabs.net": {
       "hash": "98ddfa7ac05a2ad5",
       "dates": [],
-      "seen": "2026-12-07T17:39:15Z"
+      "seen": "2026-12-28T17:13:43Z"
     },
     "https://github.com/up-for-grabs": {
-      "hash": "6cd2c59e4c43128b",
+      "hash": "1debab9023d8e4b5",
       "dates": [],
-      "seen": "2026-12-07T17:39:17Z"
+      "seen": "2026-12-28T17:13:44Z"
     },
     "https://i.ifeng.com/c/8x6SyWqLOr0": {
-      "hash": "1267fe7cd103e1c4",
+      "hash": "4ec308070d6e5a65",
       "dates": [],
-      "seen": "2026-12-07T17:39:25Z"
+      "seen": "2026-12-28T17:15:32Z"
     },
     "https://www.stdaily.com/web/gdxw/2026-09/01/content_572985.html": {
-      "hash": "3bff5ceaf5403f1d",
+      "hash": "70a64d75669f84f7",
       "dates": [],
-      "seen": "2026-12-07T17:39:26Z"
+      "seen": "2026-12-28T17:15:36Z"
     },
     "https://tianchi.aliyun.com/": {
       "hash": "70a56e5fe0aa22e8",
       "dates": [],
-      "seen": "2026-12-07T17:39:27Z"
+      "seen": "2026-12-28T17:15:38Z"
     },
     "https://www.ncsti.gov.cn/kjdt/tzgg/202605/t20260529_248261.html": {
-      "hash": "49a66a09ce5afbf1",
+      "hash": "e0fa58ab22abd97c",
       "dates": [],
-      "seen": "2026-12-07T17:39:28Z"
+      "seen": "2026-12-28T17:15:42Z"
     },
     "https://www.stdaily.com/web/gdxw/2026-02/04/content_470323.html": {
-      "hash": "b46eb758eabb37df",
+      "hash": "3c73a3da461838bc",
       "dates": [],
-      "seen": "2026-12-07T17:39:29Z"
+      "seen": "2026-12-28T17:15:43Z"
     },
     "https://hznews.hangzhou.com.cn/chengshi/content/2026-07/22/content_9261136.htm": {
       "hash": "c5de3a6b53fa06e4",
       "dates": [],
-      "seen": "2026-12-07T17:39:30Z"
+      "seen": "2026-12-28T17:15:45Z"
     },
     "https://seacrowd.org/": {
-      "hash": "6de8803bb3feccef",
+      "hash": "cdad21c4405a4d5d",
       "dates": [],
-      "seen": "2026-12-07T17:07:16Z"
+      "seen": "2026-12-28T16:56:03Z"
     },
     "https://seacrowd.org/contribute": {
-      "hash": "473d31071df580f0",
+      "hash": "9a6e09966877b6d9",
       "dates": [],
-      "seen": "2026-12-07T17:07:18Z"
+      "seen": "2026-12-28T16:56:03Z"
     },
     "https://seacrowd.org/apprenticeship": {
-      "hash": "b64551c0bf78c745",
+      "hash": "504e071fed4d0e6d",
       "dates": [
         "until Dec 13, 2026"
       ],
-      "seen": "2026-12-07T17:07:20Z"
+      "seen": "2026-12-28T16:56:04Z"
     },
     "https://zindi.world/": {
       "hash": "c3aef84e860a7db8",
       "dates": [],
-      "seen": "2026-12-07T17:09:37Z"
+      "seen": "2026-12-28T16:57:00Z"
     },
     "https://ple-bench.com": {
-      "hash": "8230ee64a53d6039",
+      "hash": "17b03ad11fe45ef0",
       "dates": [],
-      "seen": "2026-12-07T17:13:21Z"
+      "seen": "2026-12-28T16:58:04Z"
     },
     "https://www.kaggle.com/competitions/physical-engineerings-last-exam": {
       "hash": "91f4c819d2aeba69",
       "dates": [],
-      "seen": "2026-12-07T17:13:23Z"
+      "seen": "2026-12-28T16:58:04Z"
     },
     "https://opencompass.readthedocs.io/en/latest/": {
-      "hash": "5eddbfb9ecf00608",
+      "hash": "4155aa79c5c05dac",
       "dates": [],
-      "seen": "2026-12-07T17:14:41Z"
+      "seen": "2026-12-28T16:59:00Z"
     },
     "https://opentraces.ai/docs/contributing/development": {
       "hash": "74fd36db98553a73",
       "dates": [],
-      "seen": "2026-12-07T17:21:05Z"
+      "seen": "2026-12-28T17:02:48Z"
     },
     "https://ghananlp.org": {
       "hash": "2decf4184d3dbafb",
       "dates": [],
-      "seen": "2026-12-07T17:21:37Z"
+      "seen": "2026-12-28T17:03:33Z"
     },
     "https://ghananlp.org/getinvolved/slack-community/": {
       "hash": "746cd61db4132ae9",
       "dates": [],
-      "seen": "2026-12-07T17:21:40Z"
+      "seen": "2026-12-28T17:03:33Z"
     },
     "https://starfieldlabs.ai/ai-hackathons": {
-      "hash": "a4297b968f5db132",
+      "hash": "cfa402f730b3d60e",
       "dates": [],
-      "seen": "2026-12-07T17:26:32Z"
+      "seen": "2026-12-28T17:06:03Z"
     },
     "https://dev.meta.ai/llama/llama-ai-innovation/": {
-      "hash": "8b7a74f9b2148a59",
+      "hash": "b9160c4775abb117",
       "dates": [],
-      "seen": "2026-12-07T17:26:45Z"
+      "seen": "2026-12-28T17:06:07Z"
     },
     "https://www.latinxinai.org": {
-      "hash": "445eaf795acab050",
+      "hash": "33f2c2f07b2551d6",
       "dates": [],
-      "seen": "2026-12-07T17:31:28Z"
+      "seen": "2026-12-28T17:09:05Z"
     },
     "https://www.latinxinai.org/mentorship-program": {
       "hash": "6e981079de2863a6",
       "dates": [],
-      "seen": "2026-12-07T17:31:31Z"
+      "seen": "2026-12-28T17:09:06Z"
     },
     "https://www.cbai.ai/ais-research-fellowship": {
       "hash": "50ed40335cc6045c",
       "dates": [],
-      "seen": "2026-12-07T17:34:52Z"
+      "seen": "2026-12-28T17:11:24Z"
     },
     "https://caish.org/mars": {
-      "hash": "e0668b5e4f90168f",
+      "hash": "2b926030508b6a75",
       "dates": [],
-      "seen": "2026-12-07T17:35:58Z"
+      "seen": "2026-12-28T17:12:25Z"
     },
     "https://fellowship.mlh.com/": {
       "hash": "369ca4857607f81a",
       "dates": [],
-      "seen": "2026-12-07T17:36:10Z"
+      "seen": "2026-12-28T17:12:30Z"
     },
     "https://www.datafountain.cn/competitions": {
       "hash": "eee6cf55c23e92a8",
@@ -2181,189 +2191,189 @@
       "seen": "2026-12-07T17:39:24Z"
     },
     "https://wspnest.github.io/": {
-      "hash": "b8f54ecdd27ee2c7",
+      "hash": "47ffd3125cc71440",
       "dates": [],
-      "seen": "2026-12-07T17:39:32Z"
+      "seen": "2026-12-28T17:15:46Z"
     },
     "https://discord.gg/fzTwQeq6g": {
-      "hash": "8422b0638938ee3f",
+      "hash": "053bc65874ad6098",
       "dates": [],
-      "seen": "2026-12-07T17:39:38Z"
+      "seen": "2026-12-28T17:15:53Z"
     },
     "https://fantastic-ml.com/": {
       "hash": "d6ceebc7e16bf45f",
       "dates": [],
-      "seen": "2026-12-07T17:39:40Z"
+      "seen": "2026-12-28T17:15:54Z"
     },
     "https://discord.gg/dKQhTDJhb": {
-      "hash": "7ee5c2f3508aeed5",
+      "hash": "b7bb9f605e278498",
       "dates": [],
-      "seen": "2026-12-07T17:39:47Z"
+      "seen": "2026-12-28T17:15:58Z"
     },
     "https://arxiv.org/abs/2612.03329": {
       "hash": "353a56afde7d30b1",
       "dates": [],
-      "seen": "2026-12-07T17:39:48Z"
+      "seen": "2026-12-28T17:15:58Z"
     },
     "https://www.gpumode.com/": {
       "hash": "2acf77e073e84645",
       "dates": [],
-      "seen": "2026-12-07T17:39:51Z"
+      "seen": "2026-12-28T17:15:59Z"
     },
     "https://discord.gg/gpumode": {
       "hash": "2acf77e073e84645",
       "dates": [],
-      "seen": "2026-12-07T17:40:12Z"
+      "seen": "2026-12-28T17:16:00Z"
     },
     "https://discord.gg/X4MaxPgA": {
       "hash": "053bc65874ad6098",
       "dates": [],
-      "seen": "2026-12-07T17:40:21Z"
+      "seen": "2026-12-28T17:16:13Z"
     },
     "https://docs.flashinfer.ai": {
-      "hash": "79a17250a305363c",
+      "hash": "54f1869d034f6a29",
       "dates": [],
-      "seen": "2026-12-07T17:40:49Z"
+      "seen": "2026-12-28T17:16:20Z"
     },
     "https://triton-lang.org/": {
       "hash": "4f3df281c0ab679a",
       "dates": [],
-      "seen": "2026-12-07T17:40:54Z"
+      "seen": "2026-12-28T17:16:27Z"
     },
     "https://medarena.ai": {
       "hash": "689b78edbd850036",
       "dates": [],
-      "seen": "2026-12-07T17:40:57Z"
+      "seen": "2026-12-28T17:16:27Z"
     },
     "https://arxiv.org/abs/2603.15677": {
-      "hash": "8b9aed3b90f8bc7b",
+      "hash": "23a4524e94d9d599",
       "dates": [],
-      "seen": "2026-12-07T17:40:59Z"
+      "seen": "2026-12-28T17:16:28Z"
     },
     "https://hai.stanford.edu/news/medarena-comparing-llms-for-medicine-in-the-wild": {
-      "hash": "4dec66beaee02c54",
+      "hash": "40717e485d2225a1",
       "dates": [],
-      "seen": "2026-12-07T17:41:02Z"
+      "seen": "2026-12-28T17:16:29Z"
     },
     "https://inclusionmed.ai/": {
       "hash": "e554c1d41fdf742a",
       "dates": [],
-      "seen": "2026-12-07T17:41:06Z"
+      "seen": "2026-12-28T17:16:30Z"
     },
     "https://inclusionmed.ai/#/contribute": {
       "hash": "e554c1d41fdf742a",
       "dates": [],
-      "seen": "2026-12-07T17:41:09Z"
+      "seen": "2026-12-28T17:16:31Z"
     },
     "https://arxiv.org/abs/2611.21218": {
       "hash": "fe917df8abd652da",
       "dates": [],
-      "seen": "2026-12-07T17:41:12Z"
+      "seen": "2026-12-28T17:16:34Z"
     },
     "https://physionetchallenges.org/": {
       "hash": "3c6a9f0a3de0e93f",
       "dates": [],
-      "seen": "2026-12-07T17:41:17Z"
+      "seen": "2026-12-28T17:16:36Z"
     },
     "https://moody-challenge.physionet.org/2026/": {
       "hash": "d3c9f24e6a223cac",
       "dates": [],
-      "seen": "2026-12-07T17:41:19Z"
+      "seen": "2026-12-28T17:16:36Z"
     },
     "https://groups.google.com/g/physionet-challenges": {
       "hash": "6bef09d1fa042fc6",
       "dates": [],
-      "seen": "2026-12-07T17:41:22Z"
+      "seen": "2026-12-28T17:16:37Z"
     },
     "https://dreamchallenges.org/": {
       "hash": "5a7c9749124e3607",
       "dates": [],
-      "seen": "2026-12-07T17:41:24Z"
+      "seen": "2026-12-28T17:16:38Z"
     },
     "https://dreamchallenges.org/open-challenges/": {
       "hash": "3078690f6751a2b5",
       "dates": [],
-      "seen": "2026-12-07T17:41:26Z"
+      "seen": "2026-12-28T17:16:39Z"
     },
     "https://www.synapse.org/Synapse:syn77349038/wiki/643745": {
       "hash": "a263b4fa85150267",
       "dates": [],
-      "seen": "2026-12-07T17:41:29Z"
+      "seen": "2026-12-28T17:16:39Z"
     },
     "https://www.synapse.org/Synapse:syn68634259/wiki/633407": {
       "hash": "4273a4fd4603b68f",
       "dates": [],
-      "seen": "2026-12-07T17:41:31Z"
+      "seen": "2026-12-28T17:16:40Z"
     },
     "https://www.synapse.org/Synapse:syn75465972/wiki/641827": {
       "hash": "78c9e31fec2bb0ac",
       "dates": [],
-      "seen": "2026-12-07T17:41:33Z"
+      "seen": "2026-12-28T17:16:41Z"
     },
     "https://openai.com/form/life-science-contributors/": {
-      "hash": "2204ee418833bbc1",
+      "hash": "943a108b6f302313",
       "dates": [],
-      "seen": "2026-12-07T17:41:36Z"
+      "seen": "2026-12-28T17:16:42Z"
     },
     "https://lamalab-org.github.io/chembench/contribute_questions": {
       "hash": "902bc578a42722ed",
       "dates": [],
-      "seen": "2026-12-07T17:41:41Z"
+      "seen": "2026-12-28T17:16:43Z"
     },
     "https://forms.gle/57Y8RRgFgmGsRbF49": {
       "hash": "1c4be9673f20c32b",
       "dates": [],
-      "seen": "2026-12-07T17:41:45Z"
+      "seen": "2026-12-28T17:16:44Z"
     },
     "https://arxiv.org/abs/2404.01475": {
       "hash": "42f5ee1984ea5442",
       "dates": [],
-      "seen": "2026-12-07T17:41:48Z"
+      "seen": "2026-12-28T17:16:47Z"
     },
     "https://openproblems.bio/": {
       "hash": "a2ab9d55d4f771fc",
       "dates": [],
-      "seen": "2026-12-07T17:41:51Z"
+      "seen": "2026-12-28T17:16:48Z"
     },
     "https://openproblems.bio/documentation": {
       "hash": "3d4560e43e187c6b",
       "dates": [],
-      "seen": "2026-12-07T17:41:54Z"
+      "seen": "2026-12-28T17:16:49Z"
     },
     "https://github.com/openproblems-bio": {
-      "hash": "d63222c32a566be1",
+      "hash": "979c12fd656f4824",
       "dates": [],
-      "seen": "2026-12-07T17:41:57Z"
+      "seen": "2026-12-28T17:16:50Z"
     },
     "https://discord.gg/PEmRN4tjvE": {
       "hash": "a5502cce12bcab73",
       "dates": [],
-      "seen": "2026-12-07T17:42:00Z"
+      "seen": "2026-12-28T17:16:51Z"
     },
     "https://openproblems.bio/events": {
-      "hash": "df5e37d95214cf95",
+      "hash": "d8c267157257ce45",
       "dates": [],
-      "seen": "2026-12-07T17:42:03Z"
+      "seen": "2026-12-28T17:16:52Z"
     },
     "https://virtualcellchallenge.org/": {
       "hash": "cb37e78ec4814cf8",
       "dates": [],
-      "seen": "2026-12-07T17:42:06Z"
+      "seen": "2026-12-28T17:16:53Z"
     },
     "https://arcinstitute.org/news/virtual-cell-challenge-2026": {
       "hash": "0cffdd53b87298a2",
       "dates": [],
-      "seen": "2026-12-07T17:42:08Z"
+      "seen": "2026-12-28T17:16:53Z"
     },
     "https://proteinbase.com/competitions": {
-      "hash": "2e3e8391160f7688",
+      "hash": "1f9861da5e56d23d",
       "dates": [],
-      "seen": "2026-12-07T17:42:11Z"
+      "seen": "2026-12-28T17:16:54Z"
     },
     "https://proteinbase.com/competitions/anthropic-adaptyv-2026": {
-      "hash": "b51fb7a1b812c7cf",
+      "hash": "85d6678209f1cd90",
       "dates": [],
-      "seen": "2026-12-07T17:42:14Z"
+      "seen": "2026-12-28T17:16:56Z"
     },
     "https://adaptyvbio.substack.com/": {
       "hash": "9fce8eb46022840e",
@@ -2371,83 +2381,208 @@
       "seen": "2026-12-07T17:42:17Z"
     },
     "https://openadmet.org/": {
-      "hash": "5045e21d53cbba38",
+      "hash": "9a44ff62e2961762",
       "dates": [],
-      "seen": "2026-12-07T17:42:19Z"
+      "seen": "2026-12-28T17:16:56Z"
     },
     "https://openadmet.org/blindchallenges/": {
       "hash": "b9d740c477b9136e",
       "dates": [],
-      "seen": "2026-12-07T17:42:21Z"
+      "seen": "2026-12-28T17:16:57Z"
     },
     "https://cache-challenge.org/": {
       "hash": "54d96a8f7f112710",
       "dates": [],
-      "seen": "2026-12-07T17:42:24Z"
+      "seen": "2026-12-28T17:17:00Z"
     },
     "https://conscience.ca/cache-challenge/": {
       "hash": "9bb717b3b9316e16",
       "dates": [],
-      "seen": "2026-12-07T17:42:27Z"
+      "seen": "2026-12-28T17:17:01Z"
     },
     "https://wp.lancs.ac.uk/cfie/": {
       "hash": "cc8b0423658dc10d",
       "dates": [],
-      "seen": "2026-12-07T17:42:33Z"
+      "seen": "2026-12-28T17:17:05Z"
+    },
+    "https://arena.ai/": {
+      "hash": "3efddb7a8da677b2",
+      "dates": [],
+      "seen": "2026-12-28T16:55:30Z"
+    },
+    "https://www.harbor-index.org/contribute": {
+      "hash": "eb8c6f9b22c52bc0",
+      "dates": [],
+      "seen": "2026-12-28T16:57:16Z"
+    },
+    "https://www.mercor.com/apex/partner-benchmarks/ple-bench-leaderboard/": {
+      "hash": "ef0386bb29a79267",
+      "dates": [],
+      "seen": "2026-12-28T16:58:02Z"
+    },
+    "https://slator.com/cohere-labs-launches-vision-language-dataset-for-african-languages/": {
+      "hash": "438271cc925c42ec",
+      "dates": [],
+      "seen": "2026-12-28T17:02:53Z"
+    },
+    "https://www.mozillafoundation.org/en/blog/common-voice-navbar-changes-and-spontaneous-speech": {
+      "hash": "ac87e589c9fcfa38",
+      "dates": [],
+      "seen": "2026-12-28T17:03:46Z"
+    },
+    "https://tehiku.nz/te-hiku-tech/korero-maori/": {
+      "hash": "a3d544860453e896",
+      "dates": [],
+      "seen": "2026-12-28T17:03:52Z"
+    },
+    "https://apartresearch.com/sprints": {
+      "hash": "572ebe52f1a3e48a",
+      "dates": [],
+      "seen": "2026-12-28T17:04:15Z"
+    },
+    "https://www.mercor.com/apex/methodology/": {
+      "hash": "3cf4c4fc260dcd42",
+      "dates": [],
+      "seen": "2026-12-28T17:06:59Z"
+    },
+    "https://eternagame.org/": {
+      "hash": "656f6ee8b94fc942",
+      "dates": [],
+      "seen": "2026-12-28T17:13:35Z"
+    },
+    "https://www.aiinnovation.com.cn": {
+      "hash": "4b5e57f6eb2f42b9",
+      "dates": [],
+      "seen": "2026-12-28T17:15:34Z"
+    },
+    "https://www.kaggle.com/competitions?listOption=active": {
+      "hash": "62b7fd1552f6496e",
+      "dates": [],
+      "seen": "2026-12-28T17:17:06Z"
+    },
+    "https://www.kaggle.com/discussions": {
+      "hash": "eb2e5787272654c4",
+      "dates": [],
+      "seen": "2026-12-28T17:17:06Z"
+    },
+    "https://sciences-last-exam.org/contribute": {
+      "hash": "9a0e75ca7936190e",
+      "dates": [],
+      "seen": "2026-12-28T17:17:07Z"
+    },
+    "https://sciences-last-exam.org/": {
+      "hash": "255a53bff1415c56",
+      "dates": [],
+      "seen": "2026-12-28T17:17:07Z"
+    },
+    "https://www.benchflow.ai/frontierphysics": {
+      "hash": "f9ddfa3b7711c8f0",
+      "dates": [],
+      "seen": "2026-12-28T17:17:09Z"
+    },
+    "https://thinking-space.github.io/AutoRLBench/contribute.html": {
+      "hash": "26ad864b77649e15",
+      "dates": [],
+      "seen": "2026-12-28T17:17:10Z"
+    },
+    "https://bounties.tinygrad.org": {
+      "hash": "e3b0c44298fc1c14",
+      "dates": [],
+      "seen": "2026-12-28T17:17:14Z"
+    },
+    "https://corrigibilityresearch.org/fund/": {
+      "hash": "141f857b84afd954",
+      "dates": [],
+      "seen": "2026-12-28T17:17:14Z"
+    },
+    "https://aisafety.ca/opportunities/rfp-ai-safety-evaluation-capacity/": {
+      "hash": "15629201f59876d1",
+      "dates": [
+        "deadline: January 7, 2027"
+      ],
+      "seen": "2026-12-28T17:17:15Z"
+    },
+    "https://cifarportal.smapply.io/prog/ai_safety_catalyst_call_evaluations/": {
+      "hash": "d1fe80e1a443be17",
+      "dates": [
+        "Deadline Jan 7 2027",
+        "close on January 7, 2027"
+      ],
+      "seen": "2026-12-28T17:17:16Z"
+    },
+    "https://www.mercor.com/careers/1d59ce50-4207-4d95-b7fd-5a01e90b0897/": {
+      "hash": "9b508ebaca682d55",
+      "dates": [],
+      "seen": "2026-12-28T17:17:17Z"
+    },
+    "https://argus-benchmark.github.io/": {
+      "hash": "9163346d145e0686",
+      "dates": [],
+      "seen": "2026-12-28T17:17:18Z"
+    },
+    "https://luma.com/mistral-jqs5": {
+      "hash": "a467c19fc1c4d0e8",
+      "dates": [],
+      "seen": "2026-12-28T17:17:19Z"
+    },
+    "https://www.t-hub.co/hartford-hackathon": {
+      "hash": "ba96ca440a4fb8e7",
+      "dates": [],
+      "seen": "2026-12-28T17:17:20Z"
     }
   },
   "repos": {
     "google/BIG-bench": {
       "pushed_at": "2024-07-19T11:57:37Z",
-      "stars": 3241,
+      "stars": 3242,
       "archived": true,
       "labels": {
         "wanted": 0
       },
-      "seen": "2026-12-07T17:01:11Z"
+      "seen": "2026-12-28T16:54:11Z"
     },
     "centerforaisafety/hle": {
       "pushed_at": "2026-09-23T15:38:48Z",
-      "stars": 1763,
+      "stars": 1773,
       "archived": false,
       "labels": {
         "wanted": 0
       },
-      "seen": "2026-12-07T17:01:27Z"
+      "seen": "2026-12-28T16:54:16Z"
     },
     "laude-institute/terminal-bench": {
       "pushed_at": "2026-07-11T05:19:08Z",
-      "stars": 2632,
+      "stars": 2641,
       "archived": false,
       "labels": {},
-      "seen": "2026-12-07T17:01:56Z"
+      "seen": "2026-12-28T16:54:53Z"
     },
     "harbor-framework/harbor": {
-      "pushed_at": "2026-12-07T02:26:42Z",
-      "stars": 7814,
+      "pushed_at": "2026-12-25T02:24:19Z",
+      "stars": 8482,
       "archived": false,
       "labels": {
         "wanted": 0
       },
-      "seen": "2026-12-07T17:11:31Z"
+      "seen": "2026-12-28T16:57:15Z"
     },
     "harbor-framework/terminal-bench-science": {
-      "pushed_at": "2026-12-07T16:56:37Z",
-      "stars": 1023,
+      "pushed_at": "2026-12-28T16:44:42Z",
+      "stars": 1080,
       "archived": false,
       "labels": {
-        "wanted": 0
+        "wanted": 336
       },
-      "seen": "2026-12-07T17:02:24Z"
+      "seen": "2026-12-28T16:55:00Z"
     },
     "pinchbench/skill": {
       "pushed_at": "2026-07-02T01:44:55Z",
-      "stars": 1389,
+      "stars": 1404,
       "archived": false,
       "labels": {
         "wanted": 0
       },
-      "seen": "2026-12-07T17:02:47Z"
+      "seen": "2026-12-28T16:55:08Z"
     },
     "PrimeIntellect-ai/community-environments": {
       "pushed_at": "2026-09-07T22:27:13Z",
@@ -2456,61 +2591,61 @@
       "labels": {
         "wanted": 0
       },
-      "seen": "2026-12-07T17:03:08Z"
+      "seen": "2026-12-28T16:55:13Z"
     },
     "UKGovernmentBEIS/inspect_evals": {
-      "pushed_at": "2026-12-07T15:28:27Z",
-      "stars": 776,
+      "pushed_at": "2026-12-28T03:59:02Z",
+      "stars": 798,
       "archived": false,
       "labels": {
-        "wanted": 1
+        "wanted": 0
       },
-      "seen": "2026-12-07T17:03:40Z"
+      "seen": "2026-12-28T16:55:22Z"
     },
     "The-AI-Alliance/trust-safety-evals": {
       "pushed_at": "2026-11-02T19:23:12Z",
       "stars": 21,
       "archived": false,
       "labels": {
-        "wanted": 1
+        "wanted": 0
       },
-      "seen": "2026-12-07T17:03:58Z"
+      "seen": "2026-12-28T16:55:28Z"
     },
     "Arena-OSS/arena-hard-auto": {
       "pushed_at": "2026-11-20T18:15:55Z",
-      "stars": 1090,
+      "stars": 1092,
       "archived": false,
       "labels": {
         "wanted": 0
       },
-      "seen": "2026-12-07T17:04:14Z"
+      "seen": "2026-12-28T16:55:35Z"
     },
     "Arena-OSS/copilot-arena": {
       "pushed_at": "2026-11-20T19:02:22Z",
-      "stars": 372,
+      "stars": 371,
       "archived": false,
       "labels": {
         "wanted": 0
       },
-      "seen": "2026-12-07T17:04:24Z"
+      "seen": "2026-12-28T16:55:37Z"
     },
     "mlcommons/ailuminate": {
       "pushed_at": "2025-06-11T19:55:09Z",
-      "stars": 86,
+      "stars": 87,
       "archived": false,
       "labels": {
         "wanted": 0
       },
-      "seen": "2026-12-07T17:05:55Z"
+      "seen": "2026-12-28T16:55:44Z"
     },
     "LAION-AI/Open-Assistant": {
       "pushed_at": "2024-08-17T01:55:35Z",
-      "stars": 37338,
+      "stars": 37332,
       "archived": false,
       "labels": {
-        "wanted": 11
+        "wanted": 0
       },
-      "seen": "2026-12-07T17:06:55Z"
+      "seen": "2026-12-28T16:55:56Z"
     },
     "masakhane-io/masakhane-community": {
       "pushed_at": "2024-04-16T13:00:51Z",
@@ -2519,44 +2654,2480 @@
       "labels": {
         "wanted": 0
       },
-      "seen": "2026-12-07T17:07:12Z"
+      "seen": "2026-12-28T16:56:02Z"
     },
     "huggingface/open-r1": {
       "pushed_at": "2026-10-26T12:18:39Z",
-      "stars": 26492,
+      "stars": 26499,
       "archived": false,
       "labels": {
         "wanted": 0
       },
-      "seen": "2026-12-07T17:07:51Z"
+      "seen": "2026-12-28T16:56:10Z"
     },
     "harbor-framework/harbor-index": {
       "pushed_at": "2026-08-03T18:29:03Z",
-      "stars": 48,
+      "stars": 49,
       "archived": false,
       "labels": {
         "wanted": 0
       },
-      "seen": "2026-12-07T17:11:57Z"
+      "seen": "2026-12-28T16:57:22Z"
     },
     "harbor-framework/terminal-bench-3": {
-      "pushed_at": "2026-12-05T03:54:11Z",
-      "stars": 1197,
+      "pushed_at": "2026-12-28T16:20:14Z",
+      "stars": 1356,
       "archived": false,
       "labels": {},
-      "seen": "2026-12-05T17:57:54Z"
+      "seen": "2026-12-28T16:57:36Z"
     },
     "open-thoughts/OpenThoughts-Agent": {
       "pushed_at": "2026-11-08T14:46:27Z",
-      "stars": 315,
+      "stars": 321,
       "archived": false,
       "labels": {
         "wanted": 0
       },
-      "seen": "2026-12-05T17:58:04Z"
+      "seen": "2026-12-28T16:57:39Z"
+    },
+    "sierra-research/tau2-bench": {
+      "pushed_at": "2026-12-22T15:22:16Z",
+      "stars": 2708,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T16:57:47Z"
+    },
+    "rdi-berkeley/agents-last-exam": {
+      "pushed_at": "2026-10-30T00:30:46Z",
+      "stars": 1233,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T16:57:52Z"
+    },
+    "MatrAIx-ai/Personal-Agents-Last-Exam": {
+      "pushed_at": "2026-12-28T16:44:04Z",
+      "stars": 123,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T16:57:56Z"
+    },
+    "Kaggle/kaggle-benchmarks": {
+      "pushed_at": "2026-12-23T06:01:19Z",
+      "stars": 217,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T16:58:12Z"
+    },
+    "PrimeIntellect-ai/verifiers": {
+      "pushed_at": "2026-12-28T15:05:17Z",
+      "stars": 4908,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T16:58:20Z"
+    },
+    "openenv/OpenEnv": {
+      "pushed_at": "2026-12-28T07:31:06Z",
+      "stars": 3006,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T16:58:23Z"
+    },
+    "NVIDIA-NeMo/Gym": {
+      "pushed_at": "2026-12-28T16:39:58Z",
+      "stars": 1460,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T16:58:29Z"
+    },
+    "open-thought/reasoning-gym": {
+      "pushed_at": "2026-12-18T11:42:47Z",
+      "stars": 1585,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T16:58:34Z"
+    },
+    "hud-evals/hud-python": {
+      "pushed_at": "2026-12-28T16:16:10Z",
+      "stars": 346,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T16:58:37Z"
+    },
+    "ServiceNow/BrowserGym": {
+      "pushed_at": "2026-12-18T09:07:44Z",
+      "stars": 1469,
+      "archived": false,
+      "labels": {
+        "wanted": 1
+      },
+      "seen": "2026-12-28T16:58:41Z"
+    },
+    "ServiceNow/AgentLab": {
+      "pushed_at": "2026-10-06T00:20:52Z",
+      "stars": 670,
+      "archived": false,
+      "labels": {
+        "wanted": 1
+      },
+      "seen": "2026-12-28T16:58:44Z"
+    },
+    "Farama-Foundation/Gymnasium": {
+      "pushed_at": "2026-12-28T12:33:58Z",
+      "stars": 12962,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T16:58:47Z"
+    },
+    "openai/evals": {
+      "pushed_at": "2026-12-22T01:02:54Z",
+      "stars": 20019,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T16:58:50Z"
+    },
+    "EleutherAI/lm-evaluation-harness": {
+      "pushed_at": "2026-12-21T14:44:09Z",
+      "stars": 14769,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T16:58:54Z"
+    },
+    "stanford-crfm/helm": {
+      "pushed_at": "2026-09-01T01:33:19Z",
+      "stars": 3002,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T16:58:57Z"
+    },
+    "open-compass/opencompass": {
+      "pushed_at": "2026-12-28T09:16:41Z",
+      "stars": 7727,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T16:59:00Z"
+    },
+    "huggingface/lighteval": {
+      "pushed_at": "2026-11-18T00:35:15Z",
+      "stars": 2621,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T16:59:07Z"
+    },
+    "google-deepmind/game_arena": {
+      "pushed_at": "2026-02-02T19:04:41Z",
+      "stars": 119,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T16:59:10Z"
+    },
+    "SWE-Gym/SWE-Gym": {
+      "pushed_at": "2026-11-01T05:40:46Z",
+      "stars": 783,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T16:59:14Z"
+    },
+    "SWE-bench/SWE-smith": {
+      "pushed_at": "2026-12-21T20:31:43Z",
+      "stars": 857,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T16:59:17Z"
+    },
+    "R2E-Gym/R2E-Gym": {
+      "pushed_at": "2025-07-13T04:53:01Z",
+      "stars": 357,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T16:59:20Z"
+    },
+    "NousResearch/atropos": {
+      "pushed_at": "2026-07-04T17:39:01Z",
+      "stars": 1364,
+      "archived": true,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T16:59:23Z"
+    },
+    "sgl-project/sglang": {
+      "pushed_at": "2026-12-28T16:56:48Z",
+      "stars": 40267,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T16:59:57Z"
+    },
+    "vllm-project/vllm": {
+      "pushed_at": "2026-12-28T16:56:08Z",
+      "stars": 99770,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:00:03Z"
+    },
+    "ggml-org/llama.cpp": {
+      "pushed_at": "2026-12-28T15:42:56Z",
+      "stars": 141058,
+      "archived": false,
+      "labels": {
+        "wanted": 4
+      },
+      "seen": "2026-12-28T17:00:13Z"
+    },
+    "ollama/ollama": {
+      "pushed_at": "2026-12-28T08:47:12Z",
+      "stars": 191725,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:00:17Z"
+    },
+    "ml-explore/mlx": {
+      "pushed_at": "2026-12-28T10:05:48Z",
+      "stars": 29653,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:00:21Z"
+    },
+    "NVIDIA/TensorRT-LLM": {
+      "pushed_at": "2026-12-28T16:20:42Z",
+      "stars": 15412,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:00:25Z"
+    },
+    "ai-dynamo/dynamo": {
+      "pushed_at": "2026-12-28T16:56:01Z",
+      "stars": 8783,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:00:29Z"
+    },
+    "LMCache/LMCache": {
+      "pushed_at": "2026-12-28T16:36:14Z",
+      "stars": 12710,
+      "archived": false,
+      "labels": {
+        "wanted": 1
+      },
+      "seen": "2026-12-28T17:00:34Z"
+    },
+    "deepspeedai/DeepSpeed": {
+      "pushed_at": "2026-12-28T12:11:39Z",
+      "stars": 43532,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:00:39Z"
+    },
+    "NVIDIA/Megatron-LM": {
+      "pushed_at": "2026-12-28T15:25:18Z",
+      "stars": 18911,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:00:42Z"
+    },
+    "meta-pytorch/torchtune": {
+      "pushed_at": "2026-11-19T19:07:55Z",
+      "stars": 5845,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:00:47Z"
+    },
+    "pytorch/torchtitan": {
+      "pushed_at": "2026-12-28T11:35:32Z",
+      "stars": 6133,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:00:52Z"
+    },
+    "hiyouga/LlamaFactory": {
+      "pushed_at": "2026-12-28T12:35:11Z",
+      "stars": 76736,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:00:55Z"
+    },
+    "hiyouga/llamafactory-community": {
+      "pushed_at": "2026-12-17T09:56:34Z",
+      "stars": 10,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:01:02Z"
+    },
+    "unslothai/unsloth": {
+      "pushed_at": "2026-12-28T16:54:50Z",
+      "stars": 85558,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:01:05Z"
+    },
+    "axolotl-ai-cloud/axolotl": {
+      "pushed_at": "2026-12-28T15:22:24Z",
+      "stars": 12828,
+      "archived": false,
+      "labels": {
+        "wanted": 1
+      },
+      "seen": "2026-12-28T17:01:14Z"
+    },
+    "Lightning-AI/litgpt": {
+      "pushed_at": "2026-12-09T20:13:39Z",
+      "stars": 13806,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:01:19Z"
+    },
+    "karpathy/nanochat": {
+      "pushed_at": "2026-09-07T20:06:43Z",
+      "stars": 61622,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:01:26Z"
+    },
+    "karpathy/nanoGPT": {
+      "pushed_at": "2025-11-12T19:52:34Z",
+      "stars": 66000,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:01:30Z"
+    },
+    "verl-project/verl": {
+      "pushed_at": "2026-12-28T11:19:00Z",
+      "stars": 24684,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:01:34Z"
+    },
+    "eric-haibin-lin/verl-community": {
+      "pushed_at": "2025-12-07T16:53:43Z",
+      "stars": 42,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:01:37Z"
+    },
+    "huggingface/trl": {
+      "pushed_at": "2026-12-28T16:53:00Z",
+      "stars": 20111,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:01:41Z"
+    },
+    "OpenRLHF/OpenRLHF": {
+      "pushed_at": "2026-12-17T05:22:03Z",
+      "stars": 10245,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:01:45Z"
+    },
+    "THUDM/slime": {
+      "pushed_at": "2026-12-18T03:57:19Z",
+      "stars": 8984,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:01:49Z"
+    },
+    "areal-project/AReaL": {
+      "pushed_at": "2026-12-28T16:39:54Z",
+      "stars": 5993,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:01:53Z"
+    },
+    "areal-project/community": {
+      "pushed_at": "2026-12-25T07:58:41Z",
+      "stars": 9,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:01:57Z"
+    },
+    "alibaba/ROLL": {
+      "pushed_at": "2026-12-28T01:11:03Z",
+      "stars": 16,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:02:00Z"
+    },
+    "skyrl-project/SkyRL": {
+      "pushed_at": "2026-12-27T22:22:50Z",
+      "stars": 2643,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:02:03Z"
+    },
+    "rllm-org/rllm": {
+      "pushed_at": "2026-12-18T03:05:31Z",
+      "stars": 5967,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:02:08Z"
+    },
+    "OpenHands/OpenHands": {
+      "pushed_at": "2026-12-28T12:03:31Z",
+      "stars": 96589,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:02:12Z"
+    },
+    "SWE-agent/SWE-agent": {
+      "pushed_at": "2026-12-21T23:24:58Z",
+      "stars": 21051,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:02:18Z"
+    },
+    "huggingface/smolagents": {
+      "pushed_at": "2026-12-24T08:59:24Z",
+      "stars": 31022,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:02:22Z"
+    },
+    "langchain-ai/langchain": {
+      "pushed_at": "2026-12-28T08:11:20Z",
+      "stars": 151291,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:02:25Z"
+    },
+    "run-llama/llama_index": {
+      "pushed_at": "2026-12-22T22:04:05Z",
+      "stars": 53415,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:02:31Z"
+    },
+    "stanfordnlp/dspy": {
+      "pushed_at": "2026-12-28T03:28:18Z",
+      "stars": 39709,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:02:36Z"
+    },
+    "JayFarei/opentraces": {
+      "pushed_at": "2026-10-28T14:39:53Z",
+      "stars": 110,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:02:47Z"
+    },
+    "SEACrowd/nusa-crowd": {
+      "pushed_at": "2023-09-15T09:48:26Z",
+      "stars": 0,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:02:59Z"
+    },
+    "AI4Bharat/IndicVoices": {
+      "pushed_at": "2026-02-22T08:07:54Z",
+      "stars": 26,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:03:39Z"
+    },
+    "argilla-io/data-is-better-together": {
+      "pushed_at": "2024-07-06T01:50:42Z",
+      "stars": 0,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:03:44Z"
+    },
+    "SprocketLab/slop-code-bench": {
+      "pushed_at": "2026-12-24T19:05:37Z",
+      "stars": 397,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:06:30Z"
+    },
+    "google-deepmind/formal-conjectures": {
+      "pushed_at": "2026-12-28T17:01:20Z",
+      "stars": 1584,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:06:34Z"
+    },
+    "FrontierCS/Frontier-CS": {
+      "pushed_at": "2026-11-20T07:35:55Z",
+      "stars": 361,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:06:57Z"
+    },
+    "InternLM/Tutorial": {
+      "pushed_at": "2026-04-22T08:39:08Z",
+      "stars": 1985,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:07:03Z"
+    },
+    "OpenBMB/BMList": {
+      "pushed_at": "2026-07-07T14:06:15Z",
+      "stars": 344,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:07:09Z"
+    },
+    "euroeval/euroeval": {
+      "pushed_at": "2026-12-25T14:14:33Z",
+      "stars": 208,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:09:11Z"
+    },
+    "google-deepmind/open_x_embodiment": {
+      "pushed_at": "2026-12-03T00:33:34Z",
+      "stars": 2136,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:09:25Z"
+    },
+    "hijohnnylin/neuronpedia": {
+      "pushed_at": "2026-12-27T22:46:48Z",
+      "stars": 1262,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:10:39Z"
+    },
+    "TransformerLensOrg/TransformerLens": {
+      "pushed_at": "2026-12-24T00:23:29Z",
+      "stars": 4209,
+      "archived": false,
+      "labels": {
+        "wanted": 1
+      },
+      "seen": "2026-12-28T17:10:45Z"
+    },
+    "hotosm/fAIr": {
+      "pushed_at": "2026-12-27T22:14:39Z",
+      "stars": 163,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:13:03Z"
+    },
+    "deepsourcelabs/good-first-issue": {
+      "pushed_at": "2026-03-02T22:34:30Z",
+      "stars": 3632,
+      "archived": false,
+      "labels": {},
+      "seen": "2026-12-28T17:13:39Z"
+    },
+    "MunGell/awesome-for-beginners": {
+      "pushed_at": "2026-12-26T19:12:40Z",
+      "stars": 92953,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:13:42Z"
+    },
+    "PaddlePaddle/community": {
+      "pushed_at": "2026-12-19T08:36:58Z",
+      "stars": 145,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:13:47Z"
+    },
+    "PaddlePaddle/Paddle": {
+      "pushed_at": "2026-12-28T14:06:40Z",
+      "stars": 24165,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:13:56Z"
+    },
+    "WSPNest/wspnest": {
+      "pushed_at": "2026-12-28T17:12:25Z",
+      "stars": 1,
+      "archived": false,
+      "labels": {
+        "wanted": 12
+      },
+      "seen": "2026-12-28T17:15:52Z"
+    },
+    "imbernoulli/fantastic-ml": {
+      "pushed_at": "2026-12-22T02:40:53Z",
+      "stars": 114,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:15:57Z"
+    },
+    "gpu-mode/reference-kernels": {
+      "pushed_at": "2026-12-27T00:48:29Z",
+      "stars": 346,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:16:04Z"
+    },
+    "gpu-mode/popcorn-cli": {
+      "pushed_at": "2026-12-27T00:53:21Z",
+      "stars": 197,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:16:07Z"
+    },
+    "linkedin/Liger-Kernel": {
+      "pushed_at": "2026-12-16T18:53:15Z",
+      "stars": 6750,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:16:12Z"
+    },
+    "flashinfer-ai/flashinfer": {
+      "pushed_at": "2026-12-28T17:07:19Z",
+      "stars": 7189,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:16:19Z"
+    },
+    "triton-lang/triton": {
+      "pushed_at": "2026-12-26T00:17:58Z",
+      "stars": 20831,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:16:26Z"
+    },
+    "panuvi/inclusionmed": {
+      "pushed_at": "2026-12-28T12:22:37Z",
+      "stars": 82,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:16:34Z"
+    },
+    "lamalab-org/chembench": {
+      "pushed_at": "2026-01-26T12:25:44Z",
+      "stars": 149,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:16:47Z"
+    },
+    "tinygrad/tinygrad": {
+      "pushed_at": "2026-12-28T16:31:06Z",
+      "stars": 34331,
+      "archived": false,
+      "labels": {
+        "wanted": 0
+      },
+      "seen": "2026-12-28T17:17:13Z"
     }
   },
   "changes": [
+    {
+      "id": "hle",
+      "url": "https://huggingface.co/datasets/cais/hle",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "hle",
+      "url": "https://huggingface.co/datasets/cais/hle-diamond",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "hle",
+      "url": "https://arxiv.org/abs/2501.14249",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "hle",
+      "url": "https://www.nature.com/articles/s41586-025-09962-4",
+      "kind": "unreachable",
+      "detail": "HTTP 503",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "terminal-bench",
+      "url": "https://www.tbench.ai",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "tb-science",
+      "url": "https://github.com/harbor-framework/terminal-bench-science",
+      "kind": "new issues",
+      "detail": "336 more open issues labelled help wanted, good first issue, bounty, adapter or task (336 open)",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "tb-science",
+      "url": "https://www.tbench.ai/news/tbsci-contribution-call",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "tb-science",
+      "url": "https://tbench.ai/news/tb-science-announcement",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "pinchbench",
+      "url": "https://blog.kilo.ai/p/pinchbench-20-is-here",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "prime-envs",
+      "url": "https://primeintellect.ai/blog/scaling-environments-program",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "prime-envs",
+      "url": "https://primeintellect.ai/blog/environments",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "prime-envs",
+      "url": "https://docs.primeintellect.ai/tutorials-environments/environments",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "arc-prize",
+      "url": "https://arcprize.org",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "arc-prize",
+      "url": "https://arcprize.org/competitions/2026",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "inspect-evals",
+      "url": "https://www.aisi.gov.uk/blog/inspect-evals",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "lmarena",
+      "url": "https://arena.ai/blog/new-lmarena",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "lmarena",
+      "url": "https://huggingface.co/spaces/lmarena-ai",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "frontiermath",
+      "url": "https://epoch.ai/frontiermath",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "mlcommons",
+      "url": "https://mlcommons.org",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "mlcommons",
+      "url": "https://mlcommons.org/?p=1081",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "mlcommons",
+      "url": "https://mlcommons.org/?p=727",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "aya",
+      "url": "https://cohere.com/research/aya",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "aya",
+      "url": "https://arxiv.org/abs/2402.06619",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "global-mmlu",
+      "url": "https://huggingface.co/papers/2412.03304",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "common-voice",
+      "url": "https://discourse.mozilla.org/c/voice/239",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "bigscience",
+      "url": "https://huggingface.co/bigscience",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "masakhane",
+      "url": "https://sites.google.com/view/masakhane/home",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "masakhane",
+      "url": "https://www.masakhane.io",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "seacrowd",
+      "url": "https://seacrowd.org/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "seacrowd",
+      "url": "https://seacrowd.org/contribute",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "seacrowd",
+      "url": "https://seacrowd.org/apprenticeship",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "seacrowd",
+      "url": "https://github.com/SEACrowd",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "open-r1",
+      "url": "https://huggingface.co/blog/open-r1/update-2",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "eleutherai",
+      "url": "https://eleuther.ai/soar",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "cohere-labs-community",
+      "url": "https://cohere.com/research/open-science/application",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "cohere-labs-community",
+      "url": "https://huggingface.co/CohereLabsCommunity",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "cohere-labs-community",
+      "url": "https://cohere.com/research/grants",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "nous",
+      "url": "https://nousresearch.com",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "nous",
+      "url": "https://forum.nousresearch.com/",
+      "kind": "unreachable",
+      "detail": "HTTP <urlopen error [Errno -2] Name or service not known>",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "nous",
+      "url": "https://nousresearch.com/the-next-phase-of-psyche",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "hf-community",
+      "url": "https://huggingface.co",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "hf-community",
+      "url": "https://github.com/huggingface",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "hf-community",
+      "url": "https://huggingface.co/learn",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "datakind",
+      "url": "https://www.datakind.org",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "omdena",
+      "url": "https://www.omdena.com",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "openaire-sciance",
+      "url": "https://www.openaire.eu/join-the-sciance-ai-in-science-working-groups-shape-the-future-of-ai-in-research",
+      "kind": "dead link",
+      "detail": "HTTP 404",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "harbor",
+      "url": "https://www.harborframework.com/docs",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "harbor-adapters",
+      "url": "https://huggingface.co/papers/2609.04298",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "harbor-index",
+      "url": "https://www.tbench.ai/news/harbor-index",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "harbor-index",
+      "url": "https://hub.harborframework.com/datasets/harbor-index/harbor-index-1.0",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "terminal-bench-3",
+      "url": "https://www.tbench.ai/news/terminal-bench-3-0",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "terminal-bench-3",
+      "url": "https://tbench.ai/news/tb3-contribution-call",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "personal-agents-last-exam",
+      "url": "https://matraix.ai/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "ple-bench",
+      "url": "https://cloud.google.com/blog/products/ai-machine-learning/introducing-physical-engineerings-last-exam-for-agents/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "ple-bench",
+      "url": "https://ple-bench.com",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "rsi-bench",
+      "url": "https://labs.scale.com/blog/rsi-bench",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "frontiermath-open-problems",
+      "url": "https://epoch.ai/frontiermath/open-problems/about/faq",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "frontiermath-open-problems",
+      "url": "https://epoch.ai/frontiermath/open-problems/submissions",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "kaggle-community-benchmarks",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-community-benchmarks/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "snorkel-open-benchmarks-grants",
+      "url": "https://benchmarks.snorkel.ai/funded-benchmarks/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "openenv",
+      "url": "https://huggingface.co/openenv",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "openenv",
+      "url": "https://huggingface.co/docs/openenv/main/getting_started/contributing-envs",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "nemo-gym",
+      "url": "https://docs.nvidia.com/nemo/gym/main/contribute",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "nemo-gym",
+      "url": "https://docs.nvidia.com/nemo/gym/latest/contribute/environments/index.html",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "hud",
+      "url": "https://ycombinator.com/companies/hud",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "aisi-evals-bounty",
+      "url": "https://www.aisi.gov.uk/blog/evals-bounty",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "opencompass",
+      "url": "https://opencompass.readthedocs.io/en/latest/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "opencompass",
+      "url": "https://blog.csdn.net/OpenCompass",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "kaggle-game-arena",
+      "url": "https://blog.google/technology/ai/kaggle-game-arena/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "atropos",
+      "url": "https://forum.nousresearch.com/t/atropos-integration-2500-bounty/165",
+      "kind": "unreachable",
+      "detail": "HTTP <urlopen error [Errno -2] Name or service not known>",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "sglang",
+      "url": "https://sglang.io",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "sglang",
+      "url": "https://docs.sglang.io/docs/developer_guide/contribution_guide",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "sglang",
+      "url": "https://www.sglang.io/events",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "vllm",
+      "url": "https://vllm.ai",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "vllm",
+      "url": "https://discuss.vllm.ai",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "vllm",
+      "url": "https://docs.vllm.ai/en/latest/contributing/index.html",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "vllm",
+      "url": "https://vllm.ai/office-hours",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "llama-cpp",
+      "url": "https://llama.app",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "ollama",
+      "url": "https://ollama.com",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "tensorrt-llm",
+      "url": "https://nvidia.github.io/TensorRT-LLM",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "dynamo",
+      "url": "https://docs.nvidia.com/dynamo/latest",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "dynamo",
+      "url": "https://www.youtube.com/@ai-dynamo-community",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "lmcache",
+      "url": "https://docs.lmcache.ai/community/meetings.html",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "deepspeed",
+      "url": "https://www.deepspeed.ai/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "megatron-lm",
+      "url": "https://docs.nvidia.com/megatron-core/developer-guide/latest/get-started/quickstart.html",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "unsloth",
+      "url": "https://unsloth.ai/docs",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "verl",
+      "url": "https://verl-project.github.io",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "areal",
+      "url": "https://areal-ai.io",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "roll",
+      "url": "https://alibaba.github.io/ROLL/",
+      "kind": "dead link",
+      "detail": "HTTP 404",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "rllm",
+      "url": "https://docs.rllm-project.com",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "openhands",
+      "url": "https://openhands.dev",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "openhands",
+      "url": "https://www.openhands.dev/blog/openhands-cloud-oss-credit-program-supporting-open-source-maintainers",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "smolagents",
+      "url": "https://huggingface.co/docs/smolagents",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "langchain",
+      "url": "https://docs.langchain.com",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "langchain",
+      "url": "https://forum.langchain.com",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "langchain",
+      "url": "https://langchain.com/community",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "llamaindex",
+      "url": "https://developers.llamaindex.ai",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "dspy",
+      "url": "https://dspy.ai",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "aaif-ambassadors",
+      "url": "https://aaif.io/?p=1363",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "project-numina",
+      "url": "https://huggingface.co/blog/winning-aimo-progress-prize",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "general-reasoning",
+      "url": "https://gr.inc",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "general-reasoning",
+      "url": "https://huggingface.co/GeneralReasoning",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "trace-commons",
+      "url": "https://huggingface.co/datasets/trace-commons/agent-traces",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "sharelm",
+      "url": "https://chromewebstore.google.com/detail/sharelm-share-your-chat-c/nldoebkdaiidhceaphmipeclmlcbljmh",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "sharelm",
+      "url": "https://huggingface.co/datasets/shachardon/ShareLM",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "masakhane-hub-rfp",
+      "url": "https://techafricanews.com/2026/01/14/masakhane-hub-launches-rfp-to-build-ai-datasets-for-50-african-languages/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "masakhane-hub-rfp",
+      "url": "https://hapakenya.com/2026/01/12/masakhane-hub-launches-landmark-funding-initiative-to-scale-ai-for-50-african-languages/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "data-is-better-together",
+      "url": "https://huggingface.co/data-is-better-together",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "data-is-better-together",
+      "url": "https://huggingface.co/blog/community-datasets",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "cv-spontaneous-speech",
+      "url": "https://discourse.mozilla.org/t/navbar-changes-and-spontanous-speech-teaser/137034",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "mlcommons-datasets-wg",
+      "url": "https://mlcommons.org/working-groups/data/datasets/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "mlcommons-datasets-wg",
+      "url": "https://mlcommons.org/datasets/peoples-speech/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "te-hiku-media",
+      "url": "https://blogs.nvidia.com/blog/te-hiku-media-maori-speech-ai/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "google-crowdsource",
+      "url": "https://research.google/blog/adding-diversity-to-images-with-open-images-extended/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "zooniverse",
+      "url": "https://blog.zooniverse.org/tag/ai/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "zooniverse",
+      "url": "https://twin-cities.umn.edu/news-events/milestone-zooniverse",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "cohere-labs-scholars",
+      "url": "https://cohere.com/research/scholars-program",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "cohere-labs-scholars",
+      "url": "https://cohere.com/blog/cohere-for-ai-scholars-program-2025",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "hf-fellows",
+      "url": "https://huggingface.co/blog/fellowship",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "hf-fellows",
+      "url": "https://huggingface.co/spaces/hugging-fellows/README/blob/main/README.md",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "ai2-pyi",
+      "url": "https://allenai.org/predoctoral-young-investigators",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "ai2-pyi",
+      "url": "https://job-boards.greenhouse.io/thealleninstitute/jobs/7514779",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "mats",
+      "url": "https://matsprogram.org/apply",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "mats",
+      "url": "https://matsprogram.org/program/winter-2027",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "mats",
+      "url": "https://www.matsprogram.org/residency/apply",
+      "kind": "page changed",
+      "detail": "New date text: Closed (Aug 25 to Oct 31, 2026",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "spar",
+      "url": "https://sparai.org/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "spar",
+      "url": "https://sparai.org/senior-fellows/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "ai-safety-camp",
+      "url": "https://www.aisafety.camp/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "pivotal",
+      "url": "https://pivotal-research.org/fellowship",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "lasr-labs",
+      "url": "https://www.lesswrong.com/posts/vNrJhmYhkGWScqvjT/lasr-labs-winter-2027-applications-are-open",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "anthropic-fellows",
+      "url": "https://alignment.anthropic.com/2025/anthropic-fellows-program-2026",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "anthropic-fellows",
+      "url": "https://job-boards.greenhouse.io/anthropic/jobs/5183044008",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "anthropic-fellows",
+      "url": "https://job-boards.greenhouse.io/anthropic/jobs/5023394008",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "openai-residency",
+      "url": "https://openai.com/residency",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "gdm-student-researcher",
+      "url": "https://deepmind.google/student-researcher-program/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "gdm-student-researcher",
+      "url": "https://deepmind.google/scholarships",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "gsoc",
+      "url": "https://developers.google.com/open-source/gsoc/timeline",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "gsoc",
+      "url": "https://developers.google.com/open-source/gsoc/help/student-stipends",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "lfx-mentorship",
+      "url": "https://contribute.cncf.io/blog/2026/01/07/cncf-lfx-2026-term-1-announcement",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "ospp",
+      "url": "https://blog-en.summer-ospp.ac.cn/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "ospp",
+      "url": "https://blog-en.summer-ospp.ac.cn/archives/student-guide",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "ospp",
+      "url": "https://blog-en.summer-ospp.ac.cn/archives/FAQ",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "ospp",
+      "url": "https://docs2026.summer.ospp.ac.cn/help/student%20guide",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "ospp",
+      "url": "https://docs2026.summer.ospp.ac.cn/help/CommunityGuide",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "datawhale",
+      "url": "https://github.com/DatawhaleChina",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "modelscope",
+      "url": "https://developer.aliyun.com/article/1711835",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "modelscope",
+      "url": "https://developer.aliyun.com/article/1667447",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "flagopen",
+      "url": "https://github.com/FlagOpen",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "flagopen",
+      "url": "https://vir.com.vn/flagos-open-computing-global-challenge-season-1-draws-over-1000-developers-at-baai-conference-154932.html",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "lablab",
+      "url": "https://starfieldlabs.ai/ai-hackathons",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "fastai",
+      "url": "https://forums.fast.ai/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "fastai",
+      "url": "https://www.fast.ai",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "llama-impact",
+      "url": "https://dev.meta.ai/llama/llama-ai-innovation/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "llama-impact",
+      "url": "https://about.fb.com/news/2025/04/llama-impact-grant-recipients/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "llama-impact",
+      "url": "https://about.fb.com/news/2025/06/accelerating-open-source-innovation-across-sub-saharan-africa-introducing-the-llama-impact-accelerator-program/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "devpost-ai-hackathons",
+      "url": "https://dev.events/hackathons/ai",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "first-proof",
+      "url": "https://arxiv.org/abs/2602.05192",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "erdos-problems",
+      "url": "https://erdosproblems.com",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "mrl-shared-task",
+      "url": "https://github.com/mrlbenchmarks",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "mrl-shared-task",
+      "url": "https://huggingface.co/mrlbenchmarks",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "agentx-agentbeats",
+      "url": "https://agentbeats.dev",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "frontier-cs",
+      "url": "https://frontier-cs.org",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "vendor-expert-data-work",
+      "url": "https://scale.com/blog/rli",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "mindspore-internship",
+      "url": "https://www.mindspore.cn/activities/zh/mindspore-internship-2025-09/_payload.json",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "openbmb",
+      "url": "https://github.com/OpenBMB",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "openatom-contest",
+      "url": "https://bbs.csdn.net/topics/620572840",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "llm-jp",
+      "url": "https://llmc.nii.ac.jp/en/llm-jp/join/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "llm-jp",
+      "url": "https://llm-jp.nii.ac.jp/en/news/the-31th-llm-jp-meeting/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "open-ko-llm-leaderboard",
+      "url": "https://huggingface.co/blog/leaderboard-upstage",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "sea-lion",
+      "url": "https://www.imda.gov.sg/how-we-can-help/national-multimodal-llm-programme",
+      "kind": "unreachable",
+      "detail": "HTTP 202",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "openthaigpt",
+      "url": "https://github.com/OpenThaiGPT",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "openthaigpt",
+      "url": "https://huggingface.co/openthaigpt",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "silma-community",
+      "url": "https://huggingface.co/datasets/silma-ai/arabic-broad-benchmark",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "silma-community",
+      "url": "https://huggingface.co/spaces/silma-ai/Arabic-LLM-Broad-Leaderboard",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "indabax",
+      "url": "https://sessionize.com/indabax-nigeria-2026/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "data-science-africa",
+      "url": "https://datascienceafrica.org/dsa-summer-schools/summer-school-2026",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "latinx-in-ai",
+      "url": "https://www.latinxinai.org",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "latinx-in-ai",
+      "url": "https://neurips.cc/virtual/2026/affinity-event/137775",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "hack-apertus",
+      "url": "https://huggingface.co/HackApertus",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "hack-apertus",
+      "url": "https://github.com/swiss-ai",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "hack-apertus",
+      "url": "https://www.swiss-ai.org/apertus",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "expedition-tiny-aya",
+      "url": "https://cohere.com/blog/tiny-aya-in-the-wild",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "lerobot",
+      "url": "https://huggingface.co/docs/lerobot",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "lerobot",
+      "url": "https://huggingface.co/lerobot",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "lerobot",
+      "url": "https://huggingface.co/LeRobot-worldwide-hackathon",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "lerobot-community-dataset",
+      "url": "https://huggingface.co/datasets/lerobot/community_dataset_v3",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "lerobot-community-dataset",
+      "url": "https://huggingface.co/blog/lerobot-datasets",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "reachy-mini-apps",
+      "url": "https://pollen-robotics.com/reachy-mini/apps/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "reachy-mini-apps",
+      "url": "https://pollen-robotics.com/reachy-mini/community/",
+      "kind": "page changed",
+      "detail": "New date text: Close enough, welcome back WALL-E Dec 17, 2026",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "reachy-mini-apps",
+      "url": "https://huggingface.co/docs/reachy_mini/index.md",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "k-scale-labs",
+      "url": "https://github.com/kscalelabs",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "k-scale-labs",
+      "url": "https://kscale.readme.io",
+      "kind": "unreachable",
+      "detail": "HTTP <urlopen error [Errno -3] Temporary failure in name resolution>",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "behavior-challenge",
+      "url": "https://behavior.stanford.edu/challenge",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "neuronpedia",
+      "url": "https://neuronpedia.org",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "neuronpedia",
+      "url": "https://www.neuronpedia.org/blog",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "bluedot",
+      "url": "https://bluedot.org/courses",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "bluedot",
+      "url": "https://bluedot.org/courses/technical-ai-safety",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "algoverse",
+      "url": "https://algoverse-1jr.pages.dev/ai-research-program",
+      "kind": "unreachable",
+      "detail": "HTTP <urlopen error [Errno -2] Name or service not known>",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "algoverse",
+      "url": "https://algoverse-1jr.pages.dev/about",
+      "kind": "unreachable",
+      "detail": "HTTP <urlopen error [Errno -2] Name or service not known>",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "caish-mars",
+      "url": "https://caish.org/mars",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "outreachy",
+      "url": "https://www.outreachy.org/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "gdg-on-campus",
+      "url": "https://gdg.community.dev",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "pytorch-ambassadors",
+      "url": "https://pytorch.org/programs/ambassadors/application-process/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "pytorch-docathon",
+      "url": "https://pytorch.org/blog/pytorch-docathon-2026-results/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "hf-agents-course",
+      "url": "https://huggingface.co/learn/agents-course",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "hf-agents-course",
+      "url": "https://huggingface.co/learn/agents-course/en/unit4/get-your-certificate",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "kaggle-ai-agents-intensive",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/ai-agents-intensive-recap-2026/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "kaggle-ai-agents-intensive",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/kaggle-genai-intensive-course-vibe-coding-june-2026",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "datatalks-zoomcamps",
+      "url": "https://datatalks.club/courses/llm-zoomcamp/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "datatalks-zoomcamps",
+      "url": "https://github.com/DataTalksClub",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "ai-tinkerers",
+      "url": "https://aitinkerers.org",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "wandb-courses",
+      "url": "https://site.wandb.ai/courses",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "wandb-courses",
+      "url": "https://wandb.ai/site/academic",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "aws-ai-ml-scholars",
+      "url": "https://aws.amazon.com/ai/learn/scholarship/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "inaturalist",
+      "url": "https://www.inaturalist.org",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "galaxy-zoo",
+      "url": "https://www.manchester.ac.uk/discover/news/cyborg-collaboration-finds-40000-ring-galaxies/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "foldit",
+      "url": "https://www.ipd.uw.edu/2019/06/foldit-protein-design",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "foldit",
+      "url": "https://www.nature.com/articles/s41586-019-1274-4",
+      "kind": "unreachable",
+      "detail": "HTTP 503",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "eterna",
+      "url": "https://www.the-scientist.com/gamers-solve-rna-structures-38066",
+      "kind": "unreachable",
+      "detail": "HTTP 202",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "up-for-grabs",
+      "url": "https://github.com/up-for-grabs",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "china-ai-competition",
+      "url": "https://i.ifeng.com/c/8x6SyWqLOr0",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "xingzhi-cup",
+      "url": "https://www.stdaily.com/web/gdxw/2026-09/01/content_572985.html",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "flagos-call",
+      "url": "https://www.ncsti.gov.cn/kjdt/tzgg/202605/t20260529_248261.html",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "flagos-call",
+      "url": "https://www.stdaily.com/web/gdxw/2026-02/04/content_470323.html",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "wspnest",
+      "url": "https://wspnest.github.io/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "wspnest",
+      "url": "https://discord.gg/fzTwQeq6g",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "fantastic-ml",
+      "url": "https://discord.gg/dKQhTDJhb",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "flashinfer",
+      "url": "https://github.com/orgs/flashinfer-ai/discussions",
+      "kind": "dead link",
+      "detail": "GitHub API returned 404",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "flashinfer",
+      "url": "https://docs.flashinfer.ai",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "medarena",
+      "url": "https://arxiv.org/abs/2603.15677",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "medarena",
+      "url": "https://hai.stanford.edu/news/medarena-comparing-llms-for-medicine-in-the-wild",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "openai-life-science-contributors",
+      "url": "https://openai.com/form/life-science-contributors/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "open-problems-single-cell",
+      "url": "https://github.com/openproblems-bio",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "open-problems-single-cell",
+      "url": "https://openproblems.bio/events",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "adaptyv-protein-design",
+      "url": "https://proteinbase.com/competitions",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "adaptyv-protein-design",
+      "url": "https://proteinbase.com/competitions/anthropic-adaptyv-2026",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "openadmet-blind-challenges",
+      "url": "https://openadmet.org/",
+      "kind": "page changed",
+      "detail": "Text changed; no new date found",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "frontierphysics",
+      "url": "https://github.com/benchflow-ai/FrontierPhysics",
+      "kind": "dead link",
+      "detail": "GitHub API returned 404",
+      "found": "2026-12-28T17:17:20Z"
+    },
+    {
+      "id": "argus-benchmark",
+      "url": "https://github.com/ARGUS-Benchmark/submissions",
+      "kind": "dead link",
+      "detail": "GitHub API returned 404",
+      "found": "2026-12-28T17:17:20Z"
+    },
     {
       "id": "hle",
       "url": "https://huggingface.co/datasets/cais/hle",
@@ -2980,412 +5551,6 @@
     {
       "id": "masakhane-hub-rfp",
       "url": "https://hapakenya.com/2026/01/12/masakhane-hub-launches-landmark-funding-initiative-to-scale-ai-for-50-african-languages/",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "data-is-better-together",
-      "url": "https://huggingface.co/data-is-better-together",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "cv-spontaneous-speech",
-      "url": "https://discourse.mozilla.org/t/navbar-changes-and-spontanous-speech-teaser/137034",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "zooniverse",
-      "url": "https://blog.zooniverse.org/tag/ai/",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "cohere-labs-scholars",
-      "url": "https://cohere.com/research/scholars-program",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "cohere-labs-scholars",
-      "url": "https://cohere.com/blog/cohere-for-ai-scholars-program-2025",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "apart-research",
-      "url": "https://www.apartresearch.com/",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "lasr-labs",
-      "url": "https://www.lesswrong.com/posts/vNrJhmYhkGWScqvjT/lasr-labs-winter-2027-applications-are-open",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "anthropic-fellows",
-      "url": "https://job-boards.greenhouse.io/anthropic/jobs/5183044008",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "anthropic-fellows",
-      "url": "https://job-boards.greenhouse.io/anthropic/jobs/5023394008",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "gdm-student-researcher",
-      "url": "https://deepmind.google/student-researcher-program/",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "gdm-student-researcher",
-      "url": "https://deepmind.google/scholarships",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "ospp",
-      "url": "https://blog-en.summer-ospp.ac.cn/",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "ospp",
-      "url": "https://blog-en.summer-ospp.ac.cn/archives/student-guide",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "ospp",
-      "url": "https://blog-en.summer-ospp.ac.cn/archives/FAQ",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "ospp",
-      "url": "https://docs2026.summer.ospp.ac.cn/help/student%20guide",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "ospp",
-      "url": "https://docs2026.summer.ospp.ac.cn/help/CommunityGuide",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "datawhale",
-      "url": "https://github.com/DatawhaleChina",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "modelscope",
-      "url": "https://developer.aliyun.com/article/1711835",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "modelscope",
-      "url": "https://developer.aliyun.com/article/1667447",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "flagopen",
-      "url": "https://github.com/FlagOpen",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "flagopen",
-      "url": "https://vir.com.vn/flagos-open-computing-global-challenge-season-1-draws-over-1000-developers-at-baai-conference-154932.html",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "llama-impact",
-      "url": "https://about.fb.com/news/2025/04/llama-impact-grant-recipients/",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "llama-impact",
-      "url": "https://about.fb.com/news/2025/06/accelerating-open-source-innovation-across-sub-saharan-africa-introducing-the-llama-impact-accelerator-program/",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "devpost-ai-hackathons",
-      "url": "https://dev.events/hackathons/ai",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "mrl-shared-task",
-      "url": "https://huggingface.co/mrlbenchmarks",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "agentx-agentbeats",
-      "url": "https://agentbeats.dev",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "frontier-cs",
-      "url": "https://frontier-cs.org",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "mindspore-internship",
-      "url": "https://www.mindspore.cn/activities/zh/mindspore-internship-2025-09/_payload.json",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "openbmb",
-      "url": "https://github.com/OpenBMB",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "openatom-contest",
-      "url": "https://bbs.csdn.net/topics/620572840",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "open-ko-llm-leaderboard",
-      "url": "https://huggingface.co/blog/leaderboard-upstage",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "openthaigpt",
-      "url": "https://github.com/OpenThaiGPT",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "openthaigpt",
-      "url": "https://huggingface.co/openthaigpt",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "silma-community",
-      "url": "https://huggingface.co/datasets/silma-ai/arabic-broad-benchmark",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "silma-community",
-      "url": "https://huggingface.co/spaces/silma-ai/Arabic-LLM-Broad-Leaderboard",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "data-science-africa",
-      "url": "https://datascienceafrica.org/dsa-summer-schools/summer-school-2026",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "latinx-in-ai",
-      "url": "https://neurips.cc/virtual/2026/affinity-event/137775",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "hack-apertus",
-      "url": "https://huggingface.co/HackApertus",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "hack-apertus",
-      "url": "https://github.com/swiss-ai",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "expedition-tiny-aya",
-      "url": "https://cohere.com/blog/tiny-aya-in-the-wild",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "lerobot",
-      "url": "https://huggingface.co/lerobot",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "lerobot",
-      "url": "https://huggingface.co/LeRobot-worldwide-hackathon",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "lerobot-community-dataset",
-      "url": "https://huggingface.co/datasets/lerobot/community_dataset_v3",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "lerobot-community-dataset",
-      "url": "https://huggingface.co/blog/lerobot-datasets",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "bluedot",
-      "url": "https://bluedot.org/courses",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "bluedot",
-      "url": "https://bluedot.org/courses/technical-ai-safety",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "arena",
-      "url": "https://lesswrong.com/posts/AqeCfBTi42vu4j3CW/arena-10-0-call-for-applicants",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "datatalks-zoomcamps",
-      "url": "https://datatalks.club/courses/llm-zoomcamp/",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "datatalks-zoomcamps",
-      "url": "https://github.com/DataTalksClub",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "ai-tinkerers",
-      "url": "https://aitinkerers.org",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "wandb-courses",
-      "url": "https://wandb.ai/site/academic",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "galaxy-zoo",
-      "url": "https://www.manchester.ac.uk/discover/news/cyborg-collaboration-finds-40000-ring-galaxies/",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "foldit",
-      "url": "https://www.ipd.uw.edu/2019/06/foldit-protein-design",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "up-for-grabs",
-      "url": "https://github.com/up-for-grabs",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "china-ai-competition",
-      "url": "https://i.ifeng.com/c/8x6SyWqLOr0",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "xingzhi-cup",
-      "url": "https://www.stdaily.com/web/gdxw/2026-09/01/content_572985.html",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "flagos-call",
-      "url": "https://www.ncsti.gov.cn/kjdt/tzgg/202605/t20260529_248261.html",
-      "kind": "page changed",
-      "detail": "Text changed; no new date found",
-      "found": "2026-12-07T17:42:33Z"
-    },
-    {
-      "id": "flagos-call",
-      "url": "https://www.stdaily.com/web/gdxw/2026-02/04/content_470323.html",
       "kind": "page changed",
       "detail": "Text changed; no new date found",
       "found": "2026-12-07T17:42:33Z"
